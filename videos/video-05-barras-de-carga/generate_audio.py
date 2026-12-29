@@ -1,19 +1,25 @@
 #!/usr/bin/env python3
 """
-Synthesizes Spanish voiceover (edge-tts es-MX-DaliaNeural), computes exact
-word/chunk timestamps for subtitles & visual beats, generates procedural SFX
-and a subtle ambient tech bed, and mixes the final 48 kHz stereo master track.
+Synthesizes Spanish voiceover via ElevenLabs (/with-timestamps) or edge-tts
+fallback, computes exact word/chunk timestamps for subtitles & visual beats,
+generates procedural SFX and a subtle ambient tech bed, and mixes the final
+48 kHz stereo master track.
 """
 
+import argparse
 import asyncio
+import base64
 import json
 import math
+import os
 import re
 import subprocess
+import time
 import unicodedata
+import urllib.error
+import urllib.request
 from pathlib import Path
 
-import edge_tts
 import numpy as np
 from scipy.io import wavfile
 from scipy.signal import butter, sosfilt
@@ -25,8 +31,10 @@ WEB_DIR = ROOT / "web"
 
 SAMPLE_RATE = 48000
 FPS = 30
-VOICE = "es-MX-DaliaNeural"
+EDGE_VOICE = "es-MX-DaliaNeural"
 DEFAULT_RATE = "+0%"
+DEFAULT_ELEVEN_MODEL = "eleven_multilingual_v2"
+ELEVEN_API_BASE = "https://api.elevenlabs.io/v1"
 
 # Verbatim Spanish script split into 9 semantic cues across 5 scenes.
 # Subtitles are explicitly grouped into punchy 2-4 word phrases with highlights.
@@ -210,9 +218,165 @@ def split_tokens(text: str) -> list[str]:
     return [t for t in re.findall(r"[A-Za-zÁÉÍÓÚÜÑáéíóúüñ0-9]+", text) if t]
 
 
-async def synth_cue(cue: dict, rate: str, mp3_path: Path) -> list[dict]:
-    """Synthesizes a cue MP3 with edge-tts and returns WordBoundary list."""
-    comm = edge_tts.Communicate(cue["text"], VOICE, rate=rate, boundary="WordBoundary")
+def _redact(text: str, secrets: list[str]) -> str:
+    out = text
+    for sec in secrets:
+        if sec:
+            out = out.replace(sec, "[REDACTED]")
+    return out
+
+
+def fetch_elevenlabs_voice_name(api_key: str, voice_id: str) -> str:
+    """Best-effort fetch of voice display name; never logs or leaks secrets."""
+    url = f"{ELEVEN_API_BASE}/voices/{voice_id}"
+    req = urllib.request.Request(
+        url,
+        headers={"xi-api-key": api_key, "Accept": "application/json"},
+        method="GET",
+    )
+    try:
+        with urllib.request.urlopen(req, timeout=20) as resp:
+            data = json.loads(resp.read().decode("utf-8"))
+            name = (data.get("name") or "").strip()
+            if name:
+                return name
+    except Exception:
+        pass
+    return "ElevenLabs (custom)"
+
+
+def alignment_to_words(alignment: dict | None) -> list[dict]:
+    """Converts ElevenLabs character-level alignment arrays into word timings."""
+    if not alignment:
+        return []
+    chars = alignment.get("characters") or []
+    starts = alignment.get("character_start_times_seconds") or []
+    ends = alignment.get("character_end_times_seconds") or []
+    n = min(len(chars), len(starts), len(ends))
+    if n == 0:
+        return []
+
+    words = []
+    cur_chars: list[str] = []
+    cur_start: float | None = None
+    cur_end: float = 0.0
+
+    for i in range(n):
+        ch = chars[i]
+        s = float(starts[i])
+        e = float(ends[i])
+        if ch.isalnum():
+            if not cur_chars:
+                cur_start = s
+                cur_end = e
+            else:
+                cur_end = max(cur_end, e)
+            cur_chars.append(ch)
+        else:
+            if cur_chars and cur_start is not None:
+                w = "".join(cur_chars)
+                words.append(
+                    {
+                        "text": w,
+                        "norm": norm_word(w),
+                        "start": cur_start,
+                        "end": max(cur_start + 0.03, cur_end),
+                    }
+                )
+                cur_chars = []
+                cur_start = None
+                cur_end = 0.0
+
+    if cur_chars and cur_start is not None:
+        w = "".join(cur_chars)
+        words.append(
+            {
+                "text": w,
+                "norm": norm_word(w),
+                "start": cur_start,
+                "end": max(cur_start + 0.03, cur_end),
+            }
+        )
+    return words
+
+
+def synth_cue_elevenlabs(
+    cue: dict,
+    api_key: str,
+    voice_id: str,
+    model_id: str,
+    speed: float,
+    mp3_path: Path,
+    prev_text: str | None = None,
+    next_text: str | None = None,
+) -> list[dict]:
+    """Synthesizes a cue MP3 via ElevenLabs /with-timestamps and returns word timings."""
+    url = f"{ELEVEN_API_BASE}/text-to-speech/{voice_id}/with-timestamps?output_format=mp3_44100_128"
+    payload: dict = {
+        "text": cue["text"],
+        "model_id": model_id,
+    }
+    # eleven_multilingual_v2 rejects language_code with HTTP 400; omit it there.
+    if model_id != "eleven_multilingual_v2" and (
+        model_id.startswith("eleven_flash_v2_5")
+        or model_id.startswith("eleven_turbo_v2_5")
+        or model_id.startswith("eleven_v3")
+    ):
+        payload["language_code"] = "es"
+    if prev_text:
+        payload["previous_text"] = prev_text
+    if next_text:
+        payload["next_text"] = next_text
+    if abs(speed - 1.0) > 1e-3:
+        payload["voice_settings"] = {"speed": round(float(speed), 3)}
+
+    body = json.dumps(payload).encode("utf-8")
+    headers = {
+        "xi-api-key": api_key,
+        "Content-Type": "application/json",
+        "Accept": "application/json",
+    }
+
+    backoffs = [2.0, 5.0]
+    for attempt in range(3):
+        req = urllib.request.Request(url, data=body, headers=headers, method="POST")
+        try:
+            with urllib.request.urlopen(req, timeout=60) as resp:
+                data = json.loads(resp.read().decode("utf-8"))
+            audio_b64 = data.get("audio_base64")
+            if not audio_b64:
+                raise RuntimeError(f"ElevenLabs response missing audio_base64 for {cue['id']}")
+            mp3_path.write_bytes(base64.b64decode(audio_b64))
+            alignment = data.get("alignment") or data.get("normalized_alignment")
+            return alignment_to_words(alignment)
+        except urllib.error.HTTPError as e:
+            err_raw = e.read().decode("utf-8", errors="replace")[:500]
+            err_clean = _redact(err_raw, [api_key, voice_id])
+            if e.code in (429, 500, 502, 503, 504) and attempt < 2:
+                wait = backoffs[attempt]
+                print(f"[audio] ElevenLabs HTTP {e.code} on {cue['id']}, retrying in {wait:.0f}s...")
+                time.sleep(wait)
+                continue
+            raise RuntimeError(
+                f"ElevenLabs API error HTTP {e.code} on {cue['id']}: {err_clean}"
+            ) from None
+        except urllib.error.URLError as e:
+            reason = _redact(str(e.reason), [api_key, voice_id])
+            if attempt < 2:
+                wait = backoffs[attempt]
+                print(f"[audio] ElevenLabs network error on {cue['id']} ({reason}), retrying in {wait:.0f}s...")
+                time.sleep(wait)
+                continue
+            raise RuntimeError(f"ElevenLabs network error on {cue['id']}: {reason}") from None
+
+    raise RuntimeError(f"ElevenLabs synthesis exhausted retries for {cue['id']}")
+
+
+async def synth_cue_edge(cue: dict, rate: str, mp3_path: Path) -> list[dict]:
+    """Synthesizes a cue MP3 with edge-tts (lazy import) and returns WordBoundary list."""
+    import edge_tts
+
+    comm = edge_tts.Communicate(cue["text"], EDGE_VOICE, rate=rate, boundary="WordBoundary")
     words = []
     with open(mp3_path, "wb") as f:
         async for chunk in comm.stream():
@@ -582,32 +746,68 @@ def build_sfx_track(total_samples: int, scenes: dict, markers: dict) -> np.ndarr
     return buf
 
 
-async def build_all(rate: str = DEFAULT_RATE):
+async def build_all(
+    provider: str,
+    model_id: str = DEFAULT_ELEVEN_MODEL,
+    speed: float = 1.0,
+    rate: str = DEFAULT_RATE,
+) -> float:
     OUT_DIR.mkdir(parents=True, exist_ok=True)
     CUES_DIR.mkdir(parents=True, exist_ok=True)
     WEB_DIR.mkdir(parents=True, exist_ok=True)
 
-    print(f"[audio] Synthesizing cues with {VOICE} (rate={rate})...")
+    api_key = os.environ.get("ELEVEN_LABS_APIKEY", "").strip()
+    voice_id = os.environ.get("ELEVEN_LABS_VOICEID", "").strip()
+
+    if provider == "elevenlabs":
+        if not api_key or not voice_id:
+            raise RuntimeError("Missing ELEVEN_LABS_APIKEY or ELEVEN_LABS_VOICEID environment variables.")
+        voice_display_name = fetch_elevenlabs_voice_name(api_key, voice_id)
+        print(
+            f"[audio] Synthesizing cues with ElevenLabs "
+            f"(voice={voice_display_name}, model={model_id}, speed={speed:.2f})..."
+        )
+    else:
+        voice_display_name = EDGE_VOICE
+        print(f"[audio] Synthesizing cues with edge-tts ({EDGE_VOICE}, rate={rate})...")
+
     cursor = 0.0
     voice_segments = []
     cue_records = {}
     subtitles = []
     raw_markers = {}
 
-    for cue in SCRIPT_CUES:
+    for idx, cue in enumerate(SCRIPT_CUES):
         mp3_path = CUES_DIR / f"{cue['id']}.mp3"
         wav_path = CUES_DIR / f"{cue['id']}.wav"
-        words = await synth_cue(cue, rate, mp3_path)
+        if provider == "elevenlabs":
+            prev_text = SCRIPT_CUES[idx - 1]["text"] if idx > 0 else None
+            next_text = SCRIPT_CUES[idx + 1]["text"] if idx + 1 < len(SCRIPT_CUES) else None
+            words = synth_cue_elevenlabs(
+                cue,
+                api_key=api_key,
+                voice_id=voice_id,
+                model_id=model_id,
+                speed=speed,
+                mp3_path=mp3_path,
+                prev_text=prev_text,
+                next_text=next_text,
+            )
+            if idx + 1 < len(SCRIPT_CUES):
+                time.sleep(0.2)
+        else:
+            words = await synth_cue_edge(cue, rate, mp3_path)
+
         samples, trim_lead, dur = convert_to_wav_trim(mp3_path, wav_path)
 
         if words:
             adj_words = []
             for w in words:
-                ws = max(0.0, w["start"] - trim_lead)
+                ws = min(max(0.0, w["start"] - trim_lead), max(0.0, dur - 0.05))
                 we = min(dur, max(ws + 0.05, w["end"] - trim_lead))
                 adj_words.append({"text": w["text"], "norm": w["norm"], "start": ws, "end": we})
         else:
-            print(f"[audio] Warning: no WordBoundary for {cue['id']}, using proportional fallback")
+            print(f"[audio] Warning: no word timings for {cue['id']}, using proportional fallback")
             adj_words = build_fallback_words(cue["text"], dur)
 
         cursor += cue["lead_in"]
@@ -733,19 +933,25 @@ async def build_all(rate: str = DEFAULT_RATE):
         stderr=subprocess.DEVNULL,
     )
 
-    timeline = {
+    timeline: dict = {
         "fps": FPS,
         "width": 1080,
         "height": 1920,
         "totalFrames": total_frames,
         "duration": round(total_dur, 3),
-        "voice": VOICE,
-        "rate": rate,
+        "provider": provider,
+        "voice": voice_display_name,
         "scenes": scenes,
         "markers": raw_markers,
         "cues": {k: {kk: vv for kk, vv in v.items() if kk != "words"} for k, v in cue_records.items()},
         "subtitles": subtitles,
     }
+    if provider == "elevenlabs":
+        timeline["model"] = model_id
+        timeline["speed"] = round(float(speed), 3)
+    else:
+        timeline["rate"] = rate
+
     (WEB_DIR / "timeline.json").write_text(json.dumps(timeline, ensure_ascii=False, indent=2), encoding="utf-8")
 
     reveal_pct = 100.0 * s5_start / max(0.01, total_dur)
@@ -757,18 +963,30 @@ async def build_all(rate: str = DEFAULT_RATE):
 
 
 def main():
-    rate = DEFAULT_RATE
-    total_dur = asyncio.run(build_all(rate))
-    # Auto-tune rate lightly if outside [53.0, 60.5]s while keeping voice natural
-    if total_dur < 53.0 or total_dur > 60.5:
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--provider", choices=["auto", "elevenlabs", "edge"], default="auto")
+    parser.add_argument("--model", default=DEFAULT_ELEVEN_MODEL)
+    parser.add_argument("--speed", type=float, default=1.0)
+    parser.add_argument("--rate", default=DEFAULT_RATE)
+    args = parser.parse_args()
+
+    has_eleven = bool(os.environ.get("ELEVEN_LABS_APIKEY", "").strip() and os.environ.get("ELEVEN_LABS_VOICEID", "").strip())
+    provider = args.provider
+    if provider == "auto":
+        provider = "elevenlabs" if has_eleven else "edge"
+
+    total_dur = asyncio.run(build_all(provider=provider, model_id=args.model, speed=args.speed, rate=args.rate))
+
+    # Auto-tune rate lightly only for edge-tts (single-pass for ElevenLabs to save credits)
+    if provider == "edge" and (total_dur < 53.0 or total_dur > 60.5):
         target = 57.0
         fixed_pauses = 5.01
         pct = int(round(((total_dur - fixed_pauses) / (target - fixed_pauses) - 1.0) * 100))
         pct = max(-8, min(10, pct))
         new_rate = f"{pct:+d}%"
-        if new_rate != rate:
+        if new_rate != args.rate:
             print(f"[audio] Duration {total_dur:.2f}s outside [53.0, 60.5]s — re-running with rate={new_rate}")
-            asyncio.run(build_all(new_rate))
+            asyncio.run(build_all(provider="edge", model_id=args.model, speed=args.speed, rate=new_rate))
 
 
 if __name__ == "__main__":

@@ -1,0 +1,53 @@
+name: Generate ElevenLabs Audio
+
+on:
+  workflow_dispatch:
+    inputs:
+      video_dir:
+        description: "Video directory relative to repo root (e.g. videos/video-05-barras-de-carga)"
+        required: true
+        default: "videos/video-05-barras-de-carga"
+      model_id:
+        description: "ElevenLabs model_id"
+        required: false
+        default: "eleven_multilingual_v2"
+      speed:
+        description: "Speaking speed (0.7 to 1.2; 1.0 uses default voice speed)"
+        required: false
+        default: "1.0"
+
+jobs:
+  synthesize:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install audio dependencies
+        run: |
+          if ! command -v ffmpeg >/dev/null 2>&1; then
+            sudo apt-get update && sudo apt-get install -y ffmpeg
+          fi
+          python3 -m pip install --quiet numpy scipy
+
+      - name: Synthesize ElevenLabs voiceover & SFX master
+        working-directory: ${{ inputs.video_dir }}
+        env:
+          ELEVEN_LABS_APIKEY: ${{ secrets.ELEVEN_LABS_APIKEY }}
+          ELEVEN_LABS_VOICEID: ${{ secrets.ELEVEN_LABS_VOICEID }}
+        run: |
+          python3 generate_audio.py --provider elevenlabs --model "${{ inputs.model_id }}" --speed "${{ inputs.speed }}"
+
+      - name: Upload audio master and timeline artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: audio-output
+          retention-days: 1
+          path: |
+            ${{ inputs.video_dir }}/out/audio_master.wav
+            ${{ inputs.video_dir }}/web/timeline.json
