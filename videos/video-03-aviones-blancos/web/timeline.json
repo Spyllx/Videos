@@ -1,0 +1,604 @@
+{
+  "fps": 30,
+  "width": 1080,
+  "height": 1920,
+  "totalFrames": 1118,
+  "duration": 37.267,
+  "voice": "es-MX-DaliaNeural",
+  "rate": "-4%",
+  "scenes": {
+    "s1_start": 0.0,
+    "s1_end": 4.711,
+    "s2_start": 4.711,
+    "s2b_start": 7.159,
+    "s2_end": 15.068,
+    "s3_start": 15.068,
+    "s3_end": 22.618,
+    "s4_start": 22.618,
+    "s4b_start": 30.998,
+    "s4_end": 37.267
+  },
+  "markers": {
+    "t_blancos_q": 3.594,
+    "t_creatividad": 5.977,
+    "t_refleja": 8.48,
+    "t_radiacion": 9.04,
+    "t_fresca": 11.358,
+    "t_aire": 13.415,
+    "t_oscuros": 17.593,
+    "t_kilos": 18.934,
+    "t_combustible": 20.588,
+    "t_grietas": 25.903,
+    "t_abolladuras": 26.763,
+    "t_aceite": 28.052,
+    "t_seguridad": 29.836,
+    "t_ahorra": 33.355,
+    "t_salva": 34.332
+  },
+  "cues": {
+    "cue_01": {
+      "id": "cue_01",
+      "scene": 1,
+      "text": "¿Te has fijado en que casi todos los aviones comerciales son blancos?",
+      "start": 0.55,
+      "end": 4.301,
+      "duration": 3.751,
+      "word_count": 12
+    },
+    "cue_02": {
+      "id": "cue_02",
+      "scene": 2,
+      "text": "No es por falta de creatividad.",
+      "start": 4.851,
+      "end": 6.809,
+      "duration": 1.957,
+      "word_count": 6
+    },
+    "cue_03": {
+      "id": "cue_03",
+      "scene": 2,
+      "text": "Primero, el blanco refleja la radiación del sol y mantiene la cabina más fresca, lo que reduce el gasto en aire acondicionado.",
+      "start": 7.259,
+      "end": 14.578,
+      "duration": 7.319,
+      "word_count": 22
+    },
+    "cue_04": {
+      "id": "cue_04",
+      "scene": 3,
+      "text": "Segundo, pintar un avión entero de colores oscuros añade cientos de kilos extra y consume más combustible en cada vuelo.",
+      "start": 15.228,
+      "end": 22.128,
+      "duration": 6.901,
+      "word_count": 20
+    },
+    "cue_05": {
+      "id": "cue_05",
+      "scene": 4,
+      "text": "Tercero, sobre el blanco es mucho más fácil detectar grietas, abolladuras o fugas de aceite durante las inspecciones de seguridad.",
+      "start": 22.778,
+      "end": 30.508,
+      "duration": 7.73,
+      "word_count": 20
+    },
+    "cue_06": {
+      "id": "cue_06",
+      "scene": 4,
+      "text": "En aviación, el color literalmente ahorra dinero y salva vidas.",
+      "start": 31.158,
+      "end": 35.413,
+      "duration": 4.255,
+      "word_count": 10
+    }
+  },
+  "subtitles": [
+    {
+      "text": "¿TE HAS FIJADO",
+      "segments": [
+        {
+          "text": "¿TE HAS",
+          "hl": null
+        },
+        {
+          "text": "FIJADO",
+          "hl": null
+        }
+      ],
+      "accent": "default",
+      "start": 0.55,
+      "end": 1.315
+    },
+    {
+      "text": "QUE CASI TODOS",
+      "segments": [
+        {
+          "text": "QUE CASI",
+          "hl": null
+        },
+        {
+          "text": "TODOS",
+          "hl": null
+        }
+      ],
+      "accent": "default",
+      "start": 1.315,
+      "end": 2.083
+    },
+    {
+      "text": "LOS AVIONES COMERCIALES",
+      "segments": [
+        {
+          "text": "LOS AVIONES",
+          "hl": null
+        },
+        {
+          "text": "COMERCIALES",
+          "hl": null
+        }
+      ],
+      "accent": "default",
+      "start": 2.083,
+      "end": 3.385
+    },
+    {
+      "text": "SON BLANCOS?",
+      "segments": [
+        {
+          "text": "SON",
+          "hl": null
+        },
+        {
+          "text": "BLANCOS?",
+          "hl": "cyan"
+        }
+      ],
+      "accent": "cyan",
+      "start": 3.385,
+      "end": 4.372
+    },
+    {
+      "text": "NO ES POR FALTA",
+      "segments": [
+        {
+          "text": "NO ES POR",
+          "hl": null
+        },
+        {
+          "text": "FALTA",
+          "hl": null
+        }
+      ],
+      "accent": "default",
+      "start": 4.851,
+      "end": 5.847
+    },
+    {
+      "text": "DE CREATIVIDAD",
+      "segments": [
+        {
+          "text": "DE",
+          "hl": null
+        },
+        {
+          "text": "CREATIVIDAD",
+          "hl": "coral"
+        }
+      ],
+      "accent": "coral",
+      "start": 5.847,
+      "end": 6.885
+    },
+    {
+      "text": "PRIMERO:",
+      "segments": [
+        {
+          "text": "PRIMERO:",
+          "hl": "cyan"
+        }
+      ],
+      "accent": "cyan",
+      "start": 7.259,
+      "end": 7.66
+    },
+    {
+      "text": "EL BLANCO REFLEJA",
+      "segments": [
+        {
+          "text": "EL BLANCO",
+          "hl": null
+        },
+        {
+          "text": "REFLEJA",
+          "hl": "cyan"
+        }
+      ],
+      "accent": "cyan",
+      "start": 7.972,
+      "end": 8.91
+    },
+    {
+      "text": "LA RADIACIÓN DEL SOL",
+      "segments": [
+        {
+          "text": "LA",
+          "hl": null
+        },
+        {
+          "text": "RADIACIÓN",
+          "hl": "amber"
+        },
+        {
+          "text": "DEL SOL",
+          "hl": "amber"
+        }
+      ],
+      "accent": "amber",
+      "start": 8.91,
+      "end": 10.095
+    },
+    {
+      "text": "MANTIENE LA CABINA",
+      "segments": [
+        {
+          "text": "MANTIENE",
+          "hl": null
+        },
+        {
+          "text": "LA CABINA",
+          "hl": null
+        }
+      ],
+      "accent": "default",
+      "start": 10.095,
+      "end": 11.097
+    },
+    {
+      "text": "MÁS FRESCA",
+      "segments": [
+        {
+          "text": "MÁS",
+          "hl": "cyan"
+        },
+        {
+          "text": "FRESCA",
+          "hl": "cyan"
+        }
+      ],
+      "accent": "cyan",
+      "start": 11.097,
+      "end": 11.709
+    },
+    {
+      "text": "Y REDUCE EL GASTO",
+      "segments": [
+        {
+          "text": "Y REDUCE",
+          "hl": null
+        },
+        {
+          "text": "EL GASTO",
+          "hl": null
+        }
+      ],
+      "accent": "default",
+      "start": 11.996,
+      "end": 13.246
+    },
+    {
+      "text": "EN AIRE ACONDICIONADO",
+      "segments": [
+        {
+          "text": "EN",
+          "hl": null
+        },
+        {
+          "text": "AIRE ACONDICIONADO",
+          "hl": "cyan"
+        }
+      ],
+      "accent": "cyan",
+      "start": 13.246,
+      "end": 14.662
+    },
+    {
+      "text": "SEGUNDO:",
+      "segments": [
+        {
+          "text": "SEGUNDO:",
+          "hl": "cyan"
+        }
+      ],
+      "accent": "cyan",
+      "start": 15.228,
+      "end": 15.705
+    },
+    {
+      "text": "PINTAR UN AVIÓN",
+      "segments": [
+        {
+          "text": "PINTAR",
+          "hl": null
+        },
+        {
+          "text": "UN AVIÓN",
+          "hl": null
+        }
+      ],
+      "accent": "default",
+      "start": 16.017,
+      "end": 16.733
+    },
+    {
+      "text": "DE COLORES OSCUROS",
+      "segments": [
+        {
+          "text": "DE COLORES",
+          "hl": "coral"
+        },
+        {
+          "text": "OSCUROS",
+          "hl": "coral"
+        }
+      ],
+      "accent": "coral",
+      "start": 17.072,
+      "end": 18.036
+    },
+    {
+      "text": "AÑADE CIENTOS DE",
+      "segments": [
+        {
+          "text": "AÑADE",
+          "hl": null
+        },
+        {
+          "text": "CIENTOS DE",
+          "hl": null
+        }
+      ],
+      "accent": "default",
+      "start": 18.036,
+      "end": 18.934
+    },
+    {
+      "text": "KILOS EXTRA",
+      "segments": [
+        {
+          "text": "KILOS",
+          "hl": "coral"
+        },
+        {
+          "text": "EXTRA",
+          "hl": "coral"
+        }
+      ],
+      "accent": "coral",
+      "start": 18.934,
+      "end": 19.728
+    },
+    {
+      "text": "Y CONSUME MÁS",
+      "segments": [
+        {
+          "text": "Y CONSUME",
+          "hl": null
+        },
+        {
+          "text": "MÁS",
+          "hl": null
+        }
+      ],
+      "accent": "default",
+      "start": 19.728,
+      "end": 20.588
+    },
+    {
+      "text": "COMBUSTIBLE",
+      "segments": [
+        {
+          "text": "COMBUSTIBLE",
+          "hl": "amber"
+        }
+      ],
+      "accent": "amber",
+      "start": 20.588,
+      "end": 21.265
+    },
+    {
+      "text": "EN CADA VUELO",
+      "segments": [
+        {
+          "text": "EN CADA",
+          "hl": null
+        },
+        {
+          "text": "VUELO",
+          "hl": null
+        }
+      ],
+      "accent": "default",
+      "start": 21.265,
+      "end": 22.212
+    },
+    {
+      "text": "TERCERO:",
+      "segments": [
+        {
+          "text": "TERCERO:",
+          "hl": "cyan"
+        }
+      ],
+      "accent": "cyan",
+      "start": 22.778,
+      "end": 23.234
+    },
+    {
+      "text": "SOBRE EL BLANCO",
+      "segments": [
+        {
+          "text": "SOBRE EL",
+          "hl": null
+        },
+        {
+          "text": "BLANCO",
+          "hl": "cyan"
+        }
+      ],
+      "accent": "cyan",
+      "start": 23.534,
+      "end": 24.315
+    },
+    {
+      "text": "ES MÁS FÁCIL",
+      "segments": [
+        {
+          "text": "ES MÁS",
+          "hl": null
+        },
+        {
+          "text": "FÁCIL",
+          "hl": null
+        }
+      ],
+      "accent": "default",
+      "start": 24.315,
+      "end": 25.409
+    },
+    {
+      "text": "DETECTAR GRIETAS",
+      "segments": [
+        {
+          "text": "DETECTAR",
+          "hl": null
+        },
+        {
+          "text": "GRIETAS",
+          "hl": "coral"
+        }
+      ],
+      "accent": "coral",
+      "start": 25.409,
+      "end": 26.437
+    },
+    {
+      "text": "ABOLLADURAS",
+      "segments": [
+        {
+          "text": "ABOLLADURAS",
+          "hl": "amber"
+        }
+      ],
+      "accent": "amber",
+      "start": 26.763,
+      "end": 27.479
+    },
+    {
+      "text": "O FUGAS DE ACEITE",
+      "segments": [
+        {
+          "text": "O FUGAS DE",
+          "hl": null
+        },
+        {
+          "text": "ACEITE",
+          "hl": "coral"
+        }
+      ],
+      "accent": "coral",
+      "start": 27.479,
+      "end": 28.482
+    },
+    {
+      "text": "EN INSPECCIONES",
+      "segments": [
+        {
+          "text": "EN INSPECCIONES",
+          "hl": null
+        }
+      ],
+      "accent": "default",
+      "start": 28.482,
+      "end": 29.745
+    },
+    {
+      "text": "DE SEGURIDAD",
+      "segments": [
+        {
+          "text": "DE",
+          "hl": null
+        },
+        {
+          "text": "SEGURIDAD",
+          "hl": "cyan"
+        }
+      ],
+      "accent": "cyan",
+      "start": 29.745,
+      "end": 30.588
+    },
+    {
+      "text": "EN AVIACIÓN,",
+      "segments": [
+        {
+          "text": "EN",
+          "hl": null
+        },
+        {
+          "text": "AVIACIÓN,",
+          "hl": "cyan"
+        }
+      ],
+      "accent": "cyan",
+      "start": 31.158,
+      "end": 31.806
+    },
+    {
+      "text": "EL COLOR LITERALMENTE",
+      "segments": [
+        {
+          "text": "EL COLOR",
+          "hl": null
+        },
+        {
+          "text": "LITERALMENTE",
+          "hl": null
+        }
+      ],
+      "accent": "default",
+      "start": 32.17,
+      "end": 33.355
+    },
+    {
+      "text": "AHORRA DINERO",
+      "segments": [
+        {
+          "text": "AHORRA",
+          "hl": "cyan"
+        },
+        {
+          "text": "DINERO",
+          "hl": "cyan"
+        }
+      ],
+      "accent": "cyan",
+      "start": 33.355,
+      "end": 34.227
+    },
+    {
+      "text": "Y SALVA VIDAS",
+      "segments": [
+        {
+          "text": "Y",
+          "hl": null
+        },
+        {
+          "text": "SALVA VIDAS",
+          "hl": "coral"
+        }
+      ],
+      "accent": "coral",
+      "start": 34.227,
+      "end": 35.487
+    }
+  ]
+}

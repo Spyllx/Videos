@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=1080, height=1920, initial-scale=1.0" />
+  <title>Video 3 · ¿Por qué los aviones son blancos?</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div id="stage">
+    <!-- Persistent dark blueprint grid background -->
+    <div id="bg-layer">
+      <div class="bp-grid-minor"></div>
+      <div class="bp-grid-major"></div>
+      <div class="bp-vignette"></div>
+      <div class="corner-mark tl">+</div>
+      <div class="corner-mark tr">+</div>
+      <div class="corner-mark bl">+</div>
+      <div class="corner-mark br">+</div>
+      <div class="frame-bracket tl"></div>
+      <div class="frame-bracket tr"></div>
+      <div class="frame-bracket bl"></div>
+      <div class="frame-bracket br"></div>
+    </div>
+
+    <!-- Modular scene layers (crossfaded deterministically) -->
+    <section id="scene-1" class="scene-layer"></section>
+    <section id="scene-2" class="scene-layer"></section>
+    <section id="scene-3" class="scene-layer"></section>
+    <section id="scene-4" class="scene-layer"></section>
+
+    <!-- Persistent top HUD chrome -->
+    <header id="hud-top">
+      <div class="hud-brand">
+        <span class="hud-dot"></span>
+        <span id="hud-tag-text">AVIACIÓN // BLANCO</span>
+      </div>
+      <div id="step-pill" class="step-pill accent-cyan">
+        <span class="pill-dot"></span>
+        <span id="step-pill-text">• POR QUÉ SON BLANCOS</span>
+      </div>
+    </header>
+
+    <!-- Progress bar across bottom edge -->
+    <div id="timeline-rail">
+      <div id="timeline-fill"></div>
+    </div>
+
+    <!-- Synchronized 2–4 word floating subtitle pill -->
+    <div id="subtitle-wrap">
+      <div id="subtitle-pill" class="sub-accent-default">
+        <span id="subtitle-text"></span>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="main.js"></script>
+</body>
+</html>
