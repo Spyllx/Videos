@@ -229,19 +229,20 @@ def _redact(text: str, secrets: list[str]) -> str:
 def fetch_elevenlabs_voice_name(api_key: str, voice_id: str) -> str:
     """Best-effort fetch of voice display name; never logs or leaks secrets."""
     url = f"{ELEVEN_API_BASE}/voices/{voice_id}"
-    req = urllib.request.Request(
-        url,
-        headers={"xi-api-key": api_key, "Accept": "application/json"},
-        method="GET",
-    )
-    try:
-        with urllib.request.urlopen(req, timeout=20) as resp:
-            data = json.loads(resp.read().decode("utf-8"))
-            name = (data.get("name") or "").strip()
-            if name:
-                return name
-    except Exception:
-        pass
+    for headers in (
+        {"xi-api-key": api_key, "Accept": "application/json"},
+        {"Accept": "application/json"},
+    ):
+        req = urllib.request.Request(url, headers=headers, method="GET")
+        try:
+            with urllib.request.urlopen(req, timeout=20) as resp:
+                data = json.loads(resp.read().decode("utf-8"))
+                name = (data.get("name") or "").strip()
+                if name:
+                    short_name = name.split(" - ")[0].strip()
+                    return f"{short_name} (ElevenLabs)"
+        except Exception:
+            continue
     return "ElevenLabs (custom)"
 
 
@@ -751,13 +752,14 @@ async def build_all(
     model_id: str = DEFAULT_ELEVEN_MODEL,
     speed: float = 1.0,
     rate: str = DEFAULT_RATE,
+    voice_id_override: str = "",
 ) -> float:
     OUT_DIR.mkdir(parents=True, exist_ok=True)
     CUES_DIR.mkdir(parents=True, exist_ok=True)
     WEB_DIR.mkdir(parents=True, exist_ok=True)
 
     api_key = os.environ.get("ELEVEN_LABS_APIKEY", "").strip()
-    voice_id = os.environ.get("ELEVEN_LABS_VOICEID", "").strip()
+    voice_id = voice_id_override.strip() or os.environ.get("ELEVEN_LABS_VOICEID", "").strip()
 
     if provider == "elevenlabs":
         if not api_key or not voice_id:
@@ -968,14 +970,24 @@ def main():
     parser.add_argument("--model", default=DEFAULT_ELEVEN_MODEL)
     parser.add_argument("--speed", type=float, default=1.0)
     parser.add_argument("--rate", default=DEFAULT_RATE)
+    parser.add_argument("--voice-id", default="")
     args = parser.parse_args()
 
-    has_eleven = bool(os.environ.get("ELEVEN_LABS_APIKEY", "").strip() and os.environ.get("ELEVEN_LABS_VOICEID", "").strip())
+    effective_voice_id = args.voice_id.strip() or os.environ.get("ELEVEN_LABS_VOICEID", "").strip()
+    has_eleven = bool(os.environ.get("ELEVEN_LABS_APIKEY", "").strip() and effective_voice_id)
     provider = args.provider
     if provider == "auto":
         provider = "elevenlabs" if has_eleven else "edge"
 
-    total_dur = asyncio.run(build_all(provider=provider, model_id=args.model, speed=args.speed, rate=args.rate))
+    total_dur = asyncio.run(
+        build_all(
+            provider=provider,
+            model_id=args.model,
+            speed=args.speed,
+            rate=args.rate,
+            voice_id_override=args.voice_id,
+        )
+    )
 
     # Auto-tune rate lightly only for edge-tts (single-pass for ElevenLabs to save credits)
     if provider == "edge" and (total_dur < 53.0 or total_dur > 60.5):

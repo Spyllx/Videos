@@ -15,6 +15,10 @@ on:
         description: "Speaking speed (0.7 to 1.2; 1.0 uses default voice speed)"
         required: false
         default: "1.0"
+      voice_id:
+        description: "Optional premade/custom ElevenLabs voice_id override (defaults to ELEVEN_LABS_VOICEID secret)"
+        required: false
+        default: ""
 
 jobs:
   synthesize:
@@ -41,7 +45,7 @@ jobs:
           ELEVEN_LABS_APIKEY: ${{ secrets.ELEVEN_LABS_APIKEY }}
           ELEVEN_LABS_VOICEID: ${{ secrets.ELEVEN_LABS_VOICEID }}
         run: |
-          python3 generate_audio.py --provider elevenlabs --model "${{ inputs.model_id }}" --speed "${{ inputs.speed }}"
+          python3 generate_audio.py --provider elevenlabs --model "${{ inputs.model_id }}" --speed "${{ inputs.speed }}" --voice-id "${{ inputs.voice_id }}"
 
       - name: Upload audio master and timeline artifact
         uses: actions/upload-artifact@v4
