@@ -2,54 +2,54 @@
   "fps": 30,
   "width": 1080,
   "height": 1920,
-  "totalFrames": 1680,
-  "duration": 56.0,
-  "voice": "es-MX-DaliaNeural",
-  "rate": "-8%",
+  "totalFrames": 1646,
+  "duration": 54.867,
+  "provider": "elevenlabs",
+  "voice": "Laura (ElevenLabs)",
   "scenes": {
     "s1_start": 0.0,
     "s1_end": 6.148,
     "s2_start": 6.148,
-    "s2b_start": 12.703,
-    "s2_end": 16.662,
-    "s3_start": 16.662,
-    "s3b_start": 23.214,
-    "s3_end": 30.251,
-    "s4_start": 30.251,
-    "s4b_start": 35.194,
-    "s4_end": 42.138,
-    "s5_start": 42.138,
-    "s5b_start": 46.678,
-    "s5_end": 56.0
+    "s2b_start": 12.789,
+    "s2_end": 16.663,
+    "s3_start": 16.663,
+    "s3b_start": 23.287,
+    "s3_end": 30.127,
+    "s4_start": 30.127,
+    "s4b_start": 34.608,
+    "s4_end": 40.613,
+    "s5_start": 40.613,
+    "s5b_start": 44.955,
+    "s5_end": 54.867
   },
   "markers": {
-    "t_pantalla": 1.664,
-    "t_mintiendo": 2.588,
-    "t_miden": 4.314,
-    "t_real": 5.374,
-    "t_velocidad": 9.771,
-    "t_millones": 12.803,
-    "t_cierran": 13.849,
-    "t_congelo": 15.765,
-    "t_exacto": 19.11,
-    "t_trucos": 21.827,
-    "t_rapido": 23.852,
-    "t_ondas": 25.659,
-    "t_frenan": 27.276,
-    "t_noventa": 28.404,
-    "t_extrano": 30.729,
-    "t_mismo_4": 33.31,
-    "t_segundo": 37.552,
-    "t_porque": 38.544,
-    "t_mentira": 41.071,
-    "t_tiempo": 44.853,
-    "t_percepcion": 45.736,
-    "t_cerebro": 46.85,
-    "t_minuto": 48.141,
-    "t_movimiento": 48.915,
-    "t_abandona": 50.532,
-    "t_detiene": 52.353,
-    "t_mismo_5": 53.63
+    "t_pantalla": 1.736,
+    "t_mintiendo": 2.734,
+    "t_miden": 4.58,
+    "t_real": 5.509,
+    "t_velocidad": 9.955,
+    "t_millones": 12.889,
+    "t_cierran": 14.004,
+    "t_congelo": 15.803,
+    "t_exacto": 19.006,
+    "t_trucos": 21.606,
+    "t_rapido": 23.999,
+    "t_ondas": 25.683,
+    "t_frenan": 27.482,
+    "t_noventa": 28.423,
+    "t_extrano": 30.659,
+    "t_mismo_4": 33.131,
+    "t_segundo": 36.48,
+    "t_porque": 37.432,
+    "t_mentira": 39.719,
+    "t_tiempo": 43.232,
+    "t_percepcion": 44.056,
+    "t_cerebro": 45.238,
+    "t_minuto": 46.538,
+    "t_movimiento": 47.327,
+    "t_abandona": 49.127,
+    "t_detiene": 51.228,
+    "t_mismo_5": 52.517
   },
   "cues": {
     "cue_01": {
@@ -66,71 +66,71 @@
       "scene": 2,
       "text": "Los programadores descubrieron que si una barra avanza exactamente a la velocidad real de un archivo o descarga,",
       "start": 6.288,
-      "end": 12.563,
-      "duration": 6.274,
+      "end": 12.649,
+      "duration": 6.361,
       "word_count": 18
     },
     "cue_03": {
       "id": "cue_03",
       "scene": 2,
       "text": "millones de personas cierran la aplicación creyendo que se congeló.",
-      "start": 12.803,
-      "end": 16.362,
-      "duration": 3.56,
+      "start": 12.889,
+      "end": 16.363,
+      "duration": 3.475,
       "word_count": 10
     },
     "cue_04": {
       "id": "cue_04",
       "scene": 3,
       "text": "Por eso, en lugar de mostrarte el tiempo exacto, muchas apps usan animaciones con trucos visuales:",
-      "start": 16.822,
-      "end": 23.054,
-      "duration": 6.232,
+      "start": 16.823,
+      "end": 23.127,
+      "duration": 6.304,
       "word_count": 16
     },
     "cue_05": {
       "id": "cue_05",
       "scene": 3,
       "text": "arrancan rápido al inicio, añaden ondas o pulsos falsos y se frenan justo en el noventa y nueve por ciento.",
-      "start": 23.334,
-      "end": 29.951,
-      "duration": 6.617,
+      "start": 23.407,
+      "end": 29.827,
+      "duration": 6.42,
       "word_count": 20
     },
     "cue_06": {
       "id": "cue_06",
       "scene": 4,
       "text": "Lo más extraño es que el proceso dura exactamente lo mismo en ambos casos.",
-      "start": 30.411,
-      "end": 34.914,
-      "duration": 4.503,
+      "start": 30.287,
+      "end": 34.328,
+      "duration": 4.04,
       "word_count": 14
     },
     "cue_07": {
       "id": "cue_07",
       "scene": 4,
       "text": "Entonces, si no ahorra ni un segundo, ¿por qué los diseñadores se molestan en programar una mentira?",
-      "start": 35.314,
-      "end": 41.718,
-      "duration": 6.404,
+      "start": 34.728,
+      "end": 40.193,
+      "duration": 5.465,
       "word_count": 17
     },
     "cue_08": {
       "id": "cue_08",
       "scene": 5,
       "text": "Porque en diseño de software la espera no es solo tiempo, es percepción:",
-      "start": 42.298,
-      "end": 46.498,
-      "duration": 4.2,
+      "start": 40.773,
+      "end": 44.775,
+      "duration": 4.003,
       "word_count": 13
     },
     "cue_09": {
       "id": "cue_09",
       "scene": 5,
       "text": "tu cerebro tolera esperar un minuto si ve movimiento constante, pero abandona en segundos si la barra se detiene aunque falte lo mismo.",
-      "start": 46.798,
-      "end": 54.145,
-      "duration": 7.347,
+      "start": 45.075,
+      "end": 52.993,
+      "duration": 7.918,
       "word_count": 23
     }
   },
@@ -149,7 +149,7 @@
       ],
       "accent": "cyan",
       "start": 0.4,
-      "end": 1.46
+      "end": 1.492
     },
     {
       "text": "EN TU PANTALLA",
@@ -164,8 +164,8 @@
         }
       ],
       "accent": "default",
-      "start": 1.46,
-      "end": 2.208
+      "start": 1.492,
+      "end": 2.27
     },
     {
       "text": "TE ESTÁN MINTIENDO",
@@ -180,8 +180,8 @@
         }
       ],
       "accent": "coral",
-      "start": 2.208,
-      "end": 3.077
+      "start": 2.27,
+      "end": 3.187
     },
     {
       "text": "EN LA CARA",
@@ -192,8 +192,8 @@
         }
       ],
       "accent": "coral",
-      "start": 3.077,
-      "end": 3.634
+      "start": 3.187,
+      "end": 3.779
     },
     {
       "text": "Y NI SIQUIERA MIDEN",
@@ -208,8 +208,8 @@
         }
       ],
       "accent": "amber",
-      "start": 3.634,
-      "end": 4.735
+      "start": 3.779,
+      "end": 4.871
     },
     {
       "text": "EL PROGRESO REAL.",
@@ -224,8 +224,8 @@
         }
       ],
       "accent": "cyan",
-      "start": 4.735,
-      "end": 5.935
+      "start": 4.871,
+      "end": 5.951
     },
     {
       "text": "LOS PROGRAMADORES",
@@ -241,7 +241,7 @@
       ],
       "accent": "cyan",
       "start": 6.288,
-      "end": 7.095
+      "end": 7.261
     },
     {
       "text": "DESCUBRIERON QUE",
@@ -252,8 +252,8 @@
         }
       ],
       "accent": "default",
-      "start": 7.095,
-      "end": 7.774
+      "start": 7.261,
+      "end": 8.016
     },
     {
       "text": "SI UNA BARRA",
@@ -264,8 +264,8 @@
         }
       ],
       "accent": "default",
-      "start": 7.774,
-      "end": 8.44
+      "start": 8.016,
+      "end": 8.666
     },
     {
       "text": "AVANZA EXACTAMENTE",
@@ -280,8 +280,8 @@
         }
       ],
       "accent": "amber",
-      "start": 8.44,
-      "end": 9.595
+      "start": 8.666,
+      "end": 9.792
     },
     {
       "text": "A LA VELOCIDAD REAL",
@@ -296,8 +296,8 @@
         }
       ],
       "accent": "cyan",
-      "start": 9.595,
-      "end": 10.818
+      "start": 9.792,
+      "end": 10.86
     },
     {
       "text": "DE UN ARCHIVO O DESCARGA,",
@@ -312,8 +312,8 @@
         }
       ],
       "accent": "amber",
-      "start": 10.818,
-      "end": 12.629
+      "start": 10.86,
+      "end": 12.382
     },
     {
       "text": "MILLONES DE PERSONAS",
@@ -328,8 +328,8 @@
         }
       ],
       "accent": "amber",
-      "start": 12.803,
-      "end": 13.849
+      "start": 12.889,
+      "end": 14.004
     },
     {
       "text": "CIERRAN LA APLICACIÓN",
@@ -344,8 +344,8 @@
         }
       ],
       "accent": "coral",
-      "start": 13.849,
-      "end": 14.977
+      "start": 14.004,
+      "end": 15.118
     },
     {
       "text": "CREYENDO QUE",
@@ -356,8 +356,8 @@
         }
       ],
       "accent": "default",
-      "start": 14.977,
-      "end": 15.615
+      "start": 15.118,
+      "end": 15.675
     },
     {
       "text": "SE CONGELÓ.",
@@ -368,8 +368,8 @@
         }
       ],
       "accent": "coral",
-      "start": 15.615,
-      "end": 16.435
+      "start": 15.675,
+      "end": 16.431
     },
     {
       "text": "POR ESO,",
@@ -380,8 +380,8 @@
         }
       ],
       "accent": "default",
-      "start": 16.822,
-      "end": 17.249
+      "start": 16.823,
+      "end": 17.473
     },
     {
       "text": "EN LUGAR DE",
@@ -392,8 +392,8 @@
         }
       ],
       "accent": "default",
-      "start": 17.588,
-      "end": 18.105
+      "start": 17.473,
+      "end": 18.054
     },
     {
       "text": "MOSTRARTE EL TIEMPO EXACTO,",
@@ -408,8 +408,8 @@
         }
       ],
       "accent": "cyan",
-      "start": 18.105,
-      "end": 19.613
+      "start": 18.054,
+      "end": 19.667
     },
     {
       "text": "MUCHAS APPS",
@@ -420,8 +420,8 @@
         }
       ],
       "accent": "default",
-      "start": 19.966,
-      "end": 20.564
+      "start": 19.667,
+      "end": 20.457
     },
     {
       "text": "USAN ANIMACIONES",
@@ -432,8 +432,8 @@
         }
       ],
       "accent": "default",
-      "start": 20.564,
-      "end": 21.61
+      "start": 20.457,
+      "end": 21.444
     },
     {
       "text": "CON TRUCOS VISUALES:",
@@ -448,8 +448,8 @@
         }
       ],
       "accent": "amber",
-      "start": 21.61,
-      "end": 23.136
+      "start": 21.444,
+      "end": 22.733
     },
     {
       "text": "ARRANCAN RÁPIDO",
@@ -460,8 +460,8 @@
         }
       ],
       "accent": "cyan",
-      "start": 23.334,
-      "end": 24.274
+      "start": 23.407,
+      "end": 24.371
     },
     {
       "text": "AL INICIO,",
@@ -472,8 +472,8 @@
         }
       ],
       "accent": "default",
-      "start": 24.274,
-      "end": 24.871
+      "start": 24.371,
+      "end": 25.183
     },
     {
       "text": "AÑADEN ONDAS O PULSOS",
@@ -488,8 +488,8 @@
         }
       ],
       "accent": "amber",
-      "start": 25.197,
-      "end": 26.543
+      "start": 25.183,
+      "end": 26.704
     },
     {
       "text": "FALSOS",
@@ -500,8 +500,8 @@
         }
       ],
       "accent": "coral",
-      "start": 26.543,
-      "end": 27.059
+      "start": 26.704,
+      "end": 27.238
     },
     {
       "text": "Y SE FRENAN JUSTO",
@@ -520,8 +520,8 @@
         }
       ],
       "accent": "coral",
-      "start": 27.059,
-      "end": 28.132
+      "start": 27.238,
+      "end": 28.214
     },
     {
       "text": "EN EL NOVENTA Y NUEVE",
@@ -536,8 +536,8 @@
         }
       ],
       "accent": "amber",
-      "start": 28.132,
-      "end": 29.206
+      "start": 28.214,
+      "end": 29.154
     },
     {
       "text": "POR CIENTO.",
@@ -548,8 +548,8 @@
         }
       ],
       "accent": "amber",
-      "start": 29.206,
-      "end": 29.998
+      "start": 29.154,
+      "end": 29.909
     },
     {
       "text": "LO MÁS EXTRAÑO",
@@ -560,8 +560,8 @@
         }
       ],
       "accent": "amber",
-      "start": 30.411,
-      "end": 31.286
+      "start": 30.287,
+      "end": 31.204
     },
     {
       "text": "ES QUE EL PROCESO",
@@ -572,8 +572,8 @@
         }
       ],
       "accent": "default",
-      "start": 31.286,
-      "end": 32.114
+      "start": 31.204,
+      "end": 32.052
     },
     {
       "text": "DURA EXACTAMENTE",
@@ -588,8 +588,8 @@
         }
       ],
       "accent": "cyan",
-      "start": 32.114,
-      "end": 33.174
+      "start": 32.052,
+      "end": 33.004
     },
     {
       "text": "LO MISMO",
@@ -600,8 +600,8 @@
         }
       ],
       "accent": "cyan",
-      "start": 33.174,
-      "end": 33.772
+      "start": 33.004,
+      "end": 33.433
     },
     {
       "text": "EN AMBOS CASOS.",
@@ -612,8 +612,8 @@
         }
       ],
       "accent": "default",
-      "start": 33.772,
-      "end": 34.985
+      "start": 33.433,
+      "end": 34.409
     },
     {
       "text": "ENTONCES,",
@@ -624,8 +624,8 @@
         }
       ],
       "accent": "default",
-      "start": 35.314,
-      "end": 35.962
+      "start": 34.728,
+      "end": 35.562
     },
     {
       "text": "SI NO AHORRA",
@@ -636,8 +636,8 @@
         }
       ],
       "accent": "default",
-      "start": 36.247,
-      "end": 37.171
+      "start": 35.562,
+      "end": 36.259
     },
     {
       "text": "NI UN SEGUNDO,",
@@ -648,8 +648,8 @@
         }
       ],
       "accent": "coral",
-      "start": 37.171,
-      "end": 38.054
+      "start": 36.259,
+      "end": 37.234
     },
     {
       "text": "¿POR QUÉ LOS DISEÑADORES",
@@ -664,8 +664,8 @@
         }
       ],
       "accent": "amber",
-      "start": 38.367,
-      "end": 39.59
+      "start": 37.234,
+      "end": 38.384
     },
     {
       "text": "SE MOLESTAN EN",
@@ -676,8 +676,8 @@
         }
       ],
       "accent": "default",
-      "start": 39.59,
-      "end": 40.364
+      "start": 38.384,
+      "end": 39.092
     },
     {
       "text": "PROGRAMAR UNA MENTIRA?",
@@ -692,8 +692,8 @@
         }
       ],
       "accent": "coral",
-      "start": 40.364,
-      "end": 41.809
+      "start": 39.092,
+      "end": 40.3
     },
     {
       "text": "PORQUE EN",
@@ -704,8 +704,8 @@
         }
       ],
       "accent": "default",
-      "start": 42.298,
-      "end": 42.57
+      "start": 40.773,
+      "end": 41.177
     },
     {
       "text": "DISEÑO DE SOFTWARE",
@@ -716,8 +716,8 @@
         }
       ],
       "accent": "cyan",
-      "start": 42.57,
-      "end": 43.657
+      "start": 41.177,
+      "end": 42.187
     },
     {
       "text": "LA ESPERA",
@@ -728,8 +728,8 @@
         }
       ],
       "accent": "default",
-      "start": 43.657,
-      "end": 44.187
+      "start": 42.187,
+      "end": 42.721
     },
     {
       "text": "NO ES SOLO TIEMPO,",
@@ -740,8 +740,8 @@
         }
       ],
       "accent": "amber",
-      "start": 44.187,
-      "end": 45.247
+      "start": 42.721,
+      "end": 43.87
     },
     {
       "text": "ES PERCEPCIÓN:",
@@ -752,8 +752,8 @@
         }
       ],
       "accent": "cyan",
-      "start": 45.546,
-      "end": 46.582
+      "start": 43.87,
+      "end": 44.869
     },
     {
       "text": "TU CEREBRO",
@@ -764,8 +764,8 @@
         }
       ],
       "accent": "cyan",
-      "start": 46.798,
-      "end": 47.258
+      "start": 45.075,
+      "end": 45.667
     },
     {
       "text": "TOLERA ESPERAR",
@@ -776,8 +776,8 @@
         }
       ],
       "accent": "default",
-      "start": 47.258,
-      "end": 48.019
+      "start": 45.667,
+      "end": 46.468
     },
     {
       "text": "UN MINUTO",
@@ -788,8 +788,8 @@
         }
       ],
       "accent": "cyan",
-      "start": 48.019,
-      "end": 48.576
+      "start": 46.468,
+      "end": 47.049
     },
     {
       "text": "SI VE MOVIMIENTO CONSTANTE,",
@@ -804,8 +804,8 @@
         }
       ],
       "accent": "cyan",
-      "start": 48.576,
-      "end": 50.356
+      "start": 47.049,
+      "end": 48.616
     },
     {
       "text": "PERO ABANDONA",
@@ -820,8 +820,8 @@
         }
       ],
       "accent": "coral",
-      "start": 50.356,
-      "end": 50.994
+      "start": 48.906,
+      "end": 49.591
     },
     {
       "text": "EN SEGUNDOS",
@@ -832,8 +832,8 @@
         }
       ],
       "accent": "coral",
-      "start": 50.994,
-      "end": 51.592
+      "start": 49.591,
+      "end": 50.404
     },
     {
       "text": "SI LA BARRA",
@@ -844,8 +844,8 @@
         }
       ],
       "accent": "default",
-      "start": 51.592,
-      "end": 52.203
+      "start": 50.404,
+      "end": 51.101
     },
     {
       "text": "SE DETIENE",
@@ -856,8 +856,8 @@
         }
       ],
       "accent": "coral",
-      "start": 52.203,
-      "end": 52.815
+      "start": 51.101,
+      "end": 51.728
     },
     {
       "text": "AUNQUE FALTE LO MISMO.",
@@ -872,8 +872,10 @@
         }
       ],
       "accent": "amber",
-      "start": 52.815,
-      "end": 54.218
+      "start": 51.728,
+      "end": 53.121
     }
-  ]
+  ],
+  "model": "eleven_multilingual_v2",
+  "speed": 1.0
 }
