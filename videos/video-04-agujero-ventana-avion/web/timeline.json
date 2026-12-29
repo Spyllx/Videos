@@ -1,0 +1,970 @@
+{
+  "fps": 30,
+  "width": 1080,
+  "height": 1920,
+  "totalFrames": 1606,
+  "duration": 53.533,
+  "voice": "es-MX-DaliaNeural",
+  "rate": "+10%",
+  "scenes": {
+    "s1_start": 0.0,
+    "s1_end": 6.055,
+    "s2_start": 6.055,
+    "s2b_start": 8.021,
+    "s2_end": 14.264,
+    "s3_start": 14.264,
+    "s3b_start": 20.778,
+    "s3_end": 26.294,
+    "s4_start": 26.294,
+    "s4b_start": 35.037,
+    "s4_end": 39.522,
+    "s5_start": 39.522,
+    "s5b_start": 45.028,
+    "s5_end": 53.533
+  },
+  "markers": {
+    "t_cara": 2.71,
+    "t_agujero": 4.256,
+    "t_proposito": 5.074,
+    "t_defecto": 6.763,
+    "t_diez": 8.171,
+    "t_presion": 9.569,
+    "t_minuto": 12.467,
+    "t_fallara": 13.433,
+    "t_respirar": 16.878,
+    "t_congelaria": 19.23,
+    "t_una": 22.692,
+    "t_tres": 24.033,
+    "t_acrilico": 24.726,
+    "t_aranazos": 28.726,
+    "t_escudo": 30.721,
+    "t_exterior": 31.346,
+    "t_medio": 34.426,
+    "t_hueco": 36.708,
+    "t_como": 37.322,
+    "t_rompa": 38.64,
+    "t_equilibra": 40.215,
+    "t_carga": 42.885,
+    "t_respaldo": 44.271,
+    "t_aire": 47.338,
+    "t_fusible": 48.35,
+    "t_explote": 49.804
+  },
+  "cues": {
+    "cue_01": {
+      "id": "cue_01",
+      "scene": 1,
+      "text": "En cada vuelo comercial, justo al lado de tu cara, hay una ventana con un agujero hecho a propósito.",
+      "start": 0.45,
+      "end": 5.745,
+      "duration": 5.295,
+      "word_count": 19
+    },
+    "cue_02": {
+      "id": "cue_02",
+      "scene": 2,
+      "text": "Y no es un defecto de fábrica.",
+      "start": 6.195,
+      "end": 7.821,
+      "duration": 1.626,
+      "word_count": 7
+    },
+    "cue_03": {
+      "id": "cue_03",
+      "scene": 2,
+      "text": "A diez mil metros de altura, la presión afuera es tan baja que tu cuerpo no sobreviviría ni un minuto si el cristal fallara.",
+      "start": 8.121,
+      "end": 13.944,
+      "duration": 5.823,
+      "word_count": 24
+    },
+    "cue_04": {
+      "id": "cue_04",
+      "scene": 3,
+      "text": "Podrías pensar que ese agujero deja pasar aire para respirar, pero si así fuera, la cabina se congelaría al instante.",
+      "start": 14.424,
+      "end": 20.538,
+      "duration": 6.114,
+      "word_count": 20
+    },
+    "cue_05": {
+      "id": "cue_05",
+      "scene": 3,
+      "text": "En realidad, tu ventana no es una sola pieza: son tres paneles de acrílico separados.",
+      "start": 20.918,
+      "end": 25.974,
+      "duration": 5.056,
+      "word_count": 15
+    },
+    "cue_06": {
+      "id": "cue_06",
+      "scene": 4,
+      "text": "El panel que tú tocas es solo un protector contra arañazos. El verdadero escudo es el exterior, y el agujero está únicamente en el panel del medio.",
+      "start": 26.454,
+      "end": 34.807,
+      "duration": 8.352,
+      "word_count": 27
+    },
+    "cue_07": {
+      "id": "cue_07",
+      "scene": 4,
+      "text": "Pero si ese panel es el que tiene el hueco, ¿cómo evita que el cristal se rompa?",
+      "start": 35.157,
+      "end": 39.102,
+      "duration": 3.945,
+      "word_count": 17
+    },
+    "cue_08": {
+      "id": "cue_08",
+      "scene": 5,
+      "text": "Ese agujero equilibra la presión para que la capa exterior reciba toda la carga y la central quede como respaldo;",
+      "start": 39.682,
+      "end": 44.848,
+      "duration": 5.166,
+      "word_count": 20
+    },
+    "cue_09": {
+      "id": "cue_09",
+      "scene": 5,
+      "text": "en otras palabras, no es para dejar pasar aire: es el único fusible que evita que la ventana explote hacia afuera en pleno vuelo.",
+      "start": 45.168,
+      "end": 51.662,
+      "duration": 6.494,
+      "word_count": 24
+    }
+  },
+  "subtitles": [
+    {
+      "text": "EN CADA VUELO COMERCIAL,",
+      "segments": [
+        {
+          "text": "EN CADA",
+          "hl": null
+        },
+        {
+          "text": "VUELO COMERCIAL,",
+          "hl": "cyan"
+        }
+      ],
+      "accent": "cyan",
+      "start": 0.45,
+      "end": 1.529
+    },
+    {
+      "text": "JUSTO AL LADO",
+      "segments": [
+        {
+          "text": "JUSTO AL LADO",
+          "hl": null
+        }
+      ],
+      "accent": "default",
+      "start": 1.824,
+      "end": 2.483
+    },
+    {
+      "text": "DE TU CARA,",
+      "segments": [
+        {
+          "text": "DE TU",
+          "hl": null
+        },
+        {
+          "text": "CARA,",
+          "hl": null
+        }
+      ],
+      "accent": "default",
+      "start": 2.483,
+      "end": 2.96
+    },
+    {
+      "text": "HAY UNA VENTANA",
+      "segments": [
+        {
+          "text": "HAY UNA",
+          "hl": null
+        },
+        {
+          "text": "VENTANA",
+          "hl": "cyan"
+        }
+      ],
+      "accent": "cyan",
+      "start": 3.29,
+      "end": 3.972
+    },
+    {
+      "text": "CON UN AGUJERO",
+      "segments": [
+        {
+          "text": "CON UN",
+          "hl": null
+        },
+        {
+          "text": "AGUJERO",
+          "hl": "amber"
+        }
+      ],
+      "accent": "amber",
+      "start": 3.972,
+      "end": 4.733
+    },
+    {
+      "text": "HECHO A PROPÓSITO.",
+      "segments": [
+        {
+          "text": "HECHO A",
+          "hl": null
+        },
+        {
+          "text": "PROPÓSITO.",
+          "hl": "coral"
+        }
+      ],
+      "accent": "coral",
+      "start": 4.733,
+      "end": 5.805
+    },
+    {
+      "text": "Y NO ES UN",
+      "segments": [
+        {
+          "text": "Y NO ES UN",
+          "hl": null
+        }
+      ],
+      "accent": "default",
+      "start": 6.195,
+      "end": 6.763
+    },
+    {
+      "text": "DEFECTO DE FÁBRICA.",
+      "segments": [
+        {
+          "text": "DEFECTO",
+          "hl": "coral"
+        },
+        {
+          "text": "DE FÁBRICA.",
+          "hl": "coral"
+        }
+      ],
+      "accent": "coral",
+      "start": 6.763,
+      "end": 7.914
+    },
+    {
+      "text": "A DIEZ MIL METROS",
+      "segments": [
+        {
+          "text": "A",
+          "hl": null
+        },
+        {
+          "text": "DIEZ MIL METROS",
+          "hl": "amber"
+        }
+      ],
+      "accent": "amber",
+      "start": 8.121,
+      "end": 8.933
+    },
+    {
+      "text": "DE ALTURA,",
+      "segments": [
+        {
+          "text": "DE ALTURA,",
+          "hl": null
+        }
+      ],
+      "accent": "default",
+      "start": 8.933,
+      "end": 9.501
+    },
+    {
+      "text": "LA PRESIÓN AFUERA",
+      "segments": [
+        {
+          "text": "LA",
+          "hl": null
+        },
+        {
+          "text": "PRESIÓN",
+          "hl": "cyan"
+        },
+        {
+          "text": "AFUERA",
+          "hl": null
+        }
+      ],
+      "accent": "cyan",
+      "start": 9.501,
+      "end": 10.206
+    },
+    {
+      "text": "ES TAN BAJA",
+      "segments": [
+        {
+          "text": "ES TAN",
+          "hl": null
+        },
+        {
+          "text": "BAJA",
+          "hl": "coral"
+        }
+      ],
+      "accent": "coral",
+      "start": 10.206,
+      "end": 10.683
+    },
+    {
+      "text": "QUE TU CUERPO",
+      "segments": [
+        {
+          "text": "QUE TU CUERPO",
+          "hl": null
+        }
+      ],
+      "accent": "default",
+      "start": 10.683,
+      "end": 11.251
+    },
+    {
+      "text": "NO SOBREVIVIRÍA",
+      "segments": [
+        {
+          "text": "NO SOBREVIVIRÍA",
+          "hl": "coral"
+        }
+      ],
+      "accent": "coral",
+      "start": 11.251,
+      "end": 12.137
+    },
+    {
+      "text": "NI UN MINUTO",
+      "segments": [
+        {
+          "text": "NI UN",
+          "hl": null
+        },
+        {
+          "text": "MINUTO",
+          "hl": "coral"
+        }
+      ],
+      "accent": "coral",
+      "start": 12.137,
+      "end": 12.831
+    },
+    {
+      "text": "SI EL CRISTAL FALLARA.",
+      "segments": [
+        {
+          "text": "SI EL CRISTAL",
+          "hl": null
+        },
+        {
+          "text": "FALLARA.",
+          "hl": "coral"
+        }
+      ],
+      "accent": "coral",
+      "start": 12.831,
+      "end": 14.027
+    },
+    {
+      "text": "PODRÍAS PENSAR",
+      "segments": [
+        {
+          "text": "PODRÍAS",
+          "hl": null
+        },
+        {
+          "text": "PENSAR",
+          "hl": null
+        }
+      ],
+      "accent": "default",
+      "start": 14.424,
+      "end": 15.139
+    },
+    {
+      "text": "QUE ESE AGUJERO",
+      "segments": [
+        {
+          "text": "QUE ESE",
+          "hl": null
+        },
+        {
+          "text": "AGUJERO",
+          "hl": "amber"
+        }
+      ],
+      "accent": "amber",
+      "start": 15.139,
+      "end": 15.912
+    },
+    {
+      "text": "DEJA PASAR AIRE",
+      "segments": [
+        {
+          "text": "DEJA PASAR",
+          "hl": null
+        },
+        {
+          "text": "AIRE",
+          "hl": "cyan"
+        }
+      ],
+      "accent": "cyan",
+      "start": 15.912,
+      "end": 16.685
+    },
+    {
+      "text": "PARA RESPIRAR,",
+      "segments": [
+        {
+          "text": "PARA",
+          "hl": null
+        },
+        {
+          "text": "RESPIRAR,",
+          "hl": "cyan"
+        }
+      ],
+      "accent": "cyan",
+      "start": 16.685,
+      "end": 17.56
+    },
+    {
+      "text": "PERO SI ASÍ FUERA,",
+      "segments": [
+        {
+          "text": "PERO SI ASÍ",
+          "hl": null
+        },
+        {
+          "text": "FUERA,",
+          "hl": null
+        }
+      ],
+      "accent": "default",
+      "start": 17.56,
+      "end": 18.332
+    },
+    {
+      "text": "LA CABINA SE",
+      "segments": [
+        {
+          "text": "LA CABINA SE",
+          "hl": null
+        }
+      ],
+      "accent": "default",
+      "start": 18.628,
+      "end": 19.23
+    },
+    {
+      "text": "CONGELARÍA AL INSTANTE.",
+      "segments": [
+        {
+          "text": "CONGELARÍA",
+          "hl": "coral"
+        },
+        {
+          "text": "AL INSTANTE.",
+          "hl": "coral"
+        }
+      ],
+      "accent": "coral",
+      "start": 19.23,
+      "end": 20.631
+    },
+    {
+      "text": "EN REALIDAD, TU VENTANA",
+      "segments": [
+        {
+          "text": "EN REALIDAD,",
+          "hl": null
+        },
+        {
+          "text": "TU VENTANA",
+          "hl": "cyan"
+        }
+      ],
+      "accent": "cyan",
+      "start": 20.918,
+      "end": 22.34
+    },
+    {
+      "text": "NO ES UNA SOLA PIEZA:",
+      "segments": [
+        {
+          "text": "NO ES UNA",
+          "hl": null
+        },
+        {
+          "text": "SOLA PIEZA:",
+          "hl": "coral"
+        }
+      ],
+      "accent": "coral",
+      "start": 22.34,
+      "end": 23.442
+    },
+    {
+      "text": "SON TRES PANELES",
+      "segments": [
+        {
+          "text": "SON",
+          "hl": null
+        },
+        {
+          "text": "TRES PANELES",
+          "hl": "cyan"
+        }
+      ],
+      "accent": "cyan",
+      "start": 23.806,
+      "end": 24.669
+    },
+    {
+      "text": "DE ACRÍLICO SEPARADOS.",
+      "segments": [
+        {
+          "text": "DE",
+          "hl": null
+        },
+        {
+          "text": "ACRÍLICO",
+          "hl": "cyan"
+        },
+        {
+          "text": "SEPARADOS.",
+          "hl": null
+        }
+      ],
+      "accent": "cyan",
+      "start": 24.669,
+      "end": 26.048
+    },
+    {
+      "text": "EL PANEL QUE TÚ TOCAS",
+      "segments": [
+        {
+          "text": "EL PANEL QUE",
+          "hl": null
+        },
+        {
+          "text": "TÚ TOCAS",
+          "hl": null
+        }
+      ],
+      "accent": "default",
+      "start": 26.454,
+      "end": 27.465
+    },
+    {
+      "text": "ES SOLO UN PROTECTOR",
+      "segments": [
+        {
+          "text": "ES SOLO",
+          "hl": null
+        },
+        {
+          "text": "UN PROTECTOR",
+          "hl": "cyan"
+        }
+      ],
+      "accent": "cyan",
+      "start": 27.465,
+      "end": 28.396
+    },
+    {
+      "text": "CONTRA ARAÑAZOS.",
+      "segments": [
+        {
+          "text": "CONTRA",
+          "hl": null
+        },
+        {
+          "text": "ARAÑAZOS.",
+          "hl": null
+        }
+      ],
+      "accent": "default",
+      "start": 28.396,
+      "end": 29.408
+    },
+    {
+      "text": "EL VERDADERO ESCUDO",
+      "segments": [
+        {
+          "text": "EL VERDADERO",
+          "hl": null
+        },
+        {
+          "text": "ESCUDO",
+          "hl": "amber"
+        }
+      ],
+      "accent": "amber",
+      "start": 30.199,
+      "end": 31.108
+    },
+    {
+      "text": "ES EL EXTERIOR,",
+      "segments": [
+        {
+          "text": "ES EL",
+          "hl": null
+        },
+        {
+          "text": "EXTERIOR,",
+          "hl": "amber"
+        }
+      ],
+      "accent": "amber",
+      "start": 31.108,
+      "end": 31.778
+    },
+    {
+      "text": "Y EL AGUJERO ESTÁ",
+      "segments": [
+        {
+          "text": "Y EL",
+          "hl": null
+        },
+        {
+          "text": "AGUJERO",
+          "hl": "coral"
+        },
+        {
+          "text": "ESTÁ",
+          "hl": null
+        }
+      ],
+      "accent": "coral",
+      "start": 32.096,
+      "end": 32.96
+    },
+    {
+      "text": "ÚNICAMENTE EN EL PANEL",
+      "segments": [
+        {
+          "text": "ÚNICAMENTE",
+          "hl": null
+        },
+        {
+          "text": "EN EL PANEL",
+          "hl": null
+        }
+      ],
+      "accent": "default",
+      "start": 32.96,
+      "end": 34.278
+    },
+    {
+      "text": "DEL MEDIO.",
+      "segments": [
+        {
+          "text": "DEL",
+          "hl": null
+        },
+        {
+          "text": "MEDIO.",
+          "hl": "coral"
+        }
+      ],
+      "accent": "coral",
+      "start": 34.278,
+      "end": 34.896
+    },
+    {
+      "text": "PERO SI ESE PANEL",
+      "segments": [
+        {
+          "text": "PERO SI ESE",
+          "hl": null
+        },
+        {
+          "text": "PANEL",
+          "hl": null
+        }
+      ],
+      "accent": "default",
+      "start": 35.157,
+      "end": 36.026
+    },
+    {
+      "text": "ES EL QUE TIENE",
+      "segments": [
+        {
+          "text": "ES EL QUE TIENE",
+          "hl": null
+        }
+      ],
+      "accent": "default",
+      "start": 36.026,
+      "end": 36.617
+    },
+    {
+      "text": "EL HUECO,",
+      "segments": [
+        {
+          "text": "EL",
+          "hl": null
+        },
+        {
+          "text": "HUECO,",
+          "hl": "coral"
+        }
+      ],
+      "accent": "coral",
+      "start": 36.617,
+      "end": 37.015
+    },
+    {
+      "text": "¿CÓMO EVITA",
+      "segments": [
+        {
+          "text": "¿CÓMO",
+          "hl": "amber"
+        },
+        {
+          "text": "EVITA",
+          "hl": "amber"
+        }
+      ],
+      "accent": "amber",
+      "start": 37.322,
+      "end": 37.913
+    },
+    {
+      "text": "QUE EL CRISTAL",
+      "segments": [
+        {
+          "text": "QUE EL CRISTAL",
+          "hl": null
+        }
+      ],
+      "accent": "default",
+      "start": 37.913,
+      "end": 38.515
+    },
+    {
+      "text": "SE ROMPA?",
+      "segments": [
+        {
+          "text": "SE",
+          "hl": null
+        },
+        {
+          "text": "ROMPA?",
+          "hl": "coral"
+        }
+      ],
+      "accent": "coral",
+      "start": 38.515,
+      "end": 39.189
+    },
+    {
+      "text": "ESE AGUJERO",
+      "segments": [
+        {
+          "text": "ESE",
+          "hl": null
+        },
+        {
+          "text": "AGUJERO",
+          "hl": "cyan"
+        }
+      ],
+      "accent": "cyan",
+      "start": 39.682,
+      "end": 40.215
+    },
+    {
+      "text": "EQUILIBRA LA PRESIÓN",
+      "segments": [
+        {
+          "text": "EQUILIBRA LA",
+          "hl": "cyan"
+        },
+        {
+          "text": "PRESIÓN",
+          "hl": "cyan"
+        }
+      ],
+      "accent": "cyan",
+      "start": 40.215,
+      "end": 41.101
+    },
+    {
+      "text": "PARA QUE LA CAPA EXTERIOR",
+      "segments": [
+        {
+          "text": "PARA QUE LA",
+          "hl": null
+        },
+        {
+          "text": "CAPA EXTERIOR",
+          "hl": "amber"
+        }
+      ],
+      "accent": "amber",
+      "start": 41.101,
+      "end": 42.112
+    },
+    {
+      "text": "RECIBA TODA LA CARGA",
+      "segments": [
+        {
+          "text": "RECIBA",
+          "hl": null
+        },
+        {
+          "text": "TODA LA CARGA",
+          "hl": "amber"
+        }
+      ],
+      "accent": "amber",
+      "start": 42.112,
+      "end": 43.226
+    },
+    {
+      "text": "Y LA CENTRAL QUEDE",
+      "segments": [
+        {
+          "text": "Y LA",
+          "hl": null
+        },
+        {
+          "text": "CENTRAL",
+          "hl": "cyan"
+        },
+        {
+          "text": "QUEDE",
+          "hl": null
+        }
+      ],
+      "accent": "cyan",
+      "start": 43.226,
+      "end": 44.056
+    },
+    {
+      "text": "COMO RESPALDO;",
+      "segments": [
+        {
+          "text": "COMO",
+          "hl": null
+        },
+        {
+          "text": "RESPALDO;",
+          "hl": "cyan"
+        }
+      ],
+      "accent": "cyan",
+      "start": 44.056,
+      "end": 44.934
+    },
+    {
+      "text": "EN OTRAS PALABRAS,",
+      "segments": [
+        {
+          "text": "EN OTRAS",
+          "hl": null
+        },
+        {
+          "text": "PALABRAS,",
+          "hl": null
+        }
+      ],
+      "accent": "default",
+      "start": 45.168,
+      "end": 46.27
+    },
+    {
+      "text": "NO ES PARA PASAR AIRE:",
+      "segments": [
+        {
+          "text": "NO ES PARA",
+          "hl": null
+        },
+        {
+          "text": "PASAR AIRE:",
+          "hl": "coral"
+        }
+      ],
+      "accent": "coral",
+      "start": 46.27,
+      "end": 47.827
+    },
+    {
+      "text": "ES EL ÚNICO FUSIBLE",
+      "segments": [
+        {
+          "text": "ES EL ÚNICO",
+          "hl": null
+        },
+        {
+          "text": "FUSIBLE",
+          "hl": "amber"
+        }
+      ],
+      "accent": "amber",
+      "start": 47.827,
+      "end": 48.793
+    },
+    {
+      "text": "QUE EVITA QUE LA VENTANA",
+      "segments": [
+        {
+          "text": "QUE EVITA QUE",
+          "hl": null
+        },
+        {
+          "text": "LA VENTANA",
+          "hl": "cyan"
+        }
+      ],
+      "accent": "cyan",
+      "start": 48.793,
+      "end": 49.804
+    },
+    {
+      "text": "EXPLOTE HACIA AFUERA",
+      "segments": [
+        {
+          "text": "EXPLOTE",
+          "hl": "coral"
+        },
+        {
+          "text": "HACIA AFUERA",
+          "hl": "coral"
+        }
+      ],
+      "accent": "coral",
+      "start": 49.804,
+      "end": 50.85
+    },
+    {
+      "text": "EN PLENO VUELO.",
+      "segments": [
+        {
+          "text": "EN PLENO",
+          "hl": null
+        },
+        {
+          "text": "VUELO.",
+          "hl": "cyan"
+        }
+      ],
+      "accent": "cyan",
+      "start": 50.85,
+      "end": 51.74
+    }
+  ]
+}
