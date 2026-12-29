@@ -1,0 +1,19 @@
+{
+  "video_id": "video-05-barras-de-carga",
+  "category": "Diseño de software y UX",
+  "title": "La \"trampa\" en las barras de carga",
+  "caption": "Tu cerebro tolera esperar un minuto si ve movimiento constante, pero abandona en segundos si la barra se detiene aunque falte lo mismo.",
+  "hashtags": [
+    "#AprendeRapido",
+    "#DatosCuriosos",
+    "#Programacion",
+    "#Tecnologia",
+    "#SabiasQue"
+  ],
+  "format": {
+    "aspect_ratio": "9:16",
+    "width": 1080,
+    "height": 1920,
+    "fps": 30
+  }
+}
