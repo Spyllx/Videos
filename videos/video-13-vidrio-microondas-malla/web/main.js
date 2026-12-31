@@ -1,20 +1,17 @@
-import { easeInOutCubic, easeOutBack, easeOutCubic, lerp, norm, windowAlpha } from "./scenes/utils.js";
-import { mountScene1 } from "./scenes/scene1_hook.js";
-import { mountScene2 } from "./scenes/scene2_myths_power.js";
-import { mountScene3 } from "./scenes/scene3_glass_vs_metal.js";
-import { mountScene4 } from "./scenes/scene4_mesh_paradox.js";
-import { mountScene5 } from "./scenes/scene5_wavelength_reveal.js";
+import { easeInOutCubic, easeOutBack, easeOutCubic, lerp, norm } from "./scenes/utils.js";
+import { createScene3D } from "./scene3d.js";
 
 let timeline = null;
-let renderers = null;
+let stage3D = null;
 
-const elS1 = document.getElementById("scene-1");
-const elS2 = document.getElementById("scene-2");
-const elS3 = document.getElementById("scene-3");
-const elS4 = document.getElementById("scene-4");
-const elS5 = document.getElementById("scene-5");
+const elCanvas3D = document.getElementById("canvas-3d");
+const elLoopAnchor = document.getElementById("loop-anchor");
+const elFlash = document.getElementById("fx-flash");
 const elStepPill = document.getElementById("step-pill");
 const elStepText = document.getElementById("step-pill-text");
+const elCallout = document.getElementById("callout-card");
+const elCalloutKicker = document.getElementById("callout-kicker");
+const elCalloutMain = document.getElementById("callout-main");
 const elSubPill = document.getElementById("subtitle-pill");
 const elSubText = document.getElementById("subtitle-text");
 const elCtaPill = document.getElementById("subscribe-pill");
@@ -25,39 +22,121 @@ function escapeHTML(str) {
   return str.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
 }
 
-function updateTopPill(t, loopBlend) {
+function updateHudAndCallouts(t, loopBlend) {
   const sc = timeline.scenes;
-  let label = "REJILLA CON HUECOS · ¿PARA QUÉ?";
-  let cls = "accent-cyan";
+  const mk = timeline.markers;
 
-  if (loopBlend > 0.5) {
-    label = "REJILLA CON HUECOS · ¿PARA QUÉ?";
-    cls = "accent-cyan";
+  let pill = "REJILLA CON HUECOS · ¿PARA QUÉ?";
+  let pillCls = "accent-cyan";
+  let kicker = "";
+  let main = "";
+  let cCls = "callout-cyan";
+
+  if (loopBlend > 0.45) {
+    pill = "REJILLA CON HUECOS · ¿PARA QUÉ?";
+    pillCls = "accent-cyan";
   } else if (t >= sc.s5_start) {
-    label = t >= timeline.markers.t_doce ? "JAULA DE FARADAY · 12.2 CM VS 1 MM" : "ESCALA DE ONDAS · LUZ VS MICROONDA";
-    cls = "accent-emerald";
+    if (t >= mk.t_doce - 0.35) {
+      pill = "JAULA DE FARADAY · 12.2 CM VS 1 MM";
+      pillCls = "accent-emerald";
+      kicker = "DIFERENCIA DE ESCALA";
+      main = "LUZ: 0.0005 mm ✓  ·  ONDA: 12.2 cm ✕";
+      cCls = "callout-emerald";
+    } else {
+      pill = "ESCALA DE ONDAS · LUZ VS MICROONDA";
+      pillCls = "accent-emerald";
+      kicker = "POR TAMAÑO PURO";
+      main = "La luz pasa libre por el hueco de 1 mm";
+      cCls = "callout-cyan";
+    }
   } else if (t >= sc.s4_start) {
-    label = t >= timeline.markers.t_espera ? "LA PARADOJA DE LA LUZ" : "MALLA METÁLICA · AGUJEROS DE 1 MM";
-    cls = t >= timeline.markers.t_espera ? "accent-coral" : "accent-cyan";
+    if (t >= mk.t_espera - 0.1) {
+      pill = "LA PARADOJA DE LA LUZ";
+      pillCls = "accent-coral";
+      kicker = "¿CÓMO ES POSIBLE?";
+      main = "La luz sale… ¿por qué la radiación no?";
+      cCls = "callout-coral";
+    } else {
+      pill = "MALLA METÁLICA · SÁNDWICH 3 CAPAS";
+      pillCls = "accent-cyan";
+      kicker = "CORTE EXPLOTADO 3D";
+      main = "Vidrio · Malla metálica 1 mm · Vidrio";
+      cCls = "callout-cyan";
+    }
   } else if (t >= sc.s3_start) {
-    label = t >= timeline.markers.t_metal ? "METAL SÓLIDO · NO VES NADA" : "VIDRIO COMÚN · INVISIBLE A ONDAS";
-    cls = t >= timeline.markers.t_metal ? "accent-amber" : "accent-coral";
+    if (t >= mk.t_metal - 0.15) {
+      pill = "OPCIÓN B · METAL SÓLIDO";
+      pillCls = "accent-amber";
+      kicker = "LÁMINA CIEGA";
+      main = "Frena ondas · pero NO ves la comida";
+      cCls = "callout-amber";
+    } else {
+      pill = "OPCIÓN A · VIDRIO COMÚN";
+      pillCls = "accent-coral";
+      kicker = "PELIGRO REAL";
+      main = "El cristal solo deja escapar las ondas";
+      cCls = "callout-coral";
+    }
   } else if (t >= sc.s2_start) {
-    label = "1.000 VATIOS DETRÁS DEL VIDRIO";
-    cls = "accent-amber";
+    pill = "1.000 VATIOS DETRÁS DEL VIDRIO";
+    pillCls = "accent-amber";
+    if (t < mk.t_mil_vatios) {
+      kicker = "NI VENTILAR · NI REFORZAR";
+      main = "✕ No es adorno ni ventilación";
+      cCls = "callout-amber";
+    } else {
+      kicker = "CORTE INTERIOR · 2.45 GHz";
+      main = "1.000 W rebotando junto a tus ojos";
+      cCls = "callout-coral";
+    }
   } else if (t >= 2.84) {
-    label = "¿CÓMO TE PROTEGE UN HUECO?";
-    cls = "accent-coral";
+    pill = "¿CÓMO TE PROTEGE UN HUECO?";
+    pillCls = "accent-coral";
+    kicker = "MISTERIO FÍSICO";
+    main = "¿Por qué un agujero frena 1.000 W?";
+    cCls = "callout-coral";
   } else if (t >= 1.88) {
-    label = "⚡ 1.000 W VS TU VISTA";
-    cls = "accent-coral";
+    pill = "⚡ 1.000 W VS TU VISTA";
+    pillCls = "accent-coral";
+    kicker = "RAYOS X 3D";
+    main = "Ondas bloqueadas · Luz pasa libre";
+    cCls = "callout-coral";
   } else if (t >= 0.92) {
-    label = "ZOOM 5× · HUECOS DE 1 MM";
-    cls = "accent-amber";
+    pill = "MACRO 3D · HUECOS DE 1 MM";
+    pillCls = "accent-amber";
+    kicker = "ZOOM 5× REAL";
+    main = "Malla perforada Ø ≈ 1.0 mm";
+    cCls = "callout-amber";
   }
 
-  if (elStepText.textContent !== label) elStepText.textContent = label;
-  elStepPill.className = `step-pill ${cls}`;
+  if (elStepText.textContent !== pill) elStepText.textContent = pill;
+  elStepPill.className = `step-pill ${pillCls}`;
+
+  if (main && t >= 0.92 && loopBlend < 0.25 && t < sc.cta_start) {
+    if (elCalloutKicker.textContent !== kicker) elCalloutKicker.textContent = kicker;
+    if (elCalloutMain.textContent !== main) elCalloutMain.textContent = main;
+    elCallout.className = cCls;
+    elCallout.style.opacity = (1 - norm(loopBlend, 0.0, 0.25)).toFixed(3);
+  } else {
+    elCallout.style.opacity = "0";
+  }
+}
+
+function updateFlash(t) {
+  let a = 0;
+  let col = "#00e5ff";
+  if (t >= 0.92 && t < 1.01) {
+    a = (1 - norm(t, 0.92, 1.01)) * 0.42;
+    col = "#00e5ff";
+  } else if (t >= 1.88 && t < 1.97) {
+    a = (1 - norm(t, 1.88, 1.97)) * 0.44;
+    col = "#f8fbff";
+  } else if (t >= 2.84 && t < 2.93) {
+    a = (1 - norm(t, 2.84, 2.93)) * 0.40;
+    col = "#ff3b5c";
+  }
+  elFlash.style.background = col;
+  elFlash.style.opacity = a.toFixed(3);
 }
 
 function updateSubtitleAndCta(t, loopBlend) {
@@ -65,7 +144,6 @@ function updateSubtitleAndCta(t, loopBlend) {
   const ctaStart = sc.cta_start ?? (timeline.duration - 4.8);
   const fadeOutEnd = timeline.duration - 0.16;
 
-  // CTA pill sits cleanly above subtitles during cue_06 and fades smoothly out before Frame N-1
   if (t >= ctaStart && t <= fadeOutEnd) {
     const pIn = norm(t, ctaStart, ctaStart + 0.30);
     const pOut = 1 - norm(t, fadeOutEnd - 0.40, fadeOutEnd);
@@ -118,42 +196,17 @@ function updateSubtitleAndCta(t, loopBlend) {
 }
 
 function renderFrame(t) {
-  if (!timeline || !renderers) return;
+  if (!timeline || !stage3D) return;
   const sc = timeline.scenes;
   const loopStart = sc.loop_start ?? (timeline.duration - 0.70);
   const loopBlend = t >= loopStart ? easeInOutCubic(norm(t, loopStart, timeline.duration - 0.04)) : 0;
 
-  let a1 = windowAlpha(t, sc.s1_start, sc.s1_end, 0.0, 0.12);
-  const a2 = windowAlpha(t, sc.s2_start, sc.s2_end, 0.12, 0.30);
-  const a3 = windowAlpha(t, sc.s3_start, sc.s3_end, 0.26, 0.30);
-  const a4 = windowAlpha(t, sc.s4_start, sc.s4_end, 0.26, 0.28);
-  let a5 = windowAlpha(t, sc.s5_start, sc.s5_end + 1.0, 0.26, 0.0);
+  stage3D.render3D(t, timeline);
+  // Pixel-identical crossfade back to captured Frame 0 during final 0.70 s!
+  elLoopAnchor.style.opacity = loopBlend.toFixed(3);
 
-  if (loopBlend > 0) {
-    a1 = loopBlend;
-    a5 = a5 * (1 - loopBlend);
-  }
-
-  elS1.style.opacity = a1.toFixed(3);
-  elS2.style.opacity = a2.toFixed(3);
-  elS3.style.opacity = a3.toFixed(3);
-  elS4.style.opacity = a4.toFixed(3);
-  elS5.style.opacity = a5.toFixed(3);
-
-  elS1.style.transform = `scale(${lerp(1.015, 1.0, a1).toFixed(4)})`;
-  elS2.style.transform = `scale(${lerp(0.985, 1.0, a2).toFixed(4)})`;
-  elS3.style.transform = `scale(${lerp(0.988, 1.0, a3).toFixed(4)})`;
-  elS4.style.transform = `scale(${lerp(0.990, 1.0, a4).toFixed(4)})`;
-  elS5.style.transform = `scale(${lerp(0.992, 1.0, a5).toFixed(4)})`;
-
-  // Render Scene 1 at exact t=0.0 during final loop crossfade so Frame N-1 matches Frame 0!
-  if (a1 > 0.001) renderers.s1(loopBlend > 0 ? 0.0 : t, timeline);
-  if (a2 > 0.001) renderers.s2(t, timeline);
-  if (a3 > 0.001) renderers.s3(t, timeline);
-  if (a4 > 0.001) renderers.s4(t, timeline);
-  if (a5 > 0.001) renderers.s5(t, timeline);
-
-  updateTopPill(t, loopBlend);
+  updateFlash(t);
+  updateHudAndCallouts(t, loopBlend);
   updateSubtitleAndCta(t, loopBlend);
 
   const pct = loopBlend > 0
@@ -165,14 +218,14 @@ function renderFrame(t) {
 async function init() {
   const res = await fetch("timeline.json", { cache: "no-store" });
   timeline = await res.json();
-  renderers = {
-    s1: mountScene1(elS1),
-    s2: mountScene2(elS2),
-    s3: mountScene3(elS3),
-    s4: mountScene4(elS4),
-    s5: mountScene5(elS5),
-  };
+  stage3D = createScene3D(elCanvas3D);
   await document.fonts.ready;
+
+  // Render exact Frame 0 and snapshot it into #loop-anchor for flawless loop parity
+  stage3D.render3D(0.0, timeline);
+  const ctx = elLoopAnchor.getContext("2d");
+  ctx.drawImage(elCanvas3D, 0, 0);
+
   window.renderFrame = renderFrame;
   renderFrame(0);
   window.__stageReady = true;
@@ -180,6 +233,6 @@ async function init() {
 
 window.__stageReady = false;
 init().catch((err) => {
-  console.error("Stage init failed:", err);
+  console.error("3D stage init failed:", err);
   throw err;
 });

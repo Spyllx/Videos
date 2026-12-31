@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
 """
-Deterministically renders all frames of the 1080x1920 30 fps web animation
-using parallel Playwright Chromium workers via CDP Page.captureScreenshot,
-then encodes the final H.264/AAC MP4 with FFmpeg and verifies with ffprobe.
+Deterministically renders all frames of the 1080x1920 30 fps 3D Three.js WebGL2
+animation using parallel Playwright Chromium workers (SwiftShader) via CDP
+Page.captureScreenshot, then encodes the final H.264/AAC MP4 with FFmpeg and
+verifies with ffprobe.
 """
 
 import argparse
@@ -21,6 +22,8 @@ from pathlib import Path
 from playwright.sync_api import sync_playwright
 
 ROOT = Path(__file__).resolve().parent
+REPO_ROOT = ROOT.parent.parent
+VENDOR_DIR = REPO_ROOT / "scripts" / "vendor"
 WEB_DIR = ROOT / "web"
 OUT_DIR = ROOT / "out"
 FRAMES_DIR = OUT_DIR / "frames"
@@ -35,6 +38,21 @@ def _chrome_exec() -> str | None:
 
 
 class QuietHandler(http.server.SimpleHTTPRequestHandler):
+    def translate_path(self, path: str) -> str:
+        clean = path.split("?", 1)[0].split("#", 1)[0]
+        if clean.startswith("/vendor/"):
+            rel = clean[len("/vendor/"):].lstrip("/")
+            if ".." not in rel:
+                candidate = VENDOR_DIR / rel
+                if candidate.is_file():
+                    return str(candidate)
+        return super().translate_path(path)
+
+    def guess_type(self, path: str) -> str:
+        if path.endswith(".js") or path.endswith(".mjs"):
+            return "application/javascript"
+        return super().guess_type(path)
+
     def log_message(self, format, *args):
         pass
 
@@ -64,6 +82,11 @@ def _launch_browser(p):
             "--disable-background-timer-throttling",
             "--disable-renderer-backgrounding",
             "--force-color-profile=srgb",
+            "--use-gl=angle",
+            "--use-angle=swiftshader",
+            "--enable-unsafe-swiftshader",
+            "--enable-webgl",
+            "--ignore-gpu-blocklist",
         ],
     }
     if exe:
@@ -84,7 +107,7 @@ def render_chunk(args: tuple[int, int, int, int, int, str]):
         page = context.new_page()
         page.on("pageerror", lambda err: print(f"[w{worker_id} PAGEERROR] {err}", flush=True))
         page.goto(url, wait_until="load")
-        page.wait_for_function("() => window.__stageReady === true", timeout=30000)
+        page.wait_for_function("() => window.__stageReady === true", timeout=45000)
 
         cdp = context.new_cdp_session(page)
         for idx in range(start_idx, end_idx):
@@ -106,12 +129,17 @@ def render_chunk(args: tuple[int, int, int, int, int, str]):
 def keyframe_specs(timeline: dict) -> list[tuple[str, float]]:
     sc = timeline["scenes"]
     return [
-        ("01_s1_b1_frame0_hook", 0.0),
-        ("02_s1_b2_macro_5x", 1.25),
-        ("03_s1_b3_xray_flash", 2.25),
-        ("04_s1_b4_alert_slam", 3.25),
-        ("05_s5_share_follow_cta", sc["cta_start"] + 1.0),
-        ("06_s5_loop_end_frame", max(0.0, timeline["duration"] - 0.04)),
+        ("01_b1_hero3d_frame0", 0.0),
+        ("02_b2_macro3d_holes", 1.25),
+        ("03_b3_xray3d_cutaway", 2.25),
+        ("04_b4_alert3d_slam", 3.25),
+        ("05_s2_cavity3d_1000w", 8.74),
+        ("06_s3_glass3d_leak", 16.50),
+        ("07_s3_steel3d_opaque", 22.00),
+        ("08_s4_exploded3d_door", 29.80),
+        ("09_s5_faraday3d_scale", 42.20),
+        ("10_s5_cta_pill", sc["cta_start"] + 1.0),
+        ("11_s5_loop_end_frame", max(0.0, timeline["duration"] - 0.04)),
     ]
 
 
@@ -127,8 +155,9 @@ def capture_preview_only(timeline: dict, port: int):
         context = browser.new_context(viewport={"width": 1080, "height": 1920}, device_scale_factor=1)
         page = context.new_page()
         page.on("pageerror", lambda err: print(f"[preview PAGEERROR] {err}", flush=True))
+        page.on("console", lambda msg: print(f"[preview {msg.type}] {msg.text}") if msg.type == "error" else None)
         page.goto(url, wait_until="load")
-        page.wait_for_function("() => window.__stageReady === true", timeout=30000)
+        page.wait_for_function("() => window.__stageReady === true", timeout=45000)
 
         cdp = context.new_cdp_session(page)
         for name, ts in specs:
@@ -211,7 +240,7 @@ def main():
             for w in range(workers)
             if w * chunk_size < total_frames
         ]
-        print(f"[render] Capturing {total_frames} frames @ {fps} fps with {len(tasks)} workers...")
+        print(f"[render] Capturing {total_frames} frames @ {fps} fps with {len(tasks)} workers (WebGL2 SwiftShader)...")
         t0 = time.time()
         with multiprocessing.Pool(processes=len(tasks)) as pool:
             pool.map(render_chunk, tasks)

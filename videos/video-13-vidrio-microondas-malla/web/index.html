@@ -3,15 +3,16 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=1080, height=1920, initial-scale=1.0" />
-  <title>Video 13 · ¿Por qué la puerta de tu microondas tiene esa rejilla?</title>
+  <link rel="icon" href="data:," />
+  <title>Video 13 · 3D · ¿Por qué la puerta de tu microondas tiene esa rejilla?</title>
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
   <div id="stage">
-    <div id="bg-layer">
-      <div class="bp-grid-minor"></div>
-      <div class="bp-grid-major"></div>
-      <div class="bp-vignette"></div>
+    <canvas id="canvas-3d" width="1080" height="1920"></canvas>
+    <canvas id="loop-anchor" width="1080" height="1920"></canvas>
+
+    <div id="bg-hud-frame">
       <div class="corner-mark tl">+</div>
       <div class="corner-mark tr">+</div>
       <div class="corner-mark bl">+</div>
@@ -22,22 +23,25 @@
       <div class="frame-bracket br"></div>
     </div>
 
-    <section id="scene-1" class="scene-layer"></section>
-    <section id="scene-2" class="scene-layer"></section>
-    <section id="scene-3" class="scene-layer"></section>
-    <section id="scene-4" class="scene-layer"></section>
-    <section id="scene-5" class="scene-layer"></section>
+    <div id="fx-flash"></div>
 
     <header id="hud-top">
       <div class="hud-brand">
         <span class="hud-dot"></span>
-        <span id="hud-tag-text">FÍSICA // INGENIERÍA</span>
+        <span>FÍSICA // INGENIERÍA 3D</span>
       </div>
       <div id="step-pill" class="step-pill accent-cyan">
         <span class="pill-dot"></span>
         <span id="step-pill-text">REJILLA CON HUECOS · ¿PARA QUÉ?</span>
       </div>
     </header>
+
+    <div id="callout-wrap">
+      <div id="callout-card" class="callout-cyan">
+        <div id="callout-kicker"></div>
+        <div id="callout-main"></div>
+      </div>
+    </div>
 
     <div id="subscribe-wrap">
       <div id="subscribe-pill">
