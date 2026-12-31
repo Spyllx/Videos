@@ -12,6 +12,7 @@ Repositorio modular de videos cortos explicativos en formato vertical `9:16` (`1
 
 ## Estándares y herramientas
 
+- [`branding/`](branding/) — Kit gráfico oficial en estilo blueprint oscuro: foto de perfil (`1080×1080`), banner de YouTube (`2560×1440`) y portada de Facebook (`1640×624`).
 - [`FORMULA.md`](FORMULA.md) — Fórmula narrativa y de producción v2 basada en el benchmark de **@Stupy_Doo**, **@MildlyElsewhere**, **@zackdfilms** y Argo YTA (3 arquitecturas, escritura al revés, 3 pruebas del cronómetro, portadas `9:16` y `packaging.json` v2).
 - [`BRANDING_FIXES.md`](BRANDING_FIXES.md) — Guía lista para copiar con la unificación de handles, bios y correcciones manuales en YouTube, TikTok, Instagram y Facebook.
 - [`scripts/audit_packaging.py`](scripts/audit_packaging.py) — Validador automático de empaquetados v2 (anti-spoilers de formato, anti-`"Hashtags:"`, pregunta para comentarios, fuentes y hashtags por plataforma).
