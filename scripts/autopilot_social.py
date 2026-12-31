@@ -1333,6 +1333,196 @@ def cmd_quota(args: argparse.Namespace) -> int:
     return 0
 
 
+def resolve_active_phase(config: dict[str, Any], today_local: dt.date) -> dict[str, Any]:
+    phases = config.get("cadence_phases") or []
+    if not phases:
+        return {"name": "default", "videos_per_day": 2, "times": ["09:00:00", "20:00:00"]}
+    iso_today = today_local.isoformat()
+    for ph in phases:
+        start_d = str(ph.get("start_date") or "")
+        end_d = ph.get("end_date")
+        if iso_today >= start_d and (end_d is None or iso_today <= str(end_d)):
+            return ph
+    return phases[-1]
+
+
+def select_pending_queue_items(items: list[dict[str, Any]], capacity: int) -> list[dict[str, Any]]:
+    limit = max(0, int(capacity))
+    if limit == 0:
+        return []
+    selected: list[dict[str, Any]] = []
+    for item in items:
+        if not isinstance(item, dict):
+            continue
+        if str(item.get("status") or "").strip().lower() in ("pending", "partial"):
+            selected.append(item)
+            if len(selected) >= limit:
+                break
+    return selected
+
+
+def _write_json_atomic(path: Path, data: dict[str, Any]) -> None:
+    tmp = path.with_suffix(path.suffix + ".tmp")
+    tmp.write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    tmp.replace(path)
+
+
+def cmd_refill_queue(args: argparse.Namespace) -> int:
+    import subprocess
+
+    queue_path = Path(args.queue_file)
+    if not queue_path.is_absolute():
+        queue_path = REPO_ROOT / queue_path
+    cfg_path = Path(args.config)
+    if not cfg_path.is_absolute():
+        cfg_path = REPO_ROOT / cfg_path
+
+    config = json.loads(cfg_path.read_text(encoding="utf-8"))
+    queue_data = json.loads(queue_path.read_text(encoding="utf-8")) if queue_path.is_file() else {"items": []}
+    tz_name = str(config.get("timezone") or DEFAULT_TIMEZONE)
+    tz = ZoneInfo(tz_name)
+    now_local = dt.datetime.now(tz)
+    phase = resolve_active_phase(config, now_local.date())
+    active_times = parse_times(",".join(phase.get("times") or ["09:00:00", "20:00:00"]))
+
+    buffer_cfg = ((config.get("providers") or {}).get("buffer_free")) or {}
+    max_slots = int(buffer_cfg.get("max_scheduled_per_channel") or BUFFER_FREE_MAX_SCHEDULED_PER_CHANNEL)
+    target_fill = int(buffer_cfg.get("target_queue_fill") or 9)
+    max_per_run = max(1, int(args.max_per_run))
+
+    items = queue_data.setdefault("items", [])
+
+    if args.dry_run:
+        capacity = min(4, max_per_run)
+        pending = select_pending_queue_items(items, capacity)
+        sample_slots = compute_next_slots(len(pending), active_times, tz_name, now_local=now_local)
+        plan = [
+            {
+                "video_dir": it.get("video_dir"),
+                "status": it.get("status"),
+                "scheduled_for": it.get("scheduled_for") or (sample_slots[i] if i < len(sample_slots) else None),
+            }
+            for i, it in enumerate(pending)
+        ]
+        print(
+            json.dumps(
+                {
+                    "dryRun": True,
+                    "phase": phase.get("name"),
+                    "activeTimes": active_times,
+                    "capacity": capacity,
+                    "selectedCount": len(plan),
+                    "plan": plan,
+                },
+                ensure_ascii=False,
+                indent=2,
+            )
+        )
+        return 0
+
+    b_key = get_buffer_api_key(required=True)
+    b_status = buffer_get_queue_status(api_key=b_key, max_per_channel=max_slots, timezone_name=tz_name)
+    min_free = int(b_status["minFreeSlots"])
+    all_due = list(b_status["allScheduledDueAts"])
+
+    reserve = max(0, max_slots - target_fill)
+    if all_due:
+        latest_dt = dt.datetime.fromisoformat(all_due[-1].replace("Z", "+00:00")).astimezone(tz)
+        if (latest_dt - now_local).total_seconds() < 48 * 3600:
+            reserve = 0
+    else:
+        reserve = 0
+
+    capacity = min(max(0, min_free - reserve), max_per_run)
+    pending = select_pending_queue_items(items, capacity)
+    if not pending or capacity == 0:
+        print(
+            json.dumps(
+                {
+                    "phase": phase.get("name"),
+                    "activeTimes": active_times,
+                    "minFreeSlots": min_free,
+                    "capacity": capacity,
+                    "scheduled": 0,
+                    "message": "Sin huecos disponibles o sin videos pendientes en PUBLISH_QUEUE.json.",
+                },
+                ensure_ascii=False,
+                indent=2,
+            )
+        )
+        return 0
+
+    open_slots = compute_next_slots(len(pending), active_times, tz_name, existing_due_ats=all_due, now_local=now_local)
+    slot_idx = 0
+    results: list[dict[str, Any]] = []
+
+    for item in pending:
+        vdir_rel = str(item.get("video_dir") or "").strip()
+        if not vdir_rel:
+            continue
+        vdir = _resolve_video_dir(vdir_rel)
+        slot = item.get("scheduled_for")
+        if not slot:
+            if slot_idx >= len(open_slots):
+                break
+            slot = open_slots[slot_idx]
+            slot_idx += 1
+            item["scheduled_for"] = slot
+
+        video_file = find_default_video(vdir)
+        if video_file is None and args.render_missing:
+            print(f"[refill] Generando audio y video faltante para {vdir_rel} ...")
+            if (vdir / "generate_audio.py").is_file():
+                subprocess.run([sys.executable, "generate_audio.py"], cwd=vdir, check=True)
+            if find_default_video(vdir) is None and (vdir / "render_video.py").is_file():
+                subprocess.run([sys.executable, "render_video.py", "--workers", "2"], cwd=vdir, check=True)
+            video_file = find_default_video(vdir)
+
+        providers = item.setdefault("providers", {"zernio": None, "buffer": None})
+        missing_platforms: list[str] = []
+        if not providers.get("zernio"):
+            missing_platforms.extend(ZERNIO_FREE_PLATFORMS)
+        if not providers.get("buffer"):
+            missing_platforms.extend(BUFFER_FREE_PLATFORMS)
+
+        if not missing_platforms:
+            item["status"] = "scheduled"
+            _write_json_atomic(queue_path, queue_data)
+            continue
+
+        pub_res = _execute_publish(
+            video_dir=vdir,
+            video_file=video_file,
+            video_url=item.get("video_url"),
+            cover_file=None,
+            cover_url=item.get("cover_url"),
+            platforms=missing_platforms,
+            provider="auto",
+            scheduled_for=slot,
+            timezone=tz_name,
+            publish_now=False,
+            draft=False,
+            skip_validate=False,
+            dry_run=False,
+        )
+        if pub_res.get("zernio"):
+            z_obj = pub_res["zernio"]
+            providers["zernio"] = {"id": z_obj.get("id"), "status": z_obj.get("status")}
+        if pub_res.get("buffer"):
+            b_summary = []
+            for entry in pub_res["buffer"]:
+                post = (((entry.get("response") or {}).get("data") or {}).get("createPost") or {}).get("post") or {}
+                b_summary.append({"platform": entry.get("platform"), "id": post.get("id"), "status": post.get("status")})
+            providers["buffer"] = b_summary
+
+        item["status"] = "scheduled" if (providers.get("zernio") and providers.get("buffer")) else "partial"
+        _write_json_atomic(queue_path, queue_data)
+        results.append({"video_dir": vdir_rel, "scheduled_for": slot, "status": item["status"]})
+
+    print(json.dumps({"phase": phase.get("name"), "scheduled": len(results), "results": results}, ensure_ascii=False, indent=2))
+    return 0
+
+
 def cmd_fix_youtube_published(args: argparse.Namespace) -> int:
     fixes = build_youtube_fix_payloads(REPO_ROOT)
     if args.dry_run:
@@ -1511,6 +1701,17 @@ def build_parser() -> argparse.ArgumentParser:
     p_quota.add_argument("--max-slots", type=int, default=BUFFER_FREE_MAX_SCHEDULED_PER_CHANNEL)
     p_quota.add_argument("--dry-run", action="store_true")
     p_quota.set_defaults(func=cmd_quota)
+
+    p_refill = sub.add_parser(
+        "refill-queue",
+        help="Recarga la cola rotativa de Buffer Free y Zernio desde PUBLISH_QUEUE.json",
+    )
+    p_refill.add_argument("--queue-file", default="PUBLISH_QUEUE.json")
+    p_refill.add_argument("--config", default="AUTOPILOT_CONFIG.json")
+    p_refill.add_argument("--max-per-run", type=int, default=3)
+    p_refill.add_argument("--render-missing", action="store_true")
+    p_refill.add_argument("--dry-run", action="store_true")
+    p_refill.set_defaults(func=cmd_refill_queue)
 
     p_fix = sub.add_parser(
         "fix-youtube-published",

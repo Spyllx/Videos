@@ -1,0 +1,6 @@
+{
+  "schema_version": 1,
+  "config_path": "AUTOPILOT_CONFIG.json",
+  "notes": "Pending videos here are automatically rendered (if needed) and scheduled into Zernio Free (YT+TT) and Buffer Free (IG+FB) by .github/workflows/rolling-queue.yml every 6 hours, respecting Buffer Free's 10-post/channel rolling cap.",
+  "items": []
+}

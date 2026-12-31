@@ -1,0 +1,105 @@
+name: Rolling Queue Auto-Refill ($0/mo · 2-3/day)
+
+on:
+  schedule:
+    # Runs every 6 hours (03:00, 09:00, 15:00, 21:00 America/Caracas)
+    - cron: "0 1,7,13,19 * * *"
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "Simular recarga sin publicar ni hacer commit"
+        required: false
+        type: boolean
+        default: false
+      max_per_run:
+        description: "Máximo de videos a programar en esta corrida"
+        required: false
+        default: "3"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: rolling-queue-refill
+  cancel-in-progress: false
+
+jobs:
+  refill:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Validate packaging.json files
+        run: python3 scripts/audit_packaging.py
+
+      - name: Check if PUBLISH_QUEUE.json has pending items
+        id: queue_check
+        run: |
+          python3 - <<'PY' >> "$GITHUB_OUTPUT"
+          import json, pathlib
+          qpath = pathlib.Path("PUBLISH_QUEUE.json")
+          items = json.loads(qpath.read_text(encoding="utf-8")).get("items", []) if qpath.is_file() else []
+          pending = [it for it in items if it.get("status") in ("pending", "partial")]
+          print(f"pending_count={len(pending)}")
+          PY
+
+      - name: Inspect live quota (always runs)
+        env:
+          ZERNIO_API_KEY: ${{ secrets.ZERNIO_API_KEY }}
+          BUFFER_API_KEY: ${{ secrets.BUFFER_API_KEY }}
+        run: |
+          TIMES=$(python3 - <<'PY'
+          import datetime as dt, json, pathlib
+          from zoneinfo import ZoneInfo
+          cfg = json.loads(pathlib.Path("AUTOPILOT_CONFIG.json").read_text(encoding="utf-8"))
+          today = dt.datetime.now(ZoneInfo(cfg["timezone"])).date().isoformat()
+          chosen = cfg["cadence_phases"][0]["times"]
+          for ph in cfg["cadence_phases"]:
+              if today >= ph["start_date"] and (ph["end_date"] is None or today <= ph["end_date"]):
+                  chosen = ph["times"]
+          print(",".join(chosen))
+          PY
+          )
+          echo "ACTIVE_TIMES=$TIMES" >> "$GITHUB_ENV"
+          python3 scripts/autopilot_social.py quota --provider auto --times "$TIMES" --timezone America/Caracas
+
+      - name: Install render & Kokoro-82M TTS dependencies (only when pending items exist)
+        if: steps.queue_check.outputs.pending_count != '0' && inputs.dry_run != true
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg espeak-ng
+          python3 -m pip install --quiet numpy scipy soundfile kokoro-onnx playwright Pillow
+          python3 -m playwright install chromium
+
+      - name: Refill rolling queue from PUBLISH_QUEUE.json
+        if: steps.queue_check.outputs.pending_count != '0'
+        env:
+          ZERNIO_API_KEY: ${{ secrets.ZERNIO_API_KEY }}
+          BUFFER_API_KEY: ${{ secrets.BUFFER_API_KEY }}
+          DRY_RUN: ${{ inputs.dry_run }}
+          MAX_PER_RUN: ${{ inputs.max_per_run }}
+        run: |
+          ARGS=("refill-queue" "--queue-file" "PUBLISH_QUEUE.json" "--config" "AUTOPILOT_CONFIG.json" "--max-per-run" "${MAX_PER_RUN:-3}")
+          if [ "$DRY_RUN" = "true" ]; then
+            ARGS+=("--dry-run")
+          else
+            ARGS+=("--render-missing")
+          fi
+          python3 scripts/autopilot_social.py "${ARGS[@]}"
+
+      - name: Commit updated PUBLISH_QUEUE.json
+        if: steps.queue_check.outputs.pending_count != '0' && inputs.dry_run != true
+        run: |
+          if ! git diff --quiet PUBLISH_QUEUE.json; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add PUBLISH_QUEUE.json
+            git commit -m "Update PUBLISH_QUEUE.json after rolling-queue refill"
+            git push origin main
+          fi

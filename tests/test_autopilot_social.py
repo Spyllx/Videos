@@ -339,6 +339,50 @@ class TestAutopilotSocial(unittest.TestCase):
         self.assertEqual(data["buffer"]["minFreeSlots"], 4)
         self.assertEqual(len(data["recommendedNextSlots"]), 4)
 
+    def test_resolve_active_phase_and_select_pending(self) -> None:
+        import datetime as dt
+
+        cfg = json.loads((REPO_ROOT / "AUTOPILOT_CONFIG.json").read_text(encoding="utf-8"))
+        ph1 = ap.resolve_active_phase(cfg, dt.date(2027, 1, 2))
+        self.assertEqual(ph1["videos_per_day"], 2)
+        self.assertEqual(ph1["times"], ["09:00:00", "20:00:00"])
+
+        ph2 = ap.resolve_active_phase(cfg, dt.date(2027, 1, 8))
+        self.assertEqual(ph2["videos_per_day"], 3)
+        self.assertEqual(ph2["times"], ["08:00:00", "14:00:00", "20:00:00"])
+
+        items = [
+            {"video_dir": "videos/v1", "status": "scheduled"},
+            {"video_dir": "videos/v2", "status": "partial"},
+            {"video_dir": "videos/v3", "status": "pending"},
+            {"video_dir": "videos/v4", "status": "pending"},
+        ]
+        selected = ap.select_pending_queue_items(items, capacity=2)
+        self.assertEqual([it["video_dir"] for it in selected], ["videos/v2", "videos/v3"])
+
+    def test_cli_dry_run_refill_queue(self) -> None:
+        script = str(SCRIPTS_DIR / "autopilot_social.py")
+        res = subprocess.run(
+            [
+                sys.executable,
+                script,
+                "refill-queue",
+                "--queue-file",
+                "PUBLISH_QUEUE.json",
+                "--config",
+                "AUTOPILOT_CONFIG.json",
+                "--dry-run",
+            ],
+            cwd=REPO_ROOT,
+            capture_output=True,
+            text=True,
+            check=False,
+        )
+        self.assertEqual(res.returncode, 0, msg=res.stderr)
+        data = json.loads(res.stdout)
+        self.assertTrue(data["dryRun"])
+        self.assertIn("activeTimes", data)
+
 
 if __name__ == "__main__":
     unittest.main()

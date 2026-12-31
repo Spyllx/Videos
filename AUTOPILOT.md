@@ -78,6 +78,10 @@ python3 scripts/autopilot_social.py analytics --days 30
 
 También puedes dispararlo desde GitHub Actions con [`.github/workflows/autopublish.yml`](.github/workflows/autopublish.yml) (`action=quota`, `action=publish`, etc.).
 
+Para recargar la cola automáticamente cada 6 horas sin pagar nada:
+- Añade los nuevos videos en [`PUBLISH_QUEUE.json`](PUBLISH_QUEUE.json) con `"status": "pending"`.
+- El workflow [`.github/workflows/rolling-queue.yml`](.github/workflows/rolling-queue.yml) corre cada 6 horas (`03:00`, `09:00`, `15:00` y `21:00 VET`), revisa los espacios libres reales de Buffer Free, renderiza si falta el MP4 con Kokoro-82M (Apache-2.0) y ejecuta `python3 scripts/autopilot_social.py refill-queue` respetando siempre el límite de 10/canal.
+
 ---
 
 ## Pruebas locales
