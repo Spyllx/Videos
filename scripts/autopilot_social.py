@@ -1090,12 +1090,16 @@ def cmd_fix_youtube_published(args: argparse.Namespace) -> int:
     results = []
     for fix in fixes:
         vid = fix["videoId"]
-        print(f"[edit] Corrigiendo {vid} ({fix['label']}) ...")
+        body_json = json.dumps(fix["body"], ensure_ascii=False, sort_keys=True)
+        edit_digest = hashlib.sha256(f"{account_id}|{vid}|{body_json}".encode("utf-8")).hexdigest()[:32]
+        edit_idem = f"aprende-rapido-yt-edit-{edit_digest}"
+        print(f"[edit] Corrigiendo {vid} ({fix['label']}) (Idempotency-Key: {edit_idem}) ...")
         resp = _request_json(
             "POST",
             f"/accounts/{account_id}/youtube-videos/{vid}/edits",
             api_key,
             body=fix["body"],
+            extra_headers={"Idempotency-Key": edit_idem},
         )
         results.append({"videoId": vid, "response": resp})
     print(json.dumps(results, ensure_ascii=False, indent=2))
