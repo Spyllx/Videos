@@ -93,7 +93,7 @@
     }
   ],
   "last_quota_after": {
-    "checkedAt": "2026-12-31T14:52:23.802469-04:00",
+    "checkedAt": "2026-12-31T16:18:48.659201-04:00",
     "maxSlotsPerChannel": 10,
     "minFreeSlots": 2,
     "channels": {
@@ -132,8 +132,8 @@
     }
   },
   "recommended_next_slots": [
-    "2027-01-03T09:00:00",
-    "2027-01-04T09:00:00"
+    "2026-12-31T21:00:00",
+    "2027-01-01T13:00:00"
   ],
   "last_quota_before": {
     "checkedAt": "2026-12-31T14:46:02.157664-04:00",
