@@ -1,0 +1,454 @@
+{
+  "fps": 30,
+  "width": 1080,
+  "height": 1920,
+  "totalFrames": 1347,
+  "duration": 44.9,
+  "provider": "elevenlabs",
+  "voice": "ElevenLabs (custom)",
+  "scenes": {
+    "s1_start": 0.0,
+    "s1_end": 6.189,
+    "s2_start": 6.189,
+    "s2_end": 18.551,
+    "s3_start": 18.551,
+    "s3_end": 32.411,
+    "s4_start": 32.411,
+    "s4_end": 44.9
+  },
+  "markers": {
+    "t_tercio": 1.418,
+    "t_exacto": 5.203,
+    "t_cuadros": 10.409,
+    "t_angulo": 13.625,
+    "t_arrancado": 15.343,
+    "t_borrar": 20.443,
+    "t_rompe": 21.464,
+    "t_recupera": 27.281,
+    "t_reed": 33.33,
+    "t_treinta": 35.165,
+    "t_reconstruye": 41.283
+  },
+  "cues": {
+    "cue_01": {
+      "id": "cue_01",
+      "scene": 1,
+      "text": "Arráncale casi un tercio a un código QR… y tu celular todavía abre el enlace exacto.",
+      "start": 0.35,
+      "end": 5.969,
+      "duration": 5.619,
+      "word_count": 16
+    },
+    "cue_02": {
+      "id": "cue_02",
+      "scene": 2,
+      "text": "No es inteligencia artificial adivinando lo que falta. Aunque los tres cuadros gigantes de las esquinas le dicen a la cámara en qué ángulo está, el pedazo arrancado sí contenía parte del enlace original.",
+      "start": 6.329,
+      "end": 18.331,
+      "duration": 12.002,
+      "word_count": 34
+    },
+    "cue_03": {
+      "id": "cue_03",
+      "scene": 3,
+      "text": "En una dirección web escrita, borrar dos letras rompe todo por completo. Aquí faltan decenas de puntos negros y blancos… ¿cómo recupera tu teléfono, sin internet extra, un mensaje que ya no está en el papel?",
+      "start": 18.711,
+      "end": 32.091,
+      "duration": 13.38,
+      "word_count": 36
+    },
+    "cue_04": {
+      "id": "cue_04",
+      "scene": 4,
+      "text": "Con código Reed-Solomon: hasta un treinta por ciento son ecuaciones de respaldo ocultas en la rejilla. El escáner resuelve la fórmula y reconstruye el dato intacto.",
+      "start": 32.571,
+      "end": 43.046,
+      "duration": 10.475,
+      "word_count": 27
+    }
+  },
+  "subtitles": [
+    {
+      "text": "ARRÁNCALE CASI UN TERCIO",
+      "segments": [
+        {
+          "text": "ARRÁNCALE CASI",
+          "hl": null
+        },
+        {
+          "text": "UN TERCIO",
+          "hl": "coral"
+        }
+      ],
+      "accent": "coral",
+      "start": 0.35,
+      "end": 1.952
+    },
+    {
+      "text": "A UN CÓDIGO QR…",
+      "segments": [
+        {
+          "text": "A UN",
+          "hl": null
+        },
+        {
+          "text": "CÓDIGO QR…",
+          "hl": "cyan"
+        }
+      ],
+      "accent": "cyan",
+      "start": 1.952,
+      "end": 2.962
+    },
+    {
+      "text": "Y TU CELULAR",
+      "segments": [
+        {
+          "text": "Y TU CELULAR",
+          "hl": null
+        }
+      ],
+      "accent": "default",
+      "start": 3.345,
+      "end": 4.1
+    },
+    {
+      "text": "TODAVÍA ABRE",
+      "segments": [
+        {
+          "text": "TODAVÍA ABRE",
+          "hl": "emerald"
+        }
+      ],
+      "accent": "emerald",
+      "start": 4.1,
+      "end": 4.75
+    },
+    {
+      "text": "EL ENLACE EXACTO.",
+      "segments": [
+        {
+          "text": "EL ENLACE EXACTO.",
+          "hl": "emerald"
+        }
+      ],
+      "accent": "emerald",
+      "start": 4.75,
+      "end": 5.889
+    },
+    {
+      "text": "NO ES INTELIGENCIA ARTIFICIAL",
+      "segments": [
+        {
+          "text": "NO ES",
+          "hl": null
+        },
+        {
+          "text": "INTELIGENCIA ARTIFICIAL",
+          "hl": "amber"
+        }
+      ],
+      "accent": "amber",
+      "start": 6.329,
+      "end": 7.97
+    },
+    {
+      "text": "ADIVINANDO LO QUE FALTA.",
+      "segments": [
+        {
+          "text": "ADIVINANDO",
+          "hl": null
+        },
+        {
+          "text": "LO QUE FALTA.",
+          "hl": "coral"
+        }
+      ],
+      "accent": "coral",
+      "start": 7.97,
+      "end": 9.166
+    },
+    {
+      "text": "LOS TRES CUADROS",
+      "segments": [
+        {
+          "text": "LOS",
+          "hl": null
+        },
+        {
+          "text": "TRES CUADROS",
+          "hl": "cyan"
+        }
+      ],
+      "accent": "cyan",
+      "start": 9.933,
+      "end": 10.792
+    },
+    {
+      "text": "DE LAS ESQUINAS",
+      "segments": [
+        {
+          "text": "DE LAS ESQUINAS",
+          "hl": "cyan"
+        }
+      ],
+      "accent": "cyan",
+      "start": 11.349,
+      "end": 12.22
+    },
+    {
+      "text": "SOLO INDICAN EL ÁNGULO,",
+      "segments": [
+        {
+          "text": "SOLO INDICAN",
+          "hl": null
+        },
+        {
+          "text": "EL ÁNGULO,",
+          "hl": "amber"
+        }
+      ],
+      "accent": "amber",
+      "start": 12.22,
+      "end": 12.847
+    },
+    {
+      "text": "PERO EL PEDAZO ROTO",
+      "segments": [
+        {
+          "text": "PERO EL PEDAZO ROTO",
+          "hl": "coral"
+        }
+      ],
+      "accent": "coral",
+      "start": 12.847,
+      "end": 13.961
+    },
+    {
+      "text": "SÍ TENÍA PARTE DEL ENLACE.",
+      "segments": [
+        {
+          "text": "SÍ TENÍA",
+          "hl": null
+        },
+        {
+          "text": "PARTE DEL ENLACE.",
+          "hl": "coral"
+        }
+      ],
+      "accent": "coral",
+      "start": 15.946,
+      "end": 18.432
+    },
+    {
+      "text": "EN UNA WEB ESCRITA,",
+      "segments": [
+        {
+          "text": "EN UNA WEB ESCRITA,",
+          "hl": null
+        }
+      ],
+      "accent": "default",
+      "start": 18.711,
+      "end": 20.443
+    },
+    {
+      "text": "BORRAR DOS LETRAS",
+      "segments": [
+        {
+          "text": "BORRAR",
+          "hl": "coral"
+        },
+        {
+          "text": "DOS LETRAS",
+          "hl": "coral"
+        }
+      ],
+      "accent": "coral",
+      "start": 20.443,
+      "end": 21.464
+    },
+    {
+      "text": "ROMPE TODO.",
+      "segments": [
+        {
+          "text": "ROMPE TODO.",
+          "hl": "coral"
+        }
+      ],
+      "accent": "coral",
+      "start": 21.464,
+      "end": 22.115
+    },
+    {
+      "text": "AQUÍ FALTAN DECENAS",
+      "segments": [
+        {
+          "text": "AQUÍ FALTAN",
+          "hl": null
+        },
+        {
+          "text": "DECENAS",
+          "hl": "amber"
+        }
+      ],
+      "accent": "amber",
+      "start": 23.45,
+      "end": 24.541
+    },
+    {
+      "text": "DE PUNTOS…",
+      "segments": [
+        {
+          "text": "DE PUNTOS…",
+          "hl": null
+        }
+      ],
+      "accent": "default",
+      "start": 24.541,
+      "end": 25.017
+    },
+    {
+      "text": "¿CÓMO RECUPERA SIN INTERNET,",
+      "segments": [
+        {
+          "text": "¿CÓMO RECUPERA",
+          "hl": "amber"
+        },
+        {
+          "text": "SIN INTERNET,",
+          "hl": "cyan"
+        }
+      ],
+      "accent": "cyan",
+      "start": 27.002,
+      "end": 29.208
+    },
+    {
+      "text": "UN MENSAJE QUE",
+      "segments": [
+        {
+          "text": "UN MENSAJE QUE",
+          "hl": null
+        }
+      ],
+      "accent": "default",
+      "start": 29.835,
+      "end": 30.764
+    },
+    {
+      "text": "YA NO ESTÁ?",
+      "segments": [
+        {
+          "text": "YA NO ESTÁ?",
+          "hl": "coral"
+        }
+      ],
+      "accent": "coral",
+      "start": 30.764,
+      "end": 32.181
+    },
+    {
+      "text": "CON CÓDIGO REED-SOLOMON:",
+      "segments": [
+        {
+          "text": "CON CÓDIGO",
+          "hl": null
+        },
+        {
+          "text": "REED-SOLOMON:",
+          "hl": "emerald"
+        }
+      ],
+      "accent": "emerald",
+      "start": 32.571,
+      "end": 34.19
+    },
+    {
+      "text": "HASTA UN 30%",
+      "segments": [
+        {
+          "text": "HASTA UN",
+          "hl": null
+        },
+        {
+          "text": "30%",
+          "hl": "cyan"
+        }
+      ],
+      "accent": "cyan",
+      "start": 34.666,
+      "end": 35.513
+    },
+    {
+      "text": "SON ECUACIONES DE RESPALDO",
+      "segments": [
+        {
+          "text": "SON ECUACIONES",
+          "hl": "cyan"
+        },
+        {
+          "text": "DE RESPALDO",
+          "hl": "emerald"
+        }
+      ],
+      "accent": "emerald",
+      "start": 36.163,
+      "end": 37.51
+    },
+    {
+      "text": "OCULTAS EN LA REJILLA.",
+      "segments": [
+        {
+          "text": "OCULTAS EN LA REJILLA.",
+          "hl": null
+        }
+      ],
+      "accent": "default",
+      "start": 37.51,
+      "end": 38.729
+    },
+    {
+      "text": "EL ESCÁNER RESUELVE",
+      "segments": [
+        {
+          "text": "EL ESCÁNER",
+          "hl": null
+        },
+        {
+          "text": "RESUELVE",
+          "hl": "amber"
+        }
+      ],
+      "accent": "amber",
+      "start": 39.263,
+      "end": 40.366
+    },
+    {
+      "text": "Y RECONSTRUYE",
+      "segments": [
+        {
+          "text": "Y RECONSTRUYE",
+          "hl": "emerald"
+        }
+      ],
+      "accent": "emerald",
+      "start": 41.121,
+      "end": 41.992
+    },
+    {
+      "text": "EL DATO INTACTO.",
+      "segments": [
+        {
+          "text": "EL DATO INTACTO.",
+          "hl": "emerald"
+        }
+      ],
+      "accent": "emerald",
+      "start": 41.992,
+      "end": 43.165
+    }
+  ],
+  "model": "eleven_multilingual_v2",
+  "speed": 1.0
+}

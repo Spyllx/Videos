@@ -26,7 +26,7 @@ export function mountScene3(container) {
         <span style="color:var(--emerald);font-weight:900;">OK ✓</span>
       </div>
       <svg viewBox="0 0 900 320" width="900" height="320">
-        <g id="v10s3-dots" transform="translate(345, 22)">
+        <g id="v10s3-dots" transform="translate(345, 16)">
           <rect x="-12" y="-12" width="234" height="234" rx="14" fill="#0d1b30" stroke="#00e5ff" stroke-width="3"/>
           <rect x="0" y="0" width="54" height="54" fill="none" stroke="#e8f6ff" stroke-width="7"/>
           <rect x="156" y="0" width="54" height="54" fill="none" stroke="#e8f6ff" stroke-width="7"/>
@@ -46,8 +46,8 @@ export function mountScene3(container) {
         </g>
 
         <g id="v10s3-question" style="opacity:0;">
-          <rect x="78" y="246" width="744" height="62" rx="16" fill="rgba(34,24,8,0.97)" stroke="#ffb020" stroke-width="3"/>
-          <text x="450" y="286" text-anchor="middle" fill="#ffe7b0" font-family="JetBrains Mono, monospace" font-size="23" font-weight="900">¿CÓMO RECONSTRUYE LO QUE YA NO ESTÁ?</text>
+          <rect x="78" y="252" width="744" height="58" rx="16" fill="rgba(34,24,8,0.97)" stroke="#ffb020" stroke-width="3"/>
+          <text x="450" y="289" text-anchor="middle" fill="#ffe7b0" font-family="JetBrains Mono, monospace" font-size="23" font-weight="900">¿CÓMO RECONSTRUYE LO QUE YA NO ESTÁ?</text>
         </g>
       </svg>
     </div>

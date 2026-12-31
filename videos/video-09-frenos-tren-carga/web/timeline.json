@@ -1,0 +1,614 @@
+{
+  "fps": 30,
+  "width": 1080,
+  "height": 1920,
+  "totalFrames": 1739,
+  "duration": 57.967,
+  "provider": "elevenlabs",
+  "voice": "ElevenLabs (custom)",
+  "scenes": {
+    "s1_start": 0.0,
+    "s1_end": 4.739,
+    "s2_start": 4.739,
+    "s2_end": 17.137,
+    "s3_start": 17.137,
+    "s3_end": 30.563,
+    "s4_start": 30.563,
+    "s4_end": 43.52,
+    "s5_start": 43.52,
+    "s5_end": 57.967
+  },
+  "markers": {
+    "t_rompe": 1.081,
+    "t_ochenta": 3.577,
+    "t_toneladas": 8.271,
+    "t_contrario": 13.019,
+    "t_detiene": 14.099,
+    "t_reves": 18.706,
+    "t_tuberia": 22.398,
+    "t_zapatas": 28.087,
+    "t_trampa": 31.433,
+    "t_escapa": 35.624,
+    "t_fuerza": 41.022,
+    "t_tanque": 43.883,
+    "t_valvula": 47.645,
+    "t_bloquea": 51.023,
+    "t_rodar": 55.665
+  },
+  "cues": {
+    "cue_01": {
+      "id": "cue_01",
+      "scene": 1,
+      "text": "¿Qué pasa si se rompe la manguera de freno en un tren de carga a ochenta por hora?",
+      "start": 0.35,
+      "end": 4.479,
+      "duration": 4.129,
+      "word_count": 18
+    },
+    "cue_02": {
+      "id": "cue_02",
+      "scene": 2,
+      "text": "En un auto, perder presión te deja sin frenos. Con diez mil toneladas encima, sería un desastre… pero en el tren ocurre justo lo contrario: se detiene por completo sin que nadie toque la palanca.",
+      "start": 4.879,
+      "end": 16.917,
+      "duration": 12.039,
+      "word_count": 35
+    },
+    "cue_03": {
+      "id": "cue_03",
+      "scene": 3,
+      "text": "Su sistema trabaja al revés. Antes de moverse, la locomotora llena una tubería con aire comprimido a través de todo el tren; esa misma presión es la que empuja las zapatas hacia atrás para poder avanzar.",
+      "start": 17.297,
+      "end": 30.323,
+      "duration": 13.026,
+      "word_count": 36
+    },
+    "cue_04": {
+      "id": "cue_04",
+      "scene": 4,
+      "text": "Y aquí viene la trampa: si dos vagones se separan o se parte una manguera, ese aire escapa de golpe y el tubo queda vacío. Sin presión en la línea principal… ¿qué fuerza aplasta las ruedas para frenar?",
+      "start": 30.723,
+      "end": 43.16,
+      "duration": 12.437,
+      "word_count": 38
+    },
+    "cue_05": {
+      "id": "cue_05",
+      "scene": 5,
+      "text": "Un tanque secreto bajo cada vagón. Al caer la presión, una válvula triple libera ese aire local directo al cilindro y bloquea las zapatas automáticamente.",
+      "start": 43.68,
+      "end": 53.075,
+      "duration": 9.395,
+      "word_count": 25
+    },
+    "cue_06": {
+      "id": "cue_06",
+      "scene": 5,
+      "text": "El aire no frena el tren: solo lo deja rodar.",
+      "start": 53.415,
+      "end": 56.093,
+      "duration": 2.678,
+      "word_count": 10
+    }
+  },
+  "subtitles": [
+    {
+      "text": "¿QUÉ PASA SI",
+      "segments": [
+        {
+          "text": "¿QUÉ PASA SI",
+          "hl": null
+        }
+      ],
+      "accent": "default",
+      "start": 0.35,
+      "end": 0.942
+    },
+    {
+      "text": "SE ROMPE LA MANGUERA",
+      "segments": [
+        {
+          "text": "SE ROMPE",
+          "hl": "coral"
+        },
+        {
+          "text": "LA MANGUERA",
+          "hl": null
+        }
+      ],
+      "accent": "coral",
+      "start": 0.942,
+      "end": 1.882
+    },
+    {
+      "text": "DE FRENO",
+      "segments": [
+        {
+          "text": "DE FRENO",
+          "hl": "amber"
+        }
+      ],
+      "accent": "amber",
+      "start": 1.882,
+      "end": 2.463
+    },
+    {
+      "text": "EN UN TREN DE CARGA",
+      "segments": [
+        {
+          "text": "EN UN TREN DE CARGA",
+          "hl": "cyan"
+        }
+      ],
+      "accent": "cyan",
+      "start": 2.463,
+      "end": 3.508
+    },
+    {
+      "text": "A 80 POR HORA?",
+      "segments": [
+        {
+          "text": "A 80 POR HORA?",
+          "hl": "amber"
+        }
+      ],
+      "accent": "amber",
+      "start": 3.508,
+      "end": 4.6
+    },
+    {
+      "text": "EN UN AUTO,",
+      "segments": [
+        {
+          "text": "EN UN AUTO,",
+          "hl": null
+        }
+      ],
+      "accent": "default",
+      "start": 4.879,
+      "end": 5.705
+    },
+    {
+      "text": "PERDER PRESIÓN",
+      "segments": [
+        {
+          "text": "PERDER PRESIÓN",
+          "hl": "coral"
+        }
+      ],
+      "accent": "coral",
+      "start": 5.705,
+      "end": 6.552
+    },
+    {
+      "text": "TE DEJA SIN FRENOS.",
+      "segments": [
+        {
+          "text": "TE DEJA SIN FRENOS.",
+          "hl": "coral"
+        }
+      ],
+      "accent": "coral",
+      "start": 6.552,
+      "end": 7.644
+    },
+    {
+      "text": "CON 10,000 TONELADAS",
+      "segments": [
+        {
+          "text": "CON",
+          "hl": null
+        },
+        {
+          "text": "10,000 TONELADAS",
+          "hl": "amber"
+        }
+      ],
+      "accent": "amber",
+      "start": 8.073,
+      "end": 9.211
+    },
+    {
+      "text": "SERÍA UN DESASTRE…",
+      "segments": [
+        {
+          "text": "SERÍA UN DESASTRE…",
+          "hl": "coral"
+        }
+      ],
+      "accent": "coral",
+      "start": 9.873,
+      "end": 10.918
+    },
+    {
+      "text": "PERO EN EL TREN",
+      "segments": [
+        {
+          "text": "PERO EN EL TREN",
+          "hl": "cyan"
+        }
+      ],
+      "accent": "cyan",
+      "start": 11.347,
+      "end": 12.137
+    },
+    {
+      "text": "OCURRE LO CONTRARIO:",
+      "segments": [
+        {
+          "text": "OCURRE LO CONTRARIO:",
+          "hl": "amber"
+        }
+      ],
+      "accent": "amber",
+      "start": 12.137,
+      "end": 13.6
+    },
+    {
+      "text": "SE DETIENE SOLO",
+      "segments": [
+        {
+          "text": "SE DETIENE SOLO",
+          "hl": "emerald"
+        }
+      ],
+      "accent": "emerald",
+      "start": 13.925,
+      "end": 14.61
+    },
+    {
+      "text": "SIN TOCAR LA PALANCA.",
+      "segments": [
+        {
+          "text": "SIN TOCAR LA PALANCA.",
+          "hl": null
+        }
+      ],
+      "accent": "default",
+      "start": 15.213,
+      "end": 17.025
+    },
+    {
+      "text": "SU SISTEMA TRABAJA AL REVÉS.",
+      "segments": [
+        {
+          "text": "SU SISTEMA",
+          "hl": null
+        },
+        {
+          "text": "TRABAJA AL REVÉS.",
+          "hl": "cyan"
+        }
+      ],
+      "accent": "cyan",
+      "start": 17.297,
+      "end": 19.136
+    },
+    {
+      "text": "ANTES DE MOVERSE,",
+      "segments": [
+        {
+          "text": "ANTES DE MOVERSE,",
+          "hl": null
+        }
+      ],
+      "accent": "default",
+      "start": 19.948,
+      "end": 20.958
+    },
+    {
+      "text": "LLENA UNA TUBERÍA DE AIRE",
+      "segments": [
+        {
+          "text": "LLENA UNA",
+          "hl": null
+        },
+        {
+          "text": "TUBERÍA DE AIRE",
+          "hl": "cyan"
+        }
+      ],
+      "accent": "cyan",
+      "start": 21.852,
+      "end": 23.327
+    },
+    {
+      "text": "POR TODO EL TREN;",
+      "segments": [
+        {
+          "text": "POR TODO EL TREN;",
+          "hl": null
+        }
+      ],
+      "accent": "default",
+      "start": 23.327,
+      "end": 25.393
+    },
+    {
+      "text": "ESA PRESIÓN",
+      "segments": [
+        {
+          "text": "ESA PRESIÓN",
+          "hl": "cyan"
+        }
+      ],
+      "accent": "cyan",
+      "start": 25.893,
+      "end": 27.019
+    },
+    {
+      "text": "EMPUJA LAS ZAPATAS",
+      "segments": [
+        {
+          "text": "EMPUJA LAS ZAPATAS",
+          "hl": "amber"
+        }
+      ],
+      "accent": "amber",
+      "start": 27.495,
+      "end": 28.633
+    },
+    {
+      "text": "HACIA ATRÁS",
+      "segments": [
+        {
+          "text": "HACIA ATRÁS",
+          "hl": null
+        }
+      ],
+      "accent": "default",
+      "start": 28.633,
+      "end": 29.259
+    },
+    {
+      "text": "PARA PODER AVANZAR.",
+      "segments": [
+        {
+          "text": "PARA PODER AVANZAR.",
+          "hl": "emerald"
+        }
+      ],
+      "accent": "emerald",
+      "start": 29.259,
+      "end": 30.433
+    },
+    {
+      "text": "Y AQUÍ VIENE LA TRAMPA:",
+      "segments": [
+        {
+          "text": "Y AQUÍ VIENE",
+          "hl": null
+        },
+        {
+          "text": "LA TRAMPA:",
+          "hl": "amber"
+        }
+      ],
+      "accent": "amber",
+      "start": 30.723,
+      "end": 32.106
+    },
+    {
+      "text": "SI SE SEPARAN",
+      "segments": [
+        {
+          "text": "SI SE SEPARAN",
+          "hl": null
+        }
+      ],
+      "accent": "default",
+      "start": 32.106,
+      "end": 33.627
+    },
+    {
+      "text": "O SE PARTE LA MANGUERA,",
+      "segments": [
+        {
+          "text": "O SE PARTE LA MANGUERA,",
+          "hl": "coral"
+        }
+      ],
+      "accent": "coral",
+      "start": 33.627,
+      "end": 34.985
+    },
+    {
+      "text": "EL AIRE ESCAPA DE GOLPE",
+      "segments": [
+        {
+          "text": "EL AIRE",
+          "hl": "cyan"
+        },
+        {
+          "text": "ESCAPA DE GOLPE",
+          "hl": "coral"
+        }
+      ],
+      "accent": "coral",
+      "start": 34.985,
+      "end": 36.564
+    },
+    {
+      "text": "Y EL TUBO QUEDA VACÍO.",
+      "segments": [
+        {
+          "text": "Y EL TUBO QUEDA VACÍO.",
+          "hl": "coral"
+        }
+      ],
+      "accent": "coral",
+      "start": 36.564,
+      "end": 37.818
+    },
+    {
+      "text": "SIN PRESIÓN PRINCIPAL…",
+      "segments": [
+        {
+          "text": "SIN PRESIÓN PRINCIPAL…",
+          "hl": null
+        }
+      ],
+      "accent": "default",
+      "start": 38.433,
+      "end": 40.326
+    },
+    {
+      "text": "¿QUÉ FUERZA APLASTA",
+      "segments": [
+        {
+          "text": "¿QUÉ FUERZA APLASTA",
+          "hl": "amber"
+        }
+      ],
+      "accent": "amber",
+      "start": 40.814,
+      "end": 41.94
+    },
+    {
+      "text": "LAS RUEDAS PARA FRENAR?",
+      "segments": [
+        {
+          "text": "LAS RUEDAS",
+          "hl": null
+        },
+        {
+          "text": "PARA FRENAR?",
+          "hl": "coral"
+        }
+      ],
+      "accent": "coral",
+      "start": 41.94,
+      "end": 43.287
+    },
+    {
+      "text": "UN TANQUE SECRETO",
+      "segments": [
+        {
+          "text": "UN",
+          "hl": null
+        },
+        {
+          "text": "TANQUE SECRETO",
+          "hl": "emerald"
+        }
+      ],
+      "accent": "emerald",
+      "start": 43.68,
+      "end": 44.719
+    },
+    {
+      "text": "BAJO CADA VAGÓN.",
+      "segments": [
+        {
+          "text": "BAJO CADA VAGÓN.",
+          "hl": "cyan"
+        }
+      ],
+      "accent": "cyan",
+      "start": 44.719,
+      "end": 45.764
+    },
+    {
+      "text": "AL CAER LA PRESIÓN,",
+      "segments": [
+        {
+          "text": "AL CAER LA PRESIÓN,",
+          "hl": "coral"
+        }
+      ],
+      "accent": "coral",
+      "start": 46.193,
+      "end": 47.401
+    },
+    {
+      "text": "UNA VÁLVULA TRIPLE",
+      "segments": [
+        {
+          "text": "UNA",
+          "hl": null
+        },
+        {
+          "text": "VÁLVULA TRIPLE",
+          "hl": "emerald"
+        }
+      ],
+      "accent": "emerald",
+      "start": 47.401,
+      "end": 48.504
+    },
+    {
+      "text": "LIBERA ESE AIRE LOCAL",
+      "segments": [
+        {
+          "text": "LIBERA ESE AIRE LOCAL",
+          "hl": "cyan"
+        }
+      ],
+      "accent": "cyan",
+      "start": 48.504,
+      "end": 49.804
+    },
+    {
+      "text": "DIRECTO AL CILINDRO",
+      "segments": [
+        {
+          "text": "DIRECTO AL CILINDRO",
+          "hl": null
+        }
+      ],
+      "accent": "default",
+      "start": 49.804,
+      "end": 50.895
+    },
+    {
+      "text": "Y BLOQUEA LAS ZAPATAS.",
+      "segments": [
+        {
+          "text": "Y BLOQUEA",
+          "hl": "emerald"
+        },
+        {
+          "text": "LAS ZAPATAS.",
+          "hl": "emerald"
+        }
+      ],
+      "accent": "emerald",
+      "start": 50.895,
+      "end": 53.195
+    },
+    {
+      "text": "EL AIRE NO FRENA EL TREN:",
+      "segments": [
+        {
+          "text": "EL AIRE",
+          "hl": "cyan"
+        },
+        {
+          "text": "NO FRENA EL TREN:",
+          "hl": "coral"
+        }
+      ],
+      "accent": "coral",
+      "start": 53.415,
+      "end": 54.922
+    },
+    {
+      "text": "SOLO LO DEJA RODAR.",
+      "segments": [
+        {
+          "text": "SOLO LO",
+          "hl": null
+        },
+        {
+          "text": "DEJA RODAR.",
+          "hl": "emerald"
+        }
+      ],
+      "accent": "emerald",
+      "start": 54.922,
+      "end": 56.188
+    }
+  ],
+  "model": "eleven_multilingual_v2",
+  "speed": 1.0
+}

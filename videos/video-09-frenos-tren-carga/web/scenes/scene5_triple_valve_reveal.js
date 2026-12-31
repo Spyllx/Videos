@@ -18,9 +18,8 @@ export function mountScene5(container) {
 
         <!-- Connecting pipes behind tanks/valve -->
         <line x1="250" y1="306" x2="250" y2="395" stroke="#22e58a" stroke-width="18"/>
-        <line x1="340" y1="274" x2="540" y2="274" stroke="#22e58a" stroke-width="16"/>
-        <line x1="250" y1="274" x2="430" y2="274" stroke="#00e5ff" stroke-width="0"/>
-        <line x1="320" y1="395" x2="495" y2="395" stroke="#22e58a" stroke-width="16"/>
+        <path d="M 340 274 L 506 274 L 506 358" fill="none" stroke="#22e58a" stroke-width="16" stroke-linejoin="round"/>
+        <line x1="320" y1="395" x2="450" y2="395" stroke="#22e58a" stroke-width="16"/>
 
         <!-- Auxiliary secret air tank under each car -->
         <g id="v9s5-tank">

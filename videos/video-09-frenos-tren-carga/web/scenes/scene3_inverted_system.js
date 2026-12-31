@@ -9,15 +9,23 @@ export function mountScene3(container) {
         <span id="v9s3-bar" style="color:var(--emerald);font-weight:800;">PRESIÓN: 5.0 BAR</span>
       </div>
       <svg viewBox="0 0 900 660" width="900" height="660">
+        <defs>
+          <clipPath id="v9s3-pipe-clip">
+            <rect x="46" y="144" width="808" height="46" rx="12"/>
+          </clipPath>
+        </defs>
         <!-- Main pressurized air pipe running across train -->
         <rect x="40" y="138" width="820" height="58" rx="16" fill="#0d2238" stroke="#00e5ff" stroke-width="4"/>
         <text x="450" y="114" text-anchor="middle" fill="#7ce8ff" font-family="JetBrains Mono, monospace" font-size="22" font-weight="800">TUBERÍA PRINCIPAL DEL TREN (LLENA DE AIRE)</text>
-        <g id="v9s3-flow" opacity="0.9">
-          <line x1="90" y1="167" x2="170" y2="167" stroke="#00e5ff" stroke-width="8" stroke-linecap="round"/>
-          <line x1="250" y1="167" x2="330" y2="167" stroke="#00e5ff" stroke-width="8" stroke-linecap="round"/>
-          <line x1="410" y1="167" x2="490" y2="167" stroke="#00e5ff" stroke-width="8" stroke-linecap="round"/>
-          <line x1="570" y1="167" x2="650" y2="167" stroke="#00e5ff" stroke-width="8" stroke-linecap="round"/>
-          <line x1="730" y1="167" x2="810" y2="167" stroke="#00e5ff" stroke-width="8" stroke-linecap="round"/>
+        <g clip-path="url(#v9s3-pipe-clip)">
+          <g id="v9s3-flow" opacity="0.9">
+            <line x1="-70" y1="167" x2="10" y2="167" stroke="#00e5ff" stroke-width="8" stroke-linecap="round"/>
+            <line x1="90" y1="167" x2="170" y2="167" stroke="#00e5ff" stroke-width="8" stroke-linecap="round"/>
+            <line x1="250" y1="167" x2="330" y2="167" stroke="#00e5ff" stroke-width="8" stroke-linecap="round"/>
+            <line x1="410" y1="167" x2="490" y2="167" stroke="#00e5ff" stroke-width="8" stroke-linecap="round"/>
+            <line x1="570" y1="167" x2="650" y2="167" stroke="#00e5ff" stroke-width="8" stroke-linecap="round"/>
+            <line x1="730" y1="167" x2="810" y2="167" stroke="#00e5ff" stroke-width="8" stroke-linecap="round"/>
+          </g>
         </g>
 
         <!-- Vertical drop tube to brake piston -->
@@ -31,7 +39,7 @@ export function mountScene3(container) {
         <!-- Piston rod -->
         <rect id="v9s3-rod" x="344" y="388" width="160" height="22" rx="6" fill="#9bb0cb"/>
         <!-- Arrow pushing shoe back -->
-        <path id="v9s3-arrow" d="M 380 356 L 455 356 L 435 340 M 455 356 L 435 372" fill="none" stroke="#ffb020" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+        <path id="v9s3-arrow" d="M 455 356 L 380 356 L 400 340 M 380 356 L 400 372" fill="none" stroke="#ffb020" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
 
         <!-- Brake shoe (pulled AWAY from wheel) -->
         <g id="v9s3-shoe" transform="translate(0, 0)">
