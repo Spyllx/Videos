@@ -245,17 +245,22 @@ def upload_local_media(file_path: Path, api_key: str) -> str:
     if not file_path.is_file():
         raise FileNotFoundError(f"Archivo no encontrado: {file_path}")
     content_type = detect_content_type(file_path)
-    size = file_path.stat().st_size
+    stat = file_path.stat()
+    size = stat.st_size
+    idem_seed = f"{file_path.name}|{size}|{int(stat.st_mtime)}"
+    idem_digest = hashlib.sha256(idem_seed.encode("utf-8")).hexdigest()[:32]
+    upload_idem_key = f"aprende-rapido-upload-{idem_digest}"
 
     init_resp = _request_json(
         "POST",
         "/media/uploads",
         api_key,
         body={"filename": file_path.name, "contentType": content_type, "size": size},
+        extra_headers={"Idempotency-Key": upload_idem_key},
     )
     upload_id = init_resp.get("id") or init_resp.get("uploadId")
     upload_url = init_resp.get("uploadUrl")
-    fallback_url = init_resp.get("url")
+    fallback_url = init_resp.get("url") or init_resp.get("publicUrl")
     if not upload_id or not upload_url:
         raise ZernioError(f"Respuesta inesperada de /media/uploads: {init_resp}")
 
@@ -274,7 +279,7 @@ def upload_local_media(file_path: Path, api_key: str) -> str:
         raise ZernioError(f"PUT upload -> HTTP {exc.code}: {err_body}") from None
 
     complete_resp = _request_json("POST", f"/media/uploads/{upload_id}/complete", api_key, body={})
-    final_url = complete_resp.get("url") or fallback_url
+    final_url = complete_resp.get("url") or complete_resp.get("publicUrl") or fallback_url
     if not final_url:
         raise ZernioError(f"No se recibió URL final tras completar upload {upload_id}")
     return str(final_url)
@@ -688,7 +693,7 @@ def build_post_payload(
     elif publish_now:
         payload["publishNow"] = True
     elif scheduled_for:
-        payload["scheduledFor"] = scheduled_for
+        payload["scheduledFor"] = to_iso_with_offset(scheduled_for, timezone)
         payload["timezone"] = timezone
 
     return payload
@@ -958,6 +963,10 @@ def _execute_publish(
                 resp = buffer_graphql(
                     req_body["query"], b_key, variables=req_body["variables"]
                 )
+                create_res = ((resp.get("data") or {}).get("createPost")) or {}
+                if not create_res.get("post"):
+                    err_msg = create_res.get("message") or json.dumps(resp, ensure_ascii=False)
+                    raise ZernioError(f"Buffer createPost falló en {plat}: {err_msg}")
                 out_result["buffer"].append({"platform": plat, "response": resp})
 
     print(json.dumps(out_result, ensure_ascii=False, indent=2))

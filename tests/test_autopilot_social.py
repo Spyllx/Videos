@@ -39,7 +39,7 @@ class TestAutopilotSocial(unittest.TestCase):
             timezone="America/Caracas",
         )
 
-        self.assertEqual(payload["scheduledFor"], "2027-01-01T18:00:00")
+        self.assertEqual(payload["scheduledFor"], "2027-01-01T18:00:00-04:00")
         self.assertEqual(payload["timezone"], "America/Caracas")
         self.assertEqual(payload["mediaItems"][0]["thumbnail"], "https://example.com/v5-cover.jpg")
 

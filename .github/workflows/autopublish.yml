@@ -87,7 +87,18 @@ jobs:
           if [ "$ACTION" = "publish" ]; then
             ARGS+=("--video-dir" "$VIDEO_DIR" "--platforms" "$PLATFORMS" "--timezone" "$TIMEZONE")
             if [ -n "$VIDEO_URL" ]; then
-              ARGS+=("--video-url" "$VIDEO_URL")
+              if [ "$DRY_RUN" != "true" ]; then
+                BASENAME="$(basename "${VIDEO_URL%%\?*}")"
+                case "$BASENAME" in
+                  *.mp4|*.mov|*.m4v) VIDEO_LOCAL="/tmp/$BASENAME" ;;
+                  *) VIDEO_LOCAL="/tmp/video.mp4" ;;
+                esac
+                curl -fsSL "$VIDEO_URL" -o "$VIDEO_LOCAL"
+                ls -lh "$VIDEO_LOCAL"
+                ARGS+=("--video-file" "$VIDEO_LOCAL")
+              else
+                ARGS+=("--video-url" "$VIDEO_URL")
+              fi
             fi
             if [ -n "$SCHEDULED_FOR" ]; then
               ARGS+=("--schedule" "$SCHEDULED_FOR")
