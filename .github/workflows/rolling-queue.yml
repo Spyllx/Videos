@@ -15,6 +15,16 @@ on:
         description: "Máximo de videos a programar en esta corrida"
         required: false
         default: "3"
+  workflow_call:
+    inputs:
+      dry_run:
+        required: false
+        type: boolean
+        default: false
+      max_per_run:
+        required: false
+        type: string
+        default: "3"
 
 permissions:
   contents: write
@@ -26,9 +36,13 @@ concurrency:
 jobs:
   refill:
     runs-on: ubuntu-latest
+    timeout-minutes: 45
     steps:
-      - name: Checkout repository
+      - name: Checkout repository (main)
         uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
 
       - name: Set up Python 3.12
         uses: actions/setup-python@v5
@@ -49,10 +63,11 @@ jobs:
           print(f"pending_count={len(pending)}")
           PY
 
-      - name: Inspect live quota (always runs)
+      - name: Inspect live quota and sync PUBLISH_QUEUE.json
         env:
           ZERNIO_API_KEY: ${{ secrets.ZERNIO_API_KEY }}
           BUFFER_API_KEY: ${{ secrets.BUFFER_API_KEY }}
+          DRY_RUN: ${{ inputs.dry_run }}
         run: |
           TIMES=$(python3 - <<'PY'
           import datetime as dt, json, pathlib
@@ -67,7 +82,25 @@ jobs:
           PY
           )
           echo "ACTIVE_TIMES=$TIMES" >> "$GITHUB_ENV"
-          python3 scripts/autopilot_social.py quota --provider auto --times "$TIMES" --timezone America/Caracas
+          Q_ARGS=("quota" "--provider" "auto" "--times" "$TIMES" "--timezone" "America/Caracas")
+          if [ "$DRY_RUN" != "true" ]; then
+            Q_ARGS+=("--sync-queue" "PUBLISH_QUEUE.json")
+          fi
+          python3 scripts/autopilot_social.py "${Q_ARGS[@]}"
+
+      - name: Cache Kokoro-82M models
+        if: steps.queue_check.outputs.pending_count != '0' && inputs.dry_run != true
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/kokoro-onnx
+          key: kokoro-v1.0-linux
+
+      - name: Cache Playwright Chromium
+        if: steps.queue_check.outputs.pending_count != '0' && inputs.dry_run != true
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/ms-playwright
+          key: playwright-chromium-${{ runner.os }}-py312
 
       - name: Install render & Kokoro-82M TTS dependencies (only when pending items exist)
         if: steps.queue_check.outputs.pending_count != '0' && inputs.dry_run != true
@@ -93,13 +126,23 @@ jobs:
           fi
           python3 scripts/autopilot_social.py "${ARGS[@]}"
 
-      - name: Commit updated PUBLISH_QUEUE.json
-        if: steps.queue_check.outputs.pending_count != '0' && inputs.dry_run != true
+      - name: Commit updated PUBLISH_QUEUE.json and real timelines
+        if: always() && inputs.dry_run != true
         run: |
-          if ! git diff --quiet PUBLISH_QUEUE.json; then
-            git config user.name "github-actions[bot]"
-            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-            git add PUBLISH_QUEUE.json
-            git commit -m "Update PUBLISH_QUEUE.json after rolling-queue refill"
-            git push origin main
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add PUBLISH_QUEUE.json
+          shopt -s nullglob
+          for tl in videos/*/web/timeline.json; do
+            git add "$tl"
+          done
+          if ! git diff --cached --quiet; then
+            git commit -m "Update PUBLISH_QUEUE.json and real timelines after rolling-queue refill"
+            for attempt in 1 2 3; do
+              if git pull --rebase origin main && git push origin main; then
+                break
+              fi
+              echo "Push race attempt $attempt failed, retrying..."
+              sleep 3
+            done
           fi

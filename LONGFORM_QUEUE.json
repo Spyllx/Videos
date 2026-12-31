@@ -1,0 +1,6 @@
+{
+  "schema_version": 1,
+  "config_path": "AUTOPILOT_CONFIG.json",
+  "notes": "Pending weekly 16:9 YouTube specials here are automatically compiled (rendering any missing Shorts with Kokoro-82M es-419) and scheduled on YouTube via Zernio Free by .github/workflows/weekly-longform.yml.",
+  "items": []
+}

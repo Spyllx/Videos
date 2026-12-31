@@ -1,0 +1,116 @@
+name: Weekly 16:9 Long-Form YouTube Special ($0/mo)
+
+on:
+  schedule:
+    # Backup check every Sunday at 12:30 VET (16:30 UTC)
+    - cron: "30 16 * * 0"
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "Simular compilación sin renderizar ni publicar"
+        required: false
+        type: boolean
+        default: false
+  workflow_call:
+    inputs:
+      dry_run:
+        required: false
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+concurrency:
+  group: weekly-longform-build
+  cancel-in-progress: false
+
+jobs:
+  longform:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - name: Checkout repository (main)
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Check if LONGFORM_QUEUE.json has pending items
+        id: lf_check
+        run: |
+          python3 - <<'PY' >> "$GITHUB_OUTPUT"
+          import json, pathlib
+          qpath = pathlib.Path("LONGFORM_QUEUE.json")
+          items = json.loads(qpath.read_text(encoding="utf-8")).get("items", []) if qpath.is_file() else []
+          pending = [it for it in items if it.get("status") in ("pending", "partial")]
+          print(f"pending_count={len(pending)}")
+          PY
+
+      - name: Cache Kokoro-82M models
+        if: steps.lf_check.outputs.pending_count != '0' && inputs.dry_run != true
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/kokoro-onnx
+          key: kokoro-v1.0-linux
+
+      - name: Cache Playwright Chromium
+        if: steps.lf_check.outputs.pending_count != '0' && inputs.dry_run != true
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/ms-playwright
+          key: playwright-chromium-${{ runner.os }}-py312
+
+      - name: Install render & Kokoro-82M TTS dependencies
+        if: steps.lf_check.outputs.pending_count != '0' && inputs.dry_run != true
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg espeak-ng
+          python3 -m pip install --quiet numpy scipy soundfile kokoro-onnx playwright Pillow
+          python3 -m playwright install chromium
+
+      - name: Compile and schedule weekly 16:9 YouTube special
+        if: steps.lf_check.outputs.pending_count != '0' || inputs.dry_run == true
+        env:
+          ZERNIO_API_KEY: ${{ secrets.ZERNIO_API_KEY }}
+          DRY_RUN: ${{ inputs.dry_run }}
+        run: |
+          ARGS=("refill-longform" "--queue-file" "LONGFORM_QUEUE.json" "--config" "AUTOPILOT_CONFIG.json")
+          if [ "$DRY_RUN" = "true" ]; then
+            ARGS+=("--dry-run")
+          else
+            ARGS+=("--render-missing")
+          fi
+          python3 scripts/autopilot_social.py "${ARGS[@]}"
+
+      - name: Validate packaging.json files
+        run: python3 scripts/audit_packaging.py
+
+      - name: Commit updated LONGFORM_QUEUE.json and episode metadata
+        if: always() && inputs.dry_run != true
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add LONGFORM_QUEUE.json
+          shopt -s nullglob
+          for pkg in longform/*/packaging.json; do
+            git add "$pkg"
+          done
+          for thumb in longform/*/assets/*-thumb-16x9.jpg; do
+            git add "$thumb"
+          done
+          if ! git diff --cached --quiet; then
+            git commit -m "Update LONGFORM_QUEUE.json and weekly 16:9 metadata"
+            for attempt in 1 2 3; do
+              if git pull --rebase origin main && git push origin main; then
+                break
+              fi
+              echo "Push race attempt $attempt failed, retrying..."
+              sleep 3
+            done
+          fi

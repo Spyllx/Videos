@@ -1,0 +1,124 @@
+name: Autopilot PR Auto-Merge & Dispatch
+
+on:
+  pull_request:
+    branches: [main]
+    types: [opened, synchronize, reopened]
+
+permissions:
+  contents: write
+  pull-requests: write
+
+concurrency:
+  group: autopilot-automerge-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  verify_and_merge:
+    runs-on: ubuntu-latest
+    if: >-
+      github.event.pull_request.head.repo.full_name == github.repository &&
+      github.event.pull_request.user.login == 'Spyllx' &&
+      startsWith(github.event.pull_request.head.ref, 'autopilot/')
+    outputs:
+      merged: ${{ steps.merge.outputs.merged }}
+      has_pending_shorts: ${{ steps.inspect_queues.outputs.has_pending_shorts }}
+      has_pending_longform: ${{ steps.inspect_queues.outputs.has_pending_longform }}
+    steps:
+      - name: Checkout PR head
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          fetch-depth: 0
+
+      - name: Fetch main
+        run: git fetch origin main:refs/remotes/origin/main
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Security and hygiene gate
+        run: |
+          python3 - <<'PY'
+          import re, subprocess, sys
+
+          changed = subprocess.check_output(
+              ["git", "diff", "--name-only", "origin/main...HEAD"], text=True
+          ).splitlines()
+
+          forbidden_ext = (".mp4", ".wav", ".mp3", ".mov", ".onnx", ".bin")
+          errors = []
+          for path in changed:
+              norm = path.strip()
+              if not norm:
+                  continue
+              if norm.startswith(".github/workflows/"):
+                  errors.append(f"Prohibido modificar workflows en PR automático: {norm}")
+              if norm.startswith("out/") or "/out/" in norm:
+                  errors.append(f"Prohibido subir archivos de out/: {norm}")
+              if norm.lower().endswith(forbidden_ext):
+                  errors.append(f"Prohibido subir binarios pesados: {norm}")
+              if norm == ".env" or norm.startswith(".env.") or "/.env" in norm:
+                  errors.append(f"Prohibido subir archivos .env: {norm}")
+
+          diff_text = subprocess.check_output(
+              ["git", "diff", "origin/main...HEAD"], text=True, errors="replace"
+          )
+          secret_re = re.compile(r"^\+.*(?:ZERNIO_API_KEY|BUFFER_API_KEY)\s*=\s*['\"]?[A-Za-z0-9_\-]{8,}", re.M)
+          for match in secret_re.findall(diff_text):
+              errors.append(f"Posible clave API literal detectada en diff (línea bloqueada)")
+
+          if errors:
+              for err in errors:
+                  print(f"BLOCKED: {err}", file=sys.stderr)
+              sys.exit(1)
+          print(f"Hygiene gate OK ({len(changed)} archivos revisados).")
+          PY
+
+      - name: Validate packaging.json files
+        run: python3 scripts/audit_packaging.py
+
+      - name: Run unit tests
+        run: python3 -m unittest discover -s tests -v
+
+      - name: Squash-merge PR and delete autopilot branch
+        id: merge
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+        run: |
+          gh pr merge "$PR_NUMBER" --squash --delete-branch
+          echo "merged=true" >> "$GITHUB_OUTPUT"
+
+      - name: Inspect pending queues on main
+        id: inspect_queues
+        run: |
+          git fetch origin main:refs/remotes/origin/main
+          python3 - <<'PY' >> "$GITHUB_OUTPUT"
+          import json, subprocess
+
+          def has_pending(path: str) -> str:
+              try:
+                  raw = subprocess.check_output(["git", "show", f"origin/main:{path}"], text=True)
+                  items = json.loads(raw).get("items", [])
+                  return "true" if any(it.get("status") in ("pending", "partial") for it in items) else "false"
+              except Exception:
+                  return "false"
+
+          print(f"has_pending_shorts={has_pending('PUBLISH_QUEUE.json')}")
+          print(f"has_pending_longform={has_pending('LONGFORM_QUEUE.json')}")
+          PY
+
+  run_rolling_queue:
+    needs: verify_and_merge
+    if: needs.verify_and_merge.outputs.merged == 'true' && needs.verify_and_merge.outputs.has_pending_shorts == 'true'
+    uses: ./.github/workflows/rolling-queue.yml
+    secrets: inherit
+
+  run_weekly_longform:
+    needs: verify_and_merge
+    if: needs.verify_and_merge.outputs.merged == 'true' && needs.verify_and_merge.outputs.has_pending_longform == 'true'
+    uses: ./.github/workflows/weekly-longform.yml
+    secrets: inherit

@@ -93,9 +93,11 @@ python3 scripts/autopilot_social.py analytics --days 30
 
 También puedes dispararlo desde GitHub Actions con [`.github/workflows/autopublish.yml`](.github/workflows/autopublish.yml) (`action=quota`, `action=publish`, etc.).
 
-Para recargar la cola automáticamente cada 6 horas sin pagar nada:
-- Añade los nuevos videos en [`PUBLISH_QUEUE.json`](PUBLISH_QUEUE.json) con `"status": "pending"`.
-- El workflow [`.github/workflows/rolling-queue.yml`](.github/workflows/rolling-queue.yml) corre cada 6 horas (`03:00`, `09:00`, `15:00` y `21:00 VET`), revisa los espacios libres reales de Buffer Free, renderiza si falta el MP4 con Kokoro-82M (Apache-2.0) y ejecuta `python3 scripts/autopilot_social.py refill-queue` respetando siempre el límite de 10/canal.
+Para recargar la cola automáticamente sin trabas y a \$0/mes (arquitectura **cero-bloqueos**):
+- **Shorts diarios ([`PUBLISH_QUEUE.json`](PUBLISH_QUEUE.json)):** la tarea diaria lee la cuota real de Buffer desde `PUBLISH_QUEUE.json` (sincronizada cada 6 h por [`.github/workflows/rolling-queue.yml`](.github/workflows/rolling-queue.yml) con `--sync-queue`), añade los nuevos videos en `"status": "pending"` y abre un PR en una rama `autopilot/*`.
+- **Auto-fusión segura ([`.github/workflows/autopilot-automerge.yml`](.github/workflows/autopilot-automerge.yml)):** valida higiene (sin secretos, sin `out/` ni binarios, sin cambios a `.github/workflows/`), ejecuta `audit_packaging.py` + `unittest`, fusiona el PR en `main` automáticamente, borra la rama y dispara al instante el workflow correspondiente:
+  - [`.github/workflows/rolling-queue.yml`](.github/workflows/rolling-queue.yml): sintetiza Kokoro-82M `es-419`, renderiza MP4s en `ubuntu-latest` (con caché de modelos y Playwright) y publica **por proveedor** (Zernio YT+TT → Buffer IG → Buffer FB) guardando cada ID en `PUBLISH_QUEUE.json` al instante para evitar duplicados si ocurre un fallo parcial.
+  - [`.github/workflows/weekly-longform.yml`](.github/workflows/weekly-longform.yml): procesa [`LONGFORM_QUEUE.json`](LONGFORM_QUEUE.json) (`refill-longform --render-missing`), compila el especial horizontal `16:9` de los domingos (`17:00 VET`) y lo programa solo en YouTube vía Zernio Free.
 
 ---
 

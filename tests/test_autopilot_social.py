@@ -524,6 +524,224 @@ class TestAutopilotSocial(unittest.TestCase):
             p = Path(tmpdir) / "packaging.json"
             p.write_text(json.dumps(data["packaging"], ensure_ascii=False), encoding="utf-8")
             self.assertEqual(audit_packaging.audit_file(p), [])
+        self.assertEqual(len(data["packaging"].get("compiled_shorts") or []), 5)
+        import build_weekly_longform as bwl
+        self.assertTrue(callable(bwl._chrome_exec))
+
+    def test_find_default_cover_16x9_thumbnail(self) -> None:
+        import tempfile
+
+        with tempfile.TemporaryDirectory() as tmpdir:
+            ep_dir = Path(tmpdir) / "ep-01-demo"
+            assets = ep_dir / "assets"
+            assets.mkdir(parents=True)
+            thumb = assets / "ep-01-demo-thumb-16x9.jpg"
+            thumb.write_bytes(b"\xff\xd8\xff")
+            self.assertEqual(ap.find_default_cover(ep_dir), thumb)
+
+    def test_sync_quota_into_queue_dedupes_identical(self) -> None:
+        import tempfile
+        from zoneinfo import ZoneInfo
+
+        tz = ZoneInfo("America/Caracas")
+        b_status = {
+            "maxSlotsPerChannel": 10,
+            "minFreeSlots": 4,
+            "channels": {
+                "instagram": {
+                    "scheduledCount": 6,
+                    "maxSlots": 10,
+                    "freeSlots": 4,
+                    "latestDueAtLocal": "2027-01-05T18:00:00-04:00",
+                    "scheduledDueAts": ["2027-01-05T22:00:00.000Z"],
+                }
+            },
+        }
+        slots = ["2027-01-01T09:00:00", "2027-01-02T09:00:00"]
+        with tempfile.TemporaryDirectory() as tmpdir:
+            qpath = Path(tmpdir) / "PUBLISH_QUEUE.json"
+            qpath.write_text(json.dumps({"items": []}), encoding="utf-8")
+            changed1 = ap._sync_quota_into_queue(qpath, b_status, slots, tz)
+            self.assertTrue(changed1)
+            first_text = qpath.read_text(encoding="utf-8")
+
+            changed2 = ap._sync_quota_into_queue(qpath, b_status, slots, tz)
+            self.assertFalse(changed2)
+            self.assertEqual(qpath.read_text(encoding="utf-8"), first_text)
+
+            b_status_new = json.loads(json.dumps(b_status))
+            b_status_new["minFreeSlots"] = 3
+            b_status_new["channels"]["instagram"]["scheduledCount"] = 7
+            b_status_new["channels"]["instagram"]["freeSlots"] = 3
+            changed3 = ap._sync_quota_into_queue(qpath, b_status_new, slots[1:], tz)
+            self.assertTrue(changed3)
+
+    def test_refill_queue_partial_failure_persists_and_resumes_safely(self) -> None:
+        import argparse
+        import tempfile
+        from unittest import mock
+
+        with tempfile.TemporaryDirectory() as tmpdir:
+            tmp = Path(tmpdir)
+            qpath = tmp / "PUBLISH_QUEUE.json"
+            qpath.write_text(
+                json.dumps(
+                    {
+                        "items": [
+                            {
+                                "video_dir": "videos/video-05-barras-de-carga",
+                                "status": "pending",
+                                "scheduled_for": "2027-01-02T09:00:00",
+                                "providers": {"zernio": None, "buffer": None},
+                            }
+                        ]
+                    }
+                ),
+                encoding="utf-8",
+            )
+            fake_status = {
+                "maxSlotsPerChannel": 10,
+                "minFreeSlots": 4,
+                "allScheduledDueAts": [],
+                "channels": {
+                    "instagram": {"scheduledCount": 6, "maxSlots": 10, "freeSlots": 4, "latestDueAtLocal": None, "scheduledDueAts": []},
+                    "facebook": {"scheduledCount": 6, "maxSlots": 10, "freeSlots": 4, "latestDueAtLocal": None, "scheduledDueAts": []},
+                },
+            }
+            calls: list[tuple[str, list[str]]] = []
+
+            def fake_pub_first(**kwargs):
+                calls.append((kwargs["provider"], list(kwargs["platforms"])))
+                if kwargs["provider"] == "zernio":
+                    return {"zernio": {"post": {"_id": "z_123", "status": "scheduled"}}, "buffer": []}
+                if kwargs["platforms"] == ["instagram"]:
+                    raise ap.ZernioError("Buffer IG timeout")
+                return {"zernio": None, "buffer": []}
+
+            args = argparse.Namespace(
+                queue_file=str(qpath),
+                config=str(REPO_ROOT / "AUTOPILOT_CONFIG.json"),
+                max_per_run=2,
+                render_missing=False,
+                dry_run=False,
+            )
+            with (
+                mock.patch.object(ap, "get_buffer_api_key", return_value="tok_test"),
+                mock.patch.object(ap, "buffer_get_queue_status", return_value=fake_status),
+                mock.patch.object(ap, "_execute_publish", side_effect=fake_pub_first),
+            ):
+                with self.assertRaises(ap.ZernioError):
+                    ap.cmd_refill_queue(args)
+
+            saved = json.loads(qpath.read_text(encoding="utf-8"))
+            it = saved["items"][0]
+            self.assertEqual(it["status"], "partial")
+            self.assertEqual(it["providers"]["zernio"]["id"], "z_123")
+            self.assertIn("Buffer IG timeout", it["last_error"])
+            self.assertEqual(calls, [("zernio", ["youtube", "tiktok"]), ("buffer", ["instagram"])])
+
+            # Second run MUST skip zernio and ONLY publish instagram + facebook!
+            calls.clear()
+
+            def fake_pub_second(**kwargs):
+                calls.append((kwargs["provider"], list(kwargs["platforms"])))
+                plat = kwargs["platforms"][0]
+                return {
+                    "zernio": None,
+                    "buffer": [
+                        {
+                            "platform": plat,
+                            "response": {
+                                "data": {
+                                    "createPost": {
+                                        "post": {"id": f"b_{plat}", "status": "scheduled", "dueAt": "2027-01-02T13:00:00Z"}
+                                    }
+                                }
+                            },
+                        }
+                    ],
+                }
+
+            with (
+                mock.patch.object(ap, "get_buffer_api_key", return_value="tok_test"),
+                mock.patch.object(ap, "buffer_get_queue_status", return_value=fake_status),
+                mock.patch.object(ap, "_execute_publish", side_effect=fake_pub_second),
+            ):
+                rc = ap.cmd_refill_queue(args)
+                self.assertEqual(rc, 0)
+
+            saved2 = json.loads(qpath.read_text(encoding="utf-8"))
+            it2 = saved2["items"][0]
+            self.assertEqual(it2["status"], "scheduled")
+            self.assertNotIn("last_error", it2)
+            self.assertEqual(calls, [("buffer", ["instagram"]), ("buffer", ["facebook"])])
+            self.assertEqual([b["id"] for b in it2["providers"]["buffer"]], ["b_instagram", "b_facebook"])
+
+    def test_cli_dry_run_refill_longform(self) -> None:
+        import tempfile
+
+        script = str(SCRIPTS_DIR / "autopilot_social.py")
+        empty_res = subprocess.run(
+            [
+                sys.executable,
+                script,
+                "refill-longform",
+                "--queue-file",
+                "LONGFORM_QUEUE.json",
+                "--config",
+                "AUTOPILOT_CONFIG.json",
+                "--dry-run",
+            ],
+            cwd=REPO_ROOT,
+            capture_output=True,
+            text=True,
+            check=False,
+        )
+        self.assertEqual(empty_res.returncode, 0, msg=empty_res.stderr)
+        empty_data = json.loads(empty_res.stdout)
+        self.assertTrue(empty_data["dryRun"])
+        self.assertEqual(empty_data["scheduled"], 0)
+
+        with tempfile.TemporaryDirectory() as tmpdir:
+            qpath = Path(tmpdir) / "LONGFORM_QUEUE.json"
+            qpath.write_text(
+                json.dumps(
+                    {
+                        "items": [
+                            {
+                                "episode_dir": "longform/ep-01-demo",
+                                "title": "5 secretos ocultos",
+                                "short_dirs": ["videos/video-06-bolas-naranjas-cables"],
+                                "scheduled_for": "2027-01-10T17:00:00",
+                                "status": "pending",
+                                "providers": {"zernio": None},
+                            }
+                        ]
+                    }
+                ),
+                encoding="utf-8",
+            )
+            res = subprocess.run(
+                [
+                    sys.executable,
+                    script,
+                    "refill-longform",
+                    "--queue-file",
+                    str(qpath),
+                    "--config",
+                    "AUTOPILOT_CONFIG.json",
+                    "--dry-run",
+                ],
+                cwd=REPO_ROOT,
+                capture_output=True,
+                text=True,
+                check=False,
+            )
+            self.assertEqual(res.returncode, 0, msg=res.stderr)
+            data = json.loads(res.stdout)
+            self.assertEqual(data["selected"], "longform/ep-01-demo")
+            self.assertEqual(data["short_count"], 1)
+            self.assertEqual(data["voice"], "femenina_humana")
 
 
 if __name__ == "__main__":

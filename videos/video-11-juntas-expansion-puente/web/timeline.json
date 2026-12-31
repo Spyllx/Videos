@@ -2,8 +2,8 @@
   "fps": 30,
   "width": 1080,
   "height": 1920,
-  "totalFrames": 1813,
-  "duration": 60.433,
+  "totalFrames": 1716,
+  "duration": 57.2,
   "provider": "kokoro",
   "license": "Apache-2.0",
   "voice": "femenina_humana",
@@ -11,42 +11,41 @@
   "speed": 1.02,
   "scenes": {
     "s1_start": 0.0,
-    "s1_end": 9.621,
-    "s2_start": 9.621,
-    "s2_end": 20.85,
-    "s3_start": 20.85,
-    "s3_end": 33.917,
-    "s4_start": 33.917,
-    "s4_end": 45.974,
-    "s5_start": 45.974,
-    "s5_end": 60.433,
-    "cta_start": 56.869,
-    "cta_pill_start": 58.233
+    "s1_end": 7.768,
+    "s2_start": 7.768,
+    "s2_end": 19.259,
+    "s3_start": 19.259,
+    "s3_end": 31.772,
+    "s4_start": 31.772,
+    "s4_end": 41.781,
+    "s5_start": 41.781,
+    "s5_end": 57.2,
+    "cta_start": 52.919,
+    "cta_pill_start": 55.0
   },
   "markers": {
-    "t_hueco": 4.717,
-    "t_parte": 8.104,
-    "t_expanden": 12.867,
-    "t_rendija": 15.468,
-    "t_camiones": 20.092,
-    "t_destroza": 22.62,
-    "t_peine": 29.294,
-    "t_invierno": 36.066,
-    "t_oxidar": 40.336,
-    "t_arranca": 44.187,
-    "t_drenaje": 48.089,
-    "t_elastomero": 51.441,
-    "t_patina": 54.025,
-    "t_cta": 56.919
+    "t_hueco": 3.827,
+    "t_parte": 6.524,
+    "t_expanden": 11.089,
+    "t_rendija": 13.753,
+    "t_camiones": 18.487,
+    "t_destroza": 20.958,
+    "t_peine": 27.341,
+    "t_invierno": 33.568,
+    "t_oxidar": 37.086,
+    "t_arranca": 40.26,
+    "t_drenaje": 43.942,
+    "t_elastomero": 47.371,
+    "t_patina": 50.014,
+    "t_cta": 52.969
   },
   "audit": {
     "architecture": "B",
-    "estimated_pre_kokoro": true,
-    "total_duration_s": 60.433,
-    "reveal_start_pct": 76.1,
-    "key_punch_pct": 85.1,
-    "max_cue_duration_s": 12.73,
-    "cta_duration_s": 1.46,
+    "total_duration_s": 57.2,
+    "reveal_start_pct": 73.0,
+    "key_punch_pct": 82.8,
+    "max_cue_duration_s": 12.17,
+    "cta_duration_s": 2.16,
     "zero_flat_stretches_under_20s": true
   },
   "cues": {
@@ -55,60 +54,60 @@
       "scene": 1,
       "text": "Si construyes un puente de un kilómetro sin dejar ni un solo hueco en el asfalto, el primer verano fuerte lo parte por la mitad.",
       "start": 0.35,
-      "end": 9.441,
-      "duration": 9.091,
+      "end": 7.588,
+      "duration": 7.238,
       "word_count": 25
     },
     "cue_02": {
       "id": "cue_02",
       "scene": 2,
       "text": "Con cuarenta grados al sol, el acero y el concreto se expanden decenas de centímetros. Dejas una rendija abierta de veinte centímetros… Ahora sí aguanta… hasta que llegan los camiones.",
-      "start": 9.761,
-      "end": 20.67,
-      "duration": 10.909,
+      "start": 7.908,
+      "end": 19.079,
+      "duration": 11.171,
       "word_count": 30
     },
     "cue_03": {
       "id": "cue_03",
       "scene": 3,
       "text": "A cien por hora, esa zanja destroza llantas, suspensiones y el borde de concreto. Así que entrelazas dos rieles metálicos como un peine para sostener las ruedas: esa es la junta de dilatación en peine.",
-      "start": 20.99,
-      "end": 33.717,
-      "duration": 12.727,
+      "start": 19.399,
+      "end": 31.572,
+      "duration": 12.173,
       "word_count": 35
     },
     "cue_04": {
       "id": "cue_04",
       "scene": 4,
       "text": "Ahora sí aguanta… hasta que el invierno abre los dientes y la lluvia con sal baja directo a oxidar los pilares. Si el puente se mueve siempre, ¿cómo no arranca las columnas?",
-      "start": 34.057,
-      "end": 45.694,
-      "duration": 11.636,
+      "start": 31.912,
+      "end": 41.501,
+      "duration": 9.589,
       "word_count": 32
     },
     "cue_05": {
       "id": "cue_05",
       "scene": 5,
       "text": "Debajo del asfalto hay un canal de drenaje y bloques de neopreno con acero y teflón: apoyos elastoméricos. El puente nunca está clavado: patina sobre cojines para no autodestruirse.",
-      "start": 46.134,
-      "end": 56.679,
-      "duration": 10.545,
+      "start": 41.941,
+      "end": 52.729,
+      "duration": 10.787,
       "word_count": 29
     },
     "cue_06": {
       "id": "cue_06",
       "scene": 5,
       "text": "Suscríbete: otro misterio mañana.",
-      "start": 56.919,
-      "end": 58.374,
-      "duration": 1.455,
+      "start": 52.969,
+      "end": 55.131,
+      "duration": 2.162,
       "word_count": 4
     }
   },
   "subtitles": [
     {
       "start": 0.35,
-      "end": 2.598,
+      "end": 2.14,
       "text": "SI CONSTRUYES UN PUENTE",
       "accent": "cyan",
       "segments": [
@@ -123,8 +122,8 @@
       ]
     },
     {
-      "start": 2.598,
-      "end": 4.065,
+      "start": 2.14,
+      "end": 3.308,
       "text": "DE UN KILÓMETRO",
       "accent": "cyan",
       "segments": [
@@ -135,8 +134,8 @@
       ]
     },
     {
-      "start": 4.065,
-      "end": 5.726,
+      "start": 3.308,
+      "end": 4.631,
       "text": "SIN UN SOLO HUECO",
       "accent": "amber",
       "segments": [
@@ -147,8 +146,8 @@
       ]
     },
     {
-      "start": 5.726,
-      "end": 7.29,
+      "start": 4.631,
+      "end": 5.876,
       "text": "EL PRIMER VERANO",
       "accent": "coral",
       "segments": [
@@ -159,8 +158,8 @@
       ]
     },
     {
-      "start": 7.29,
-      "end": 9.441,
+      "start": 5.876,
+      "end": 7.588,
       "text": "LO PARTE POR LA MITAD.",
       "accent": "coral",
       "segments": [
@@ -175,8 +174,8 @@
       ]
     },
     {
-      "start": 9.761,
-      "end": 11.471,
+      "start": 7.908,
+      "end": 9.659,
       "text": "CON 40 GRADOS AL SOL,",
       "accent": "coral",
       "segments": [
@@ -195,8 +194,8 @@
       ]
     },
     {
-      "start": 11.471,
-      "end": 12.773,
+      "start": 9.659,
+      "end": 10.993,
       "text": "ACERO Y CONCRETO",
       "accent": "amber",
       "segments": [
@@ -207,8 +206,8 @@
       ]
     },
     {
-      "start": 12.773,
-      "end": 14.727,
+      "start": 10.993,
+      "end": 12.993,
       "text": "SE EXPANDEN CENTÍMETROS.",
       "accent": "coral",
       "segments": [
@@ -223,8 +222,8 @@
       ]
     },
     {
-      "start": 14.727,
-      "end": 16.925,
+      "start": 12.993,
+      "end": 15.244,
       "text": "DEJAS UNA RENDIJA DE 20 CM…",
       "accent": "cyan",
       "segments": [
@@ -239,8 +238,8 @@
       ]
     },
     {
-      "start": 16.925,
-      "end": 18.309,
+      "start": 15.244,
+      "end": 16.661,
       "text": "AHORA SÍ AGUANTA…",
       "accent": "emerald",
       "segments": [
@@ -255,8 +254,8 @@
       ]
     },
     {
-      "start": 18.309,
-      "end": 19.612,
+      "start": 16.661,
+      "end": 17.995,
       "text": "HASTA QUE LLEGAN",
       "accent": "coral",
       "segments": [
@@ -267,8 +266,8 @@
       ]
     },
     {
-      "start": 19.612,
-      "end": 20.67,
+      "start": 17.995,
+      "end": 19.079,
       "text": "LOS CAMIONES.",
       "accent": "coral",
       "segments": [
@@ -279,8 +278,8 @@
       ]
     },
     {
-      "start": 20.99,
-      "end": 22.176,
+      "start": 19.399,
+      "end": 20.534,
       "text": "A 100 KM/H,",
       "accent": "amber",
       "segments": [
@@ -295,8 +294,8 @@
       ]
     },
     {
-      "start": 22.176,
-      "end": 24.981,
+      "start": 20.534,
+      "end": 23.216,
       "text": "ESA ZANJA DESTROZA LLANTAS",
       "accent": "coral",
       "segments": [
@@ -311,8 +310,8 @@
       ]
     },
     {
-      "start": 24.981,
-      "end": 27.461,
+      "start": 23.216,
+      "end": 25.589,
       "text": "Y EL BORDE DE CONCRETO.",
       "accent": "coral",
       "segments": [
@@ -327,8 +326,8 @@
       ]
     },
     {
-      "start": 27.461,
-      "end": 29.727,
+      "start": 25.589,
+      "end": 27.755,
       "text": "ENTRELAZAS DOS RIELES",
       "accent": "cyan",
       "segments": [
@@ -343,8 +342,8 @@
       ]
     },
     {
-      "start": 29.727,
-      "end": 31.129,
+      "start": 27.755,
+      "end": 29.096,
       "text": "COMO UN PEINE",
       "accent": "cyan",
       "segments": [
@@ -355,8 +354,8 @@
       ]
     },
     {
-      "start": 31.129,
-      "end": 32.747,
+      "start": 29.096,
+      "end": 30.644,
       "text": "ESA ES LA JUNTA",
       "accent": "emerald",
       "segments": [
@@ -371,8 +370,8 @@
       ]
     },
     {
-      "start": 32.747,
-      "end": 33.717,
+      "start": 30.644,
+      "end": 31.572,
       "text": "EN PEINE.",
       "accent": "emerald",
       "segments": [
@@ -383,8 +382,8 @@
       ]
     },
     {
-      "start": 34.057,
-      "end": 35.491,
+      "start": 31.912,
+      "end": 33.093,
       "text": "AHORA SÍ AGUANTA…",
       "accent": "emerald",
       "segments": [
@@ -399,8 +398,8 @@
       ]
     },
     {
-      "start": 35.491,
-      "end": 37.261,
+      "start": 33.093,
+      "end": 34.553,
       "text": "HASTA QUE EL INVIERNO",
       "accent": "coral",
       "segments": [
@@ -415,8 +414,8 @@
       ]
     },
     {
-      "start": 37.261,
-      "end": 38.611,
+      "start": 34.553,
+      "end": 35.664,
       "text": "ABRE LOS DIENTES",
       "accent": "amber",
       "segments": [
@@ -427,8 +426,8 @@
       ]
     },
     {
-      "start": 38.611,
-      "end": 39.96,
+      "start": 35.664,
+      "end": 36.776,
       "text": "Y LLUVIA CON SAL",
       "accent": "coral",
       "segments": [
@@ -439,8 +438,8 @@
       ]
     },
     {
-      "start": 39.96,
-      "end": 41.478,
+      "start": 36.776,
+      "end": 38.027,
       "text": "OXIDA LOS PILARES.",
       "accent": "coral",
       "segments": [
@@ -455,8 +454,8 @@
       ]
     },
     {
-      "start": 41.478,
-      "end": 43.164,
+      "start": 38.027,
+      "end": 39.417,
       "text": "SI SE MUEVE SIEMPRE,",
       "accent": "amber",
       "segments": [
@@ -471,8 +470,8 @@
       ]
     },
     {
-      "start": 43.164,
-      "end": 45.694,
+      "start": 39.417,
+      "end": 41.501,
       "text": "¿CÓMO NO ARRANCA LAS COLUMNAS?",
       "accent": "coral",
       "segments": [
@@ -487,8 +486,8 @@
       ]
     },
     {
-      "start": 46.134,
-      "end": 47.402,
+      "start": 41.941,
+      "end": 43.239,
       "text": "CANAL DE DRENAJE",
       "accent": "cyan",
       "segments": [
@@ -503,8 +502,8 @@
       ]
     },
     {
-      "start": 47.402,
-      "end": 49.067,
+      "start": 43.239,
+      "end": 44.942,
       "text": "Y BLOQUES DE NEOPRENO",
       "accent": "emerald",
       "segments": [
@@ -519,8 +518,8 @@
       ]
     },
     {
-      "start": 49.067,
-      "end": 50.574,
+      "start": 44.942,
+      "end": 46.483,
       "text": "CON ACERO Y TEFLÓN:",
       "accent": "cyan",
       "segments": [
@@ -535,8 +534,8 @@
       ]
     },
     {
-      "start": 50.574,
-      "end": 52.239,
+      "start": 46.483,
+      "end": 48.187,
       "text": "APOYOS ELASTOMÉRICOS.",
       "accent": "emerald",
       "segments": [
@@ -551,8 +550,8 @@
       ]
     },
     {
-      "start": 52.239,
-      "end": 53.745,
+      "start": 48.187,
+      "end": 49.728,
       "text": "NUNCA ESTÁ CLAVADO:",
       "accent": "amber",
       "segments": [
@@ -567,8 +566,8 @@
       ]
     },
     {
-      "start": 53.745,
-      "end": 55.331,
+      "start": 49.728,
+      "end": 51.35,
       "text": "PATINA SOBRE COJINES",
       "accent": "emerald",
       "segments": [
@@ -583,8 +582,8 @@
       ]
     },
     {
-      "start": 55.331,
-      "end": 56.679,
+      "start": 51.35,
+      "end": 52.729,
       "text": "PARA NO ROMPERSE.",
       "accent": "cyan",
       "segments": [
@@ -595,8 +594,8 @@
       ]
     },
     {
-      "start": 56.919,
-      "end": 58.055,
+      "start": 52.969,
+      "end": 54.658,
       "text": "SUSCRÍBETE: OTRO MISTERIO",
       "accent": "emerald",
       "segments": [
@@ -611,8 +610,8 @@
       ]
     },
     {
-      "start": 58.055,
-      "end": 58.374,
+      "start": 54.658,
+      "end": 55.131,
       "text": "MAÑANA.",
       "accent": "cyan",
       "segments": [

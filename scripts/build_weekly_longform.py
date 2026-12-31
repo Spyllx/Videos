@@ -113,6 +113,7 @@ def build_longform_packaging(
         "caption": lead_caption,
         "comment_question": comment_question,
         "sources": dedup_sources[:12],
+        "compiled_shorts": [c["video_id"] for c in chapters if c.get("is_short") and c.get("video_id")],
         "hashtags": list(DEFAULT_LONGFORM_HASHTAGS),
         "platforms": {
             "youtube": {
@@ -298,6 +299,11 @@ def _render_html_png(page: Any, html: str, out_path: Path, transparent: bool = F
     tmp_html.unlink(missing_ok=True)
 
 
+def _chrome_exec() -> str | None:
+    p = Path("/usr/bin/google-chrome")
+    return str(p) if p.is_file() else None
+
+
 def _render_visual_assets(
     episode_dir: Path,
     slug: str,
@@ -312,13 +318,16 @@ def _render_visual_assets(
     thumb_path.parent.mkdir(parents=True, exist_ok=True)
 
     paths: dict[str, Path] = {"thumb": thumb_path}
+    exe = _chrome_exec()
 
     with sync_playwright() as p:
-        browser = p.chromium.launch(
-            executable_path="/usr/bin/google-chrome",
-            headless=True,
-            args=["--no-sandbox", "--disable-dev-shm-usage", "--force-color-profile=srgb"],
-        )
+        launch_kwargs: dict[str, Any] = {
+            "headless": True,
+            "args": ["--no-sandbox", "--disable-dev-shm-usage", "--force-color-profile=srgb"],
+        }
+        if exe:
+            launch_kwargs["executable_path"] = exe
+        browser = p.chromium.launch(**launch_kwargs)
         page_1080 = browser.new_page(viewport={"width": 1920, "height": 1080}, device_scale_factor=1)
 
         # 1. Intro card (mosaic of covers + title)
@@ -494,6 +503,7 @@ def main() -> int:
     parser.add_argument("--short-dirs", nargs="+", required=True, help="Carpetas videos/video-XX-* a compilar")
     parser.add_argument("--voice", default="femenina_humana")
     parser.add_argument("--lang", default="es-419")
+    parser.add_argument("--render-missing", action="store_true", help="Renderiza Shorts sin MP4 local antes de compilar")
     parser.add_argument("--dry-run", action="store_true")
     args = parser.parse_args()
 
@@ -527,6 +537,14 @@ def main() -> int:
         return 0
 
     for item in shorts:
+        if not item["mp4"] and args.render_missing:
+            vdir = item["dir"]
+            if (vdir / "generate_audio.py").is_file():
+                subprocess.run([sys.executable, "generate_audio.py"], cwd=vdir, check=True)
+            if _find_mp4(vdir) is None and (vdir / "render_video.py").is_file():
+                subprocess.run([sys.executable, "render_video.py", "--workers", "3"], cwd=vdir, check=True)
+            item["mp4"] = _find_mp4(vdir)
+            item["duration"] = _estimate_short_duration(vdir)
         if not item["mp4"]:
             raise FileNotFoundError(f"Falta MP4 renderizado en {item['dir'] / 'out'}")
 
@@ -566,7 +584,12 @@ def main() -> int:
         _encode_chapter_segment(item["mp4"], assets[f"ch{idx:02d}"], ch_mp4)
         ch_dur = _probe_duration(ch_mp4)
         actual_chapters.append(
-            {"start": cursor, "label": f"Capítulo {idx}: {item['title']}", "is_short": True}
+            {
+                "start": cursor,
+                "label": f"Capítulo {idx}: {item['title']}",
+                "is_short": True,
+                "video_id": item["video_id"],
+            }
         )
         segments.append(ch_mp4)
         cursor += ch_dur
