@@ -93,16 +93,106 @@
     },
     {
       "video_dir": "videos/video-13-vidrio-microondas-malla",
-      "status": "pending",
-      "scheduled_for": null,
+      "status": "scheduled",
+      "scheduled_for": "2026-12-31T21:00:00",
       "providers": {
-        "zernio": null,
-        "buffer": null
+        "zernio": {
+          "id": "6b36cd0f260d0fa8b3bdacc1",
+          "status": "scheduled"
+        },
+        "buffer": [
+          {
+            "platform": "instagram",
+            "id": "6b36cd125871fb99d51811b9",
+            "status": "scheduled",
+            "dueAt": "2027-01-01T01:00:00.000Z"
+          },
+          {
+            "platform": "facebook",
+            "id": "6b36cd147dc5efb273e5b672",
+            "status": "scheduled",
+            "dueAt": "2027-01-01T01:00:00.000Z"
+          }
+        ]
+      },
+      "timeline_audit": {
+        "architecture": "A-loop",
+        "total_duration_s": 50.333,
+        "reveal_start_pct": 71.2,
+        "key_punch_pct": 81.8,
+        "max_cue_duration_s": 11.0,
+        "cta_duration_s": 4.38,
+        "loop_seam_s": 0.151,
+        "subliminal_pings": [
+          {
+            "t": 0.2,
+            "gain_db": -17.5
+          },
+          {
+            "t": 24.928,
+            "gain_db": -19.5
+          }
+        ],
+        "zero_flat_stretches_under_20s": true
+      },
+      "ffprobe": {
+        "file": "vidrio-microondas-malla-short.mp4",
+        "size_mb": 13.83,
+        "video_codec": "h264",
+        "width": 1080,
+        "height": 1920,
+        "fps": "30/1",
+        "audio_codec": "aac",
+        "duration_s": 50.27
       }
     }
   ],
   "last_quota_after": {
-    "checkedAt": "2026-12-31T16:18:48.659201-04:00",
+    "checkedAt": "2026-12-31T17:45:57.169712-04:00",
+    "maxSlotsPerChannel": 10,
+    "minFreeSlots": 1,
+    "channels": {
+      "instagram": {
+        "scheduledCount": 9,
+        "maxSlots": 10,
+        "freeSlots": 1,
+        "latestDueAtLocal": "2027-01-05T18:00:00-04:00",
+        "scheduledDueAts": [
+          "2026-12-31T22:00:00.000Z",
+          "2027-01-01T01:00:00.000Z",
+          "2027-01-01T13:00:00.000Z",
+          "2027-01-01T22:00:00.000Z",
+          "2027-01-02T13:00:00.000Z",
+          "2027-01-02T22:00:00.000Z",
+          "2027-01-03T22:00:00.000Z",
+          "2027-01-04T22:00:00.000Z",
+          "2027-01-05T22:00:00.000Z"
+        ]
+      },
+      "facebook": {
+        "scheduledCount": 9,
+        "maxSlots": 10,
+        "freeSlots": 1,
+        "latestDueAtLocal": "2027-01-05T18:00:00-04:00",
+        "scheduledDueAts": [
+          "2026-12-31T22:00:00.000Z",
+          "2027-01-01T01:00:00.000Z",
+          "2027-01-01T13:00:00.000Z",
+          "2027-01-01T22:00:00.000Z",
+          "2027-01-02T13:00:00.000Z",
+          "2027-01-02T22:00:00.000Z",
+          "2027-01-03T22:00:00.000Z",
+          "2027-01-04T22:00:00.000Z",
+          "2027-01-05T22:00:00.000Z"
+        ]
+      }
+    }
+  },
+  "recommended_next_slots": [
+    "2027-01-01T13:00:00"
+  ],
+  "last_quota_before": {
+    "checkedAt": "2026-12-31T17:36:52.632690-04:00",
     "maxSlotsPerChannel": 10,
     "minFreeSlots": 2,
     "channels": {
@@ -132,45 +222,6 @@
           "2027-01-01T13:00:00.000Z",
           "2027-01-01T22:00:00.000Z",
           "2027-01-02T13:00:00.000Z",
-          "2027-01-02T22:00:00.000Z",
-          "2027-01-03T22:00:00.000Z",
-          "2027-01-04T22:00:00.000Z",
-          "2027-01-05T22:00:00.000Z"
-        ]
-      }
-    }
-  },
-  "recommended_next_slots": [
-    "2026-12-31T21:00:00",
-    "2027-01-01T13:00:00"
-  ],
-  "last_quota_before": {
-    "checkedAt": "2026-12-31T14:46:02.157664-04:00",
-    "maxSlotsPerChannel": 10,
-    "minFreeSlots": 4,
-    "channels": {
-      "instagram": {
-        "scheduledCount": 6,
-        "maxSlots": 10,
-        "freeSlots": 4,
-        "latestDueAtLocal": "2027-01-05T18:00:00-04:00",
-        "scheduledDueAts": [
-          "2026-12-31T22:00:00.000Z",
-          "2027-01-01T22:00:00.000Z",
-          "2027-01-02T22:00:00.000Z",
-          "2027-01-03T22:00:00.000Z",
-          "2027-01-04T22:00:00.000Z",
-          "2027-01-05T22:00:00.000Z"
-        ]
-      },
-      "facebook": {
-        "scheduledCount": 6,
-        "maxSlots": 10,
-        "freeSlots": 4,
-        "latestDueAtLocal": "2027-01-05T18:00:00-04:00",
-        "scheduledDueAts": [
-          "2026-12-31T22:00:00.000Z",
-          "2027-01-01T22:00:00.000Z",
           "2027-01-02T22:00:00.000Z",
           "2027-01-03T22:00:00.000Z",
           "2027-01-04T22:00:00.000Z",
