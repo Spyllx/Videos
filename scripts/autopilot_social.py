@@ -700,9 +700,9 @@ def build_post_payload(
 ) -> dict[str, Any]:
     requested = selected_platforms or list(DEFAULT_PLATFORMS)
     platforms_cfg = packaging["platforms"]
-    yt_cfg = platforms_cfg["youtube"]
-    tt_cfg = platforms_cfg["tiktok"]
-    igfb_cfg = platforms_cfg["instagram_facebook"]
+    yt_cfg = platforms_cfg.get("youtube")
+    tt_cfg = platforms_cfg.get("tiktok")
+    igfb_cfg = platforms_cfg.get("instagram_facebook")
 
     media_item: dict[str, Any] = {"type": "video", "url": video_url}
     if cover_url:
@@ -716,6 +716,8 @@ def build_post_payload(
         account_id = acc["id"]
 
         if platform == "youtube":
+            if not yt_cfg:
+                raise ValueError("Falta el bloque platforms.youtube en packaging.json")
             content = f"{yt_cfg['description'].strip()}\n\n{' '.join(yt_cfg['hashtags'])}"
             options: dict[str, Any] = {
                 "title": packaging["title"][:100],
@@ -737,6 +739,8 @@ def build_post_payload(
                 }
             )
         elif platform == "tiktok":
+            if not tt_cfg:
+                raise ValueError("Falta el bloque platforms.tiktok en packaging.json")
             content = f"{tt_cfg['caption'].strip()}\n\n{' '.join(tt_cfg['hashtags'])}"
             options = {
                 "privacyLevel": "PUBLIC_TO_EVERYONE",
@@ -757,6 +761,8 @@ def build_post_payload(
                 }
             )
         elif platform == "instagram":
+            if not igfb_cfg:
+                raise ValueError("Falta el bloque platforms.instagram_facebook en packaging.json")
             content = f"{igfb_cfg['caption'].strip()}\n\n{' '.join(igfb_cfg['hashtags'])}"
             options = {
                 "shareToFeed": True,
@@ -773,6 +779,8 @@ def build_post_payload(
                 }
             )
         elif platform == "facebook":
+            if not igfb_cfg:
+                raise ValueError("Falta el bloque platforms.instagram_facebook en packaging.json")
             content = f"{igfb_cfg['caption'].strip()}\n\n{' '.join(igfb_cfg['hashtags'])}"
             entries.append(
                 {
@@ -789,7 +797,8 @@ def build_post_payload(
             + ", ".join(requested)
         )
 
-    yt_tags = [tag.lstrip("#").strip() for tag in yt_cfg["hashtags"] if tag.lstrip("#").strip()]
+    tag_source = (yt_cfg or {}).get("hashtags") or packaging.get("hashtags") or []
+    yt_tags = [tag.lstrip("#").strip() for tag in tag_source if tag.lstrip("#").strip()]
     payload: dict[str, Any] = {
         "content": packaging["caption"],
         "tags": yt_tags,

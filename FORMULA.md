@@ -117,13 +117,17 @@ Cada video debe separar los textos y hashtags por plataforma, **sin spoiler** en
 
 ---
 
-## 7. Cadencia, monetización y validación automática
+## 7. Cadencia, suscripción, especial semanal largo y validación
 
 - **Cadencia escalonada para monetizar sin bloqueo semilla:**
-  - **Arranque (semana 1):** **2 videos/día** (`09:00` y `20:00 VET`, separación ≥ 10–11 h).
-  - **Escala (desde semana 2):** **3 videos/día** (`08:00`, `14:00` y `20:00 VET`, separación ≥ 6 h). No subir 4–5 videos juntos el mismo minuto en un canal nuevo.
-- **Voz comercial segura (\$0/mes):** usa **Kokoro-82M (Apache-2.0)** vía `scripts/kokoro_tts.py` para escalar a volumen monetizable sin el tope de 10k caracteres ni la restricción no comercial del plan Free de ElevenLabs.
-- **Validar empaquetados antes de entregar o hacer commit:**
+  - **Arranque (semana 1):** **2 Shorts/día** (`09:00` y `20:00 VET`, separación ≥ 10–11 h).
+  - **Escala (desde semana 2):** **3 Shorts/día** (`08:00`, `14:00` y `20:00 VET`, separación ≥ 6 h). No subir 4–5 videos juntos el mismo minuto en un canal nuevo.
+- **Invitación a suscribirse (sin dañar retención):**
+  - En **Shorts (`9:16`):** prohibido pedir suscripción en el gancho o tramo medio (0–75 %). Solo al final (`95–100 %`, tras la respuesta): micro-CTA hablado de 4–6 palabras (≤ 1.8 s, ej. *"Suscríbete para el misterio de mañana."*), píldora visual `🔔 SUSCRÍBETE · NUEVO MISTERIO CADA DÍA` durante el cierre limpio y línea de suscripción en `platforms.youtube.description`.
+  - En **Especial semanal largo (`16:9`):** invitación natural a mitad de video (tras el capítulo 2) y cierre de `12 s` con zonas reservadas para la Pantalla Final de YouTube.
+- **Especial semanal largo (`16:9`, `1920×1080`, 6–9 min, domingos `17:00 VET`):** compila los 5–6 mejores Shorts recientes con `scripts/build_weekly_longform.py` (marco blueprint lateral sin barras negras, capítulos desde `00:00`, fuentes técnicas, miniatura `1280×720` y **sin `#Shorts`**). Va directo a YouTube vía Zernio Free ilimitado sin ocupar cola de Buffer Free.
+- **Voz comercial humana y gratuita (\$0/mes):** **Kokoro-82M v1.0 ONNX (Apache-2.0)** vía `scripts/kokoro_tts.py` con español latinoamericano (`es-419`, sin ceceo), mezcla de estilos (`femenina_humana` o `masculina_documental`) y masterización de estudio FFmpeg (`-14 LUFS`).
+- **Validar empaquetados (Shorts `9:16` y largos `16:9`) antes de entregar o hacer commit:**
 
 ```bash
 python3 scripts/audit_packaging.py

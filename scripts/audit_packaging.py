@@ -45,7 +45,12 @@ FORBIDDEN_BY_PLATFORM = {
 }
 
 
-def validate_hashtags(platform: str, hashtags: object, errors: list[str]) -> None:
+def validate_hashtags(
+    platform: str,
+    hashtags: object,
+    errors: list[str],
+    is_longform: bool = False,
+) -> None:
     if not isinstance(hashtags, list):
         errors.append(f"platforms.{platform}.hashtags debe ser una lista")
         return
@@ -66,8 +71,12 @@ def validate_hashtags(platform: str, hashtags: object, errors: list[str]) -> Non
             errors.append(
                 f"platforms.{platform}.hashtags contiene hashtag prohibido en {platform}: {tag}"
             )
+        if is_longform and platform == "youtube" and low in ("#shorts", "#youtubeshorts"):
+            errors.append(
+                f"platforms.youtube.hashtags no debe incluir {tag} en videos largos 16:9"
+            )
 
-    if platform == "youtube" and "#shorts" not in lowered:
+    if platform == "youtube" and not is_longform and "#shorts" not in lowered:
         errors.append("platforms.youtube.hashtags debe incluir #Shorts")
 
 
@@ -107,12 +116,16 @@ def audit_file(path: Path) -> list[str]:
     ):
         errors.append("sources debe ser una lista no vacia de cadenas")
 
+    fmt = data.get("format")
+    is_longform = isinstance(fmt, dict) and fmt.get("aspect_ratio") == "16:9"
+
     platforms = data.get("platforms")
     if not isinstance(platforms, dict):
         errors.append("platforms debe ser un objeto")
         return errors
 
-    for platform in REQUIRED_PLATFORMS:
+    required_plats = ("youtube",) if is_longform else REQUIRED_PLATFORMS
+    for platform in required_plats:
         block = platforms.get(platform)
         if not isinstance(block, dict):
             errors.append(f"Falta bloque platforms.{platform}")
@@ -120,16 +133,31 @@ def audit_file(path: Path) -> list[str]:
 
         text_key = "description" if platform == "youtube" else "caption"
         validate_text_field(f"platforms.{platform}.{text_key}", block.get(text_key), errors)
-        validate_hashtags(platform, block.get("hashtags"), errors)
+        if is_longform and platform == "youtube":
+            desc = block.get("description")
+            if isinstance(desc, str) and "00:00" not in desc:
+                errors.append(
+                    "platforms.youtube.description debe incluir capitulos desde '00:00' en videos 16:9"
+                )
+        validate_hashtags(platform, block.get("hashtags"), errors, is_longform=is_longform)
+
+    if is_longform:
+        for opt_plat in ("tiktok", "instagram_facebook"):
+            block = platforms.get(opt_plat)
+            if isinstance(block, dict):
+                validate_text_field(f"platforms.{opt_plat}.caption", block.get("caption"), errors)
+                validate_hashtags(opt_plat, block.get("hashtags"), errors, is_longform=True)
 
     return errors
 
 
 def main() -> int:
     repo_root = Path(__file__).resolve().parent.parent
-    files = sorted(repo_root.glob("videos/*/packaging.json"))
+    files = sorted(repo_root.glob("videos/*/packaging.json")) + sorted(
+        repo_root.glob("longform/*/packaging.json")
+    )
     if not files:
-        print("No se encontraron archivos videos/*/packaging.json", file=sys.stderr)
+        print("No se encontraron archivos packaging.json en videos/ o longform/", file=sys.stderr)
         return 1
 
     has_failures = False

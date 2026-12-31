@@ -31,11 +31,38 @@
   },
   "tts": {
     "commercial_free_default": "kokoro",
-    "kokoro_voice": "ef_dora",
-    "kokoro_lang": "es",
-    "kokoro_speed": 1.05,
+    "kokoro_voice": "femenina_humana",
+    "kokoro_voice_blend": "ef_dora:0.72,af_heart:0.28",
+    "kokoro_alt_male": "masculina_documental",
+    "kokoro_lang": "es-419",
+    "kokoro_speed": 1.02,
+    "sentence_pause": 0.28,
+    "clause_pause": 0.11,
+    "studio_mastering": true,
     "license": "Apache-2.0",
-    "note": "ElevenLabs Free (10k chars/mo) lacks commercial monetization license; use Kokoro-82M Apache-2.0 for unlimited monetizable production at $0/mo."
+    "note": "Kokoro-82M Apache-2.0 with es-419 Latin American Spanish, voice style blending, and FFmpeg studio broadcast mastering (-14 LUFS). Unlimited and commercially safe at $0/mo."
+  },
+  "subscribe_cta": {
+    "shorts_spoken_examples": [
+      "Suscríbete para el misterio de mañana.",
+      "Suscríbete: otro secreto técnico mañana.",
+      "Suscríbete para ver más cosas por dentro."
+    ],
+    "shorts_visual_pill": "🔔 SUSCRÍBETE · NUEVO MISTERIO CADA DÍA",
+    "shorts_placement": "final 95-100% only (after payoff, <= 1.8s), NEVER in first 75%",
+    "description_line": "🔔 Suscríbete a Aprende Rápido para descubrir 2–3 misterios técnicos cada día."
+  },
+  "weekly_longform": {
+    "enabled": true,
+    "schedule_day": "sunday",
+    "publish_time": "17:00:00",
+    "timezone": "America/Caracas",
+    "chapters_per_episode": 5,
+    "format": "16:9",
+    "resolution": "1920x1080",
+    "platforms": ["youtube"],
+    "provider": "zernio",
+    "first_episode_date": "2027-01-10"
   },
   "drive_backup_folder_id": "0AIWIcmCk1PINUk9PVA",
   "drive_private_only": true,

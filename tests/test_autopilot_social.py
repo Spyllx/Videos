@@ -383,6 +383,148 @@ class TestAutopilotSocial(unittest.TestCase):
         self.assertTrue(data["dryRun"])
         self.assertIn("activeTimes", data)
 
+    def test_kokoro_parse_voice_spec(self) -> None:
+        import kokoro_tts
+
+        fem = kokoro_tts.parse_voice_spec("femenina_humana")
+        self.assertEqual([name for name, _ in fem], ["ef_dora", "af_heart"])
+        self.assertAlmostEqual(sum(w for _, w in fem), 1.0, places=6)
+        self.assertAlmostEqual(fem[0][1], 0.72, places=6)
+
+        masc = kokoro_tts.parse_voice_spec("masculina_documental")
+        self.assertEqual([name for name, _ in masc], ["em_alex", "am_michael"])
+        self.assertAlmostEqual(sum(w for _, w in masc), 1.0, places=6)
+
+        custom = kokoro_tts.parse_voice_spec("ef_dora:3,af_heart:1")
+        self.assertAlmostEqual(custom[0][1], 0.75, places=6)
+        self.assertAlmostEqual(custom[1][1], 0.25, places=6)
+
+        with self.assertRaises(ValueError):
+            kokoro_tts.parse_voice_spec("ef_dora:0")
+        with self.assertRaises(ValueError):
+            kokoro_tts.parse_voice_spec("   ")
+
+    def test_audit_packaging_longform_16x9_rules(self) -> None:
+        import tempfile
+        import audit_packaging
+
+        valid_pkg = {
+            "video_id": "ep-01-test",
+            "category": "Especial semanal de ingeniería",
+            "title": "5 misterios de ingeniería explicados por dentro",
+            "caption": "Cinco diseños cotidianos con ingeniería invisible.",
+            "comment_question": "¿Cuál te sorprendió más?",
+            "sources": ["Manual FAA AC 25", "ISO/IEC 18004"],
+            "hashtags": ["#Ingenieria", "#Tecnologia", "#Documental"],
+            "platforms": {
+                "youtube": {
+                    "description": "Resumen.\n\nCapítulos:\n00:00 Introducción\n00:10 Capítulo 1",
+                    "hashtags": ["#Ingenieria", "#Tecnologia", "#Documental"],
+                }
+            },
+            "format": {"aspect_ratio": "16:9", "width": 1920, "height": 1080, "fps": 30},
+        }
+        with tempfile.TemporaryDirectory() as tmpdir:
+            p = Path(tmpdir) / "packaging.json"
+            p.write_text(json.dumps(valid_pkg, ensure_ascii=False), encoding="utf-8")
+            self.assertEqual(audit_packaging.audit_file(p), [])
+
+            bad_tag = json.loads(json.dumps(valid_pkg))
+            bad_tag["platforms"]["youtube"]["hashtags"] = ["#Shorts", "#Ingenieria", "#Tecnologia"]
+            p.write_text(json.dumps(bad_tag, ensure_ascii=False), encoding="utf-8")
+            errs = audit_packaging.audit_file(p)
+            self.assertTrue(any("#Shorts" in e for e in errs), msg=errs)
+
+            missing_ch = json.loads(json.dumps(valid_pkg))
+            missing_ch["platforms"]["youtube"]["description"] = "Sin marca de tiempo inicial."
+            p.write_text(json.dumps(missing_ch, ensure_ascii=False), encoding="utf-8")
+            errs2 = audit_packaging.audit_file(p)
+            self.assertTrue(any("00:00" in e for e in errs2), msg=errs2)
+
+    def test_build_post_payload_youtube_only_longform(self) -> None:
+        longform_pkg = {
+            "video_id": "ep-01-test",
+            "category": "Especial semanal de ingeniería",
+            "title": "5 misterios de ingeniería explicados por dentro",
+            "caption": "Cinco diseños cotidianos con ingeniería invisible.",
+            "comment_question": "¿Cuál te sorprendió más?",
+            "sources": ["Manual FAA AC 25"],
+            "hashtags": ["#Ingenieria", "#Tecnologia", "#Documental"],
+            "platforms": {
+                "youtube": {
+                    "description": "Resumen.\n\nCapítulos:\n00:00 Introducción\n00:10 Capítulo 1",
+                    "hashtags": ["#Ingenieria", "#Tecnologia", "#Documental"],
+                }
+            },
+            "format": {"aspect_ratio": "16:9", "width": 1920, "height": 1080, "fps": 30},
+        }
+        payload = ap.build_post_payload(
+            packaging=longform_pkg,
+            accounts_by_platform={"youtube": self.accounts["youtube"]},
+            video_url="https://example.com/ep01.mp4",
+            cover_url="https://example.com/ep01-thumb.jpg",
+            scheduled_for="2027-01-10T17:00:00",
+            timezone="America/Caracas",
+            selected_platforms=["youtube"],
+        )
+        self.assertEqual(len(payload["platforms"]), 1)
+        yt = payload["platforms"][0]
+        self.assertEqual(yt["platform"], "youtube")
+        self.assertNotIn("#Shorts", yt["customContent"])
+        self.assertEqual(yt["platformOptions"]["thumbnailUrl"], "https://example.com/ep01-thumb.jpg")
+
+        with self.assertRaises(ValueError):
+            ap.build_post_payload(
+                packaging=longform_pkg,
+                accounts_by_platform=self.accounts,
+                video_url="https://example.com/ep01.mp4",
+                cover_url=None,
+                scheduled_for="2027-01-10T17:00:00",
+                timezone="America/Caracas",
+                selected_platforms=["tiktok"],
+            )
+
+    def test_cli_dry_run_weekly_longform(self) -> None:
+        script = str(SCRIPTS_DIR / "build_weekly_longform.py")
+        short_dirs = [
+            "videos/video-06-bolas-naranjas-cables",
+            "videos/video-07-rascacielos-viento",
+            "videos/video-08-tapa-alcantarilla-redonda",
+            "videos/video-09-frenos-tren-carga",
+            "videos/video-10-codigo-qr-roto",
+        ]
+        res = subprocess.run(
+            [
+                sys.executable,
+                script,
+                "--episode-dir",
+                "longform/ep-01-test-dryrun",
+                "--title",
+                "5 misterios de ingeniería explicados por dentro",
+                "--short-dirs",
+                *short_dirs,
+                "--dry-run",
+            ],
+            cwd=REPO_ROOT,
+            capture_output=True,
+            text=True,
+            check=False,
+        )
+        self.assertEqual(res.returncode, 0, msg=res.stderr)
+        data = json.loads(res.stdout)
+        self.assertTrue(data["dryRun"])
+        self.assertEqual(data["shortCount"], 5)
+        self.assertEqual(data["lang"], "es-419")
+        self.assertIn("00:00", data["packaging"]["platforms"]["youtube"]["description"])
+        self.assertNotIn("#Shorts", data["packaging"]["platforms"]["youtube"]["hashtags"])
+        import tempfile
+        import audit_packaging
+
+        with tempfile.TemporaryDirectory() as tmpdir:
+            p = Path(tmpdir) / "packaging.json"
+            p.write_text(json.dumps(data["packaging"], ensure_ascii=False), encoding="utf-8")
+            self.assertEqual(audit_packaging.audit_file(p), [])
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -20,17 +20,32 @@ Arquitectura híbrida **\$0/mes sin tarjeta de crédito y sin esperar auditoría
 
 ---
 
-## Voz comercial ilimitada (\$0/mes): Kokoro-82M (Apache-2.0)
+## Voz comercial humana e ilimitada (\$0/mes): Kokoro-82M (Apache-2.0, `es-419`)
 
-El plan gratuito de ElevenLabs (10,000 caracteres/mes) **no incluye licencia comercial** para monetización y se agota en ~11 shorts. Para escalar a **2–3 videos/día** con tranquilidad legal y sin límites:
+El plan gratuito de ElevenLabs (10,000 caracteres/mes) **no incluye licencia comercial** para monetización y se agota en ~11 shorts. Para escalar a **2–3 videos/día + especial semanal largo** con voz cálida en **español latino (`es-419`, sin ceceo)**:
 
-- Usa [`scripts/kokoro_tts.py`](scripts/kokoro_tts.py) (modelo local **Kokoro-82M v1.0 ONNX**, licencia **Apache-2.0**, voces en español `ef_dora` y `em_alex`, **\$0/mes** e ilimitado).
+- Usa [`scripts/kokoro_tts.py`](scripts/kokoro_tts.py) (modelo local **Kokoro-82M v1.0 ONNX**, licencia **Apache-2.0**, mezcla de estilos + masterización de estudio FFmpeg `-14 LUFS`, **\$0/mes** e ilimitado).
+- Presets disponibles: **`femenina_humana`** (`ef_dora:0.72,af_heart:0.28`, por defecto), **`masculina_documental`** (`em_alex:0.72,am_michael:0.28`), `dora_pura` y `alex_puro`.
 - Ejemplo:
 
 ```bash
 python3 scripts/kokoro_tts.py \
   --text "¿Qué pasa si se rompe la manguera de freno de un tren?" \
-  --voice ef_dora --speed 1.05 --out /tmp/prueba.wav
+  --voice femenina_humana --lang es-419 --speed 1.02 --out /tmp/prueba.mp3
+```
+
+---
+
+## Especial semanal largo para YouTube (`16:9`, 6–9 min)
+
+Publicar 1 compilación semanal en horizontal (domingos **`17:00 VET`**) suma horas de reproducción para el YPP (8,000 h / 365 d) y no gasta cupo de Buffer Free (va directo por Zernio Free ilimitado a YouTube):
+
+```bash
+python3 scripts/build_weekly_longform.py \
+  --episode-dir longform/ep-01-secretos-ingenieria \
+  --title "5 secretos de ingeniería que ves todos los días" \
+  --short-dirs videos/video-06-* videos/video-07-* videos/video-08-* videos/video-09-* videos/video-10-* \
+  --voice femenina_humana --lang es-419
 ```
 
 ---
