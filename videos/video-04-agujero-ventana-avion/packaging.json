@@ -2,14 +2,51 @@
   "video_id": "video-04-agujero-ventana-avion",
   "category": "Ingeniería cotidiana",
   "title": "¿Para qué sirve el agujero de la ventana del avión?",
-  "caption": "No es para dejar pasar aire: es el único fusible que evita que la ventana explote hacia afuera en pleno vuelo.",
+  "caption": "Justo al lado de tu cara, a 10,000 metros de altura, tu ventana tiene un agujero hecho a propósito. Si crees que es para dejar pasar aire… la realidad es mucho más inquietante.",
+  "comment_question": "¿Te habías fijado en este agujero al volar o pensabas que era un defecto del cristal?",
+  "sources": [
+    "FAA — Airplane Flying Handbook & Cabin Pressurization Systems",
+    "Airbus & Boeing Cabin Window Assembly Specifications (3-Pane Acrylic Bleed Hole Design)"
+  ],
   "hashtags": [
-    "#AprendeRapido",
-    "#DatosCuriosos",
     "#Aviacion",
     "#Ingenieria",
-    "#SabiasQue"
+    "#DatosCuriosos",
+    "#CienciaCotidiana",
+    "#AprendeRapido"
   ],
+  "platforms": {
+    "youtube": {
+      "description": "Justo al lado de tu cara, a 10,000 metros de altura, tu ventana tiene un agujero hecho a propósito. Si crees que es para dejar pasar aire… la realidad es mucho más inquietante.\n\n¿Te habías fijado en este agujero al volar o pensabas que era un defecto del cristal?\n\nFuentes:\n• FAA — Airplane Flying Handbook & Cabin Pressurization Systems\n• Airbus & Boeing Cabin Window Assembly Specifications (3-Pane Acrylic Bleed Hole Design)",
+      "hashtags": [
+        "#Shorts",
+        "#Aviacion",
+        "#Ingenieria",
+        "#DatosCuriosos",
+        "#AprendeRapido"
+      ]
+    },
+    "tiktok": {
+      "caption": "Justo al lado de tu cara, a 10,000 metros de altura, tu ventana tiene un agujero hecho a propósito. Si crees que es para dejar pasar aire… la realidad es mucho más inquietante.\n\n¿Te habías fijado en este agujero al volar o pensabas que era un defecto del cristal?",
+      "hashtags": [
+        "#Aviacion",
+        "#Ingenieria",
+        "#DatosCuriosos",
+        "#CienciaCotidiana",
+        "#AprendeRapido"
+      ]
+    },
+    "instagram_facebook": {
+      "caption": "Justo al lado de tu cara, a 10,000 metros de altura, tu ventana tiene un agujero hecho a propósito. Si crees que es para dejar pasar aire… la realidad es mucho más inquietante.\n\n¿Te habías fijado en este agujero al volar o pensabas que era un defecto del cristal?",
+      "hashtags": [
+        "#Aviacion",
+        "#Ingenieria",
+        "#DatosCuriosos",
+        "#SabiasQue",
+        "#AprendeRapido"
+      ]
+    }
+  },
   "format": {
     "aspect_ratio": "9:16",
     "width": 1080,

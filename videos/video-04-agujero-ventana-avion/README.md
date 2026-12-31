@@ -29,10 +29,13 @@ Short vertical explicativo (`9:16`, `1080×1920`, `30 fps`, **53.5 s**) en estil
 ## Empaquetado
 
 - **Título:** ¿Para qué sirve el agujero de la ventana del avión?
-- **Caption:** No es para dejar pasar aire: es el único fusible que evita que la ventana explote hacia afuera en pleno vuelo.
-- **Hashtags:** `#AprendeRapido #DatosCuriosos #Aviacion #Ingenieria #SabiasQue`
+- **Caption (sin spoiler):** Justo al lado de tu cara, a 10,000 metros de altura, tu ventana tiene un agujero hecho a propósito. Si crees que es para dejar pasar aire… la realidad es mucho más inquietante.
+- **Pregunta para comentarios:** ¿Te habías fijado en este agujero al volar o pensabas que era un defecto del cristal?
+- **YouTube:** `#Shorts #Aviacion #Ingenieria #DatosCuriosos #AprendeRapido`
+- **TikTok:** `#Aviacion #Ingenieria #DatosCuriosos #CienciaCotidiana #AprendeRapido`
+- **Instagram / Facebook:** `#Aviacion #Ingenieria #DatosCuriosos #SabiasQue #AprendeRapido`
 
-Metadatos estructurados en [`packaging.json`](packaging.json).
+Metadatos estructurados y validados en [`packaging.json`](packaging.json).
 
 ## Archivos del proyecto
 

@@ -2,14 +2,51 @@
   "video_id": "video-05-barras-de-carga",
   "category": "Diseño de software y UX",
   "title": "La \"trampa\" en las barras de carga",
-  "caption": "Tu cerebro tolera esperar un minuto si ve movimiento constante, pero abandona en segundos si la barra se detiene aunque falte lo mismo.",
+  "caption": "¿Por qué casi todas las barras de carga avanzan rápido al principio y se quedan clavadas en el 99%? No es culpa de tu internet… los programadores las diseñan así a propósito.",
+  "comment_question": "¿En qué app o juego te ha desesperado más una barra congelada en el 99%?",
+  "sources": [
+    "Harrison et al. (CHI 2010) — Faster Progress Bars: Manipulating Perceived Duration with Visual Augmentations",
+    "Nielsen Norman Group — Progress Indicators Make a Slow System Less Insufferable"
+  ],
   "hashtags": [
-    "#AprendeRapido",
-    "#DatosCuriosos",
     "#Programacion",
     "#Tecnologia",
-    "#SabiasQue"
+    "#DisenoUX",
+    "#DatosCuriosos",
+    "#AprendeRapido"
   ],
+  "platforms": {
+    "youtube": {
+      "description": "¿Por qué casi todas las barras de carga avanzan rápido al principio y se quedan clavadas en el 99%? No es culpa de tu internet… los programadores las diseñan así a propósito.\n\n¿En qué app o juego te ha desesperado más una barra congelada en el 99%?\n\nFuentes:\n• Harrison et al. (CHI 2010) — Faster Progress Bars: Manipulating Perceived Duration with Visual Augmentations\n• Nielsen Norman Group — Progress Indicators Make a Slow System Less Insufferable",
+      "hashtags": [
+        "#Shorts",
+        "#Programacion",
+        "#Tecnologia",
+        "#DatosCuriosos",
+        "#AprendeRapido"
+      ]
+    },
+    "tiktok": {
+      "caption": "¿Por qué casi todas las barras de carga avanzan rápido al principio y se quedan clavadas en el 99%? No es culpa de tu internet… los programadores las diseñan así a propósito.\n\n¿En qué app o juego te ha desesperado más una barra congelada en el 99%?",
+      "hashtags": [
+        "#Programacion",
+        "#Tecnologia",
+        "#DisenoUX",
+        "#DatosCuriosos",
+        "#AprendeRapido"
+      ]
+    },
+    "instagram_facebook": {
+      "caption": "¿Por qué casi todas las barras de carga avanzan rápido al principio y se quedan clavadas en el 99%? No es culpa de tu internet… los programadores las diseñan así a propósito.\n\n¿En qué app o juego te ha desesperado más una barra congelada en el 99%?",
+      "hashtags": [
+        "#Programacion",
+        "#Tecnologia",
+        "#DisenoUX",
+        "#SabiasQue",
+        "#AprendeRapido"
+      ]
+    }
+  },
   "format": {
     "aspect_ratio": "9:16",
     "width": 1080,

@@ -1,15 +1,52 @@
 {
   "video_id": "video-03-aviones-blancos",
-  "category": "Dato curioso útil",
+  "category": "Ingeniería y aviación",
   "title": "La verdadera razón por la que los aviones son blancos",
-  "caption": "No es estética: son física, combustible y seguridad en cada vuelo.",
-  "hashtags": [
-    "#AprendeRapido",
-    "#DatosCuriosos",
-    "#Aviacion",
-    "#SabiasQue",
-    "#TikTokEducativo"
+  "caption": "¿Por qué casi el 90% de los aviones comerciales comparten exactamente el mismo color? Detrás del blanco hay tres razones de ingeniería que ahorran millones y evitan fallas graves.",
+  "comment_question": "¿Cuál es la aerolínea con el diseño de avión más raro o llamativo que has visto?",
+  "sources": [
+    "Boeing Aero Magazine — Exterior Paint Weight and Maintenance Considerations",
+    "FAA Aviation Maintenance Technician Handbook — Airframe Inspection & Corrosion Detection"
   ],
+  "hashtags": [
+    "#Aviacion",
+    "#Ingenieria",
+    "#DatosCuriosos",
+    "#CienciaCotidiana",
+    "#AprendeRapido"
+  ],
+  "platforms": {
+    "youtube": {
+      "description": "¿Por qué casi el 90% de los aviones comerciales comparten exactamente el mismo color? Detrás del blanco hay tres razones de ingeniería que ahorran millones y evitan fallas graves.\n\n¿Cuál es la aerolínea con el diseño de avión más raro o llamativo que has visto?\n\nFuentes:\n• Boeing Aero Magazine — Exterior Paint Weight and Maintenance Considerations\n• FAA Aviation Maintenance Technician Handbook — Airframe Inspection & Corrosion Detection",
+      "hashtags": [
+        "#Shorts",
+        "#Aviacion",
+        "#Ingenieria",
+        "#DatosCuriosos",
+        "#AprendeRapido"
+      ]
+    },
+    "tiktok": {
+      "caption": "¿Por qué casi el 90% de los aviones comerciales comparten exactamente el mismo color? Detrás del blanco hay tres razones de ingeniería que ahorran millones y evitan fallas graves.\n\n¿Cuál es la aerolínea con el diseño de avión más raro o llamativo que has visto?",
+      "hashtags": [
+        "#Aviacion",
+        "#Ingenieria",
+        "#DatosCuriosos",
+        "#CienciaCotidiana",
+        "#AprendeRapido"
+      ]
+    },
+    "instagram_facebook": {
+      "caption": "¿Por qué casi el 90% de los aviones comerciales comparten exactamente el mismo color? Detrás del blanco hay tres razones de ingeniería que ahorran millones y evitan fallas graves.\n\n¿Cuál es la aerolínea con el diseño de avión más raro o llamativo que has visto?",
+      "hashtags": [
+        "#Aviacion",
+        "#Ingenieria",
+        "#DatosCuriosos",
+        "#SabiasQue",
+        "#AprendeRapido"
+      ]
+    }
+  },
   "format": {
     "aspect_ratio": "9:16",
     "width": 1080,

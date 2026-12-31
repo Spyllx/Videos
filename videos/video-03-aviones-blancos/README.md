@@ -17,13 +17,22 @@ Short vertical explicativo (`9:16`, `1080×1920`, `30 fps`, **37.3 s**) en estil
 | `22.62–31.00 s` | Escena 4A · Inspección | *"Tercero, sobre el blanco es mucho más fácil detectar grietas, abolladuras o fugas de aceite durante las inspecciones de seguridad."* | Técnico con linterna barriendo un fuselaje blanco con luz rasante; retículas sincronizadas marcan `GRIETA`, `ABOLLADURA` y `FUGA DE ACEITE` + comparativa blanco vs oscuro. | `RAZÓN 3/3 · INSPECCIÓN DE SEGURIDAD` · `3 / 3 MARCAS` |
 | `31.00–37.27 s` | Escena 4B · Cierre | *"En aviación, el color literalmente ahorra dinero y salva vidas."* | Resumen en 3 tarjetas escalonadas, avión ascendiendo sobre arco luminoso y veredicto final dual con hold de cierre (`1.85 s`). | `AHORRA DINERO` · `SALVA VIDAS` |
 
+## Auditoría narrativa
+
+- **Prueba 1 (Primera frase):** *Falla* — *"¿Te has fijado en que casi todos los aviones comerciales son blancos?"* es una observación suave, no una escena/acción desconcertante.
+- **Prueba 2 (Cronómetro de respuesta):** *Falla (formato histórico)* — al ser lista `1-2-3`, la primera respuesta llega en `7.16 s` de `37.27 s` (**`19.2%`**). Conservado como referencia histórica; no repetir listas planas desde `video-06`.
+- **Prueba 3 (Tramos muertos > 20 s):** *Pasa con lo justo* — cada punto dura ~7.5 s, aunque sin escalada de tensión ni última puerta.
+
 ## Empaquetado
 
 - **Título:** La verdadera razón por la que los aviones son blancos
-- **Caption:** No es estética: son física, combustible y seguridad en cada vuelo.
-- **Hashtags:** `#AprendeRapido #DatosCuriosos #Aviacion #SabiasQue #TikTokEducativo`
+- **Caption (sin spoiler):** ¿Por qué casi el 90% de los aviones comerciales comparten exactamente el mismo color? Detrás del blanco hay tres razones de ingeniería que ahorran millones y evitan fallas graves.
+- **Pregunta para comentarios:** ¿Cuál es la aerolínea con el diseño de avión más raro o llamativo que has visto?
+- **YouTube:** `#Shorts #Aviacion #Ingenieria #DatosCuriosos #AprendeRapido`
+- **TikTok:** `#Aviacion #Ingenieria #DatosCuriosos #CienciaCotidiana #AprendeRapido`
+- **Instagram / Facebook:** `#Aviacion #Ingenieria #DatosCuriosos #SabiasQue #AprendeRapido`
 
-Metadatos estructurados en [`packaging.json`](packaging.json).
+Metadatos estructurados y validados en [`packaging.json`](packaging.json).
 
 ## Archivos del proyecto
 

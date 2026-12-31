@@ -22,17 +22,20 @@ Short vertical explicativo (`9:16`, `1080×1920`, `30 fps`, **54.9 s**) en estil
 
 ## Auditoría narrativa
 
-- **Gancho inicial:** Abre con la acción contraintuitiva (*"Muchas barras de carga en tu pantalla te están mintiendo en la cara"*).
-- **Momento de la respuesta:** Empieza en `40.61 s` de `54.87 s` (**`74.0%`** del video; palabra clave *"percepción"* en `44.06 s` / `80.3%`).
-- **Ritmo:** Cambio visual o giro nuevo cada ~4–7 segundos (ningún tramo muerto).
+- **Gancho inicial (Prueba 1):** *Ajustable* — *"Muchas barras de carga en tu pantalla te están mintiendo en la cara y ni siquiera miden el progreso real"* ya adelanta parte del veredicto; desde `video-06` abrir solo con la escena/contradicción sin adelantar la conclusión.
+- **Momento de la respuesta (Prueba 2):** Empieza en `40.61 s` de `54.87 s` (**`74.0%`** del video; palabra clave *"percepción"* en `44.06 s` / `80.3%`).
+- **Ritmo (Prueba 3):** Cambio visual o giro nuevo cada ~4–7 segundos (ningún tramo muerto ≥ 20 s).
 
 ## Empaquetado
 
 - **Título:** La "trampa" en las barras de carga
-- **Caption:** Tu cerebro tolera esperar un minuto si ve movimiento constante, pero abandona en segundos si la barra se detiene aunque falte lo mismo.
-- **Hashtags:** `#AprendeRapido #DatosCuriosos #Programacion #Tecnologia #SabiasQue`
+- **Caption (sin spoiler):** ¿Por qué casi todas las barras de carga avanzan rápido al principio y se quedan clavadas en el 99%? No es culpa de tu internet… los programadores las diseñan así a propósito.
+- **Pregunta para comentarios:** ¿En qué app o juego te ha desesperado más una barra congelada en el 99%?
+- **YouTube:** `#Shorts #Programacion #Tecnologia #DatosCuriosos #AprendeRapido`
+- **TikTok:** `#Programacion #Tecnologia #DisenoUX #DatosCuriosos #AprendeRapido`
+- **Instagram / Facebook:** `#Programacion #Tecnologia #DisenoUX #SabiasQue #AprendeRapido`
 
-Metadatos estructurados en [`packaging.json`](packaging.json).
+Metadatos estructurados y validados en [`packaging.json`](packaging.json).
 
 ## Archivos del proyecto
 
