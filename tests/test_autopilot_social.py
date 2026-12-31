@@ -67,6 +67,7 @@ class TestAutopilotSocial(unittest.TestCase):
             "expressConsentGiven",
         ):
             self.assertIn(field, tt["platformOptions"])
+        self.assertEqual(tt["platformOptions"]["thumbnailUrl"], "https://example.com/v5-cover.jpg")
 
         ig = by_plat["instagram"]
         self.assertIs(ig["platformOptions"]["shareToFeed"], True)

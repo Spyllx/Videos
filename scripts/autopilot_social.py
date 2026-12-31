@@ -638,7 +638,7 @@ def build_post_payload(
                 "expressConsentGiven": True,
             }
             if cover_url:
-                options["videoCoverImageUrl"] = cover_url
+                options["thumbnailUrl"] = cover_url
             entries.append(
                 {
                     "platform": "tiktok",
