@@ -37,13 +37,31 @@
   },
   "subscribe_cta": {
     "shorts_spoken_examples": [
-      "Suscríbete para el misterio de mañana.",
-      "Suscríbete: otro secreto técnico mañana.",
-      "Suscríbete para ver más cosas por dentro."
+      "Envíaselo a ese amigo curioso, síguenos… y así ya sabes…",
+      "Compártelo con ese amigo que siempre pregunta, síguenos… y así descubres…"
     ],
-    "shorts_visual_pill": "🔔 SUSCRÍBETE · NUEVO MISTERIO CADA DÍA",
-    "shorts_placement": "final 95-100% only (after payoff, <= 1.8s), NEVER in first 75%",
+    "shorts_visual_pill": "🔔 SÍGUENOS · ✈️ ENVÍASELO A UN AMIGO",
+    "shorts_placement": "final 93-100% only (after payoff, connected in seamless loop to opening hook), NEVER in first 75%",
     "description_line": "🔔 Suscríbete a Aprende Rápido para descubrir 2 misterios técnicos cada día."
+  },
+  "visual_3d_standard": {
+    "engine": "three.js-r170-mit-offline",
+    "vendor_module": "scripts/vendor/three.module.min.js",
+    "license_file": "scripts/vendor/LICENSE-THREE.txt",
+    "webgl_backend": "angle-swiftshader",
+    "reference_template": "videos/video-13-vidrio-microondas-malla",
+    "opening_rapid_cuts": 4,
+    "opening_window_seconds": [0.0, 3.8],
+    "loop_anchor_canvas": "loop-anchor",
+    "avoid_flat_2d_only": true
+  },
+  "retention_audio_standard": {
+    "module": "scripts/sfx_retention.py",
+    "latam_reference": "Samsung One UI inspired procedural original chime (zero copyright)",
+    "pings_per_short": [1, 2],
+    "primary_ping_db": -17.5,
+    "secondary_ping_db": -19.5,
+    "seamless_loop_seam_max_s": 0.25
   },
   "weekly_longform": {
     "enabled": true,
@@ -57,7 +75,20 @@
     "provider": "zernio",
     "first_episode_date": "2027-01-10"
   },
-  "drive_backup_folder_id": "0AIWIcmCk1PINUk9PVA",
+  "drive_backup_folder_id": "1fRq_KfKj8c81kAKX1H5sUt24F_aJRfp7",
   "drive_private_only": true,
+  "drive_organization": {
+    "root_folder_name": "Aprende Rápido",
+    "root_folder_id": "1fRq_KfKj8c81kAKX1H5sUt24F_aJRfp7",
+    "per_video_subfolder_pattern": "video-XX-<slug>",
+    "longform_parent_folder_name": "Especiales Semanales (16x9)",
+    "longform_parent_folder_id": "16UX5YYDyK-1xbIHJ1og0uyjc-6e8wqMt",
+    "longform_subfolder_pattern": "ep-XX-<slug>",
+    "branding_folder_name": "00 - Branding y Marca",
+    "branding_folder_id": "14UJHcoblmVLoctixJA_N31e7C8TeA0Rb",
+    "voices_folder_name": "00 - Pruebas de Voz y Guiones",
+    "voices_folder_id": "1UVueTgPRt2ukDj35s46GVMwPZ0V_HHBu",
+    "never_upload_to_my_drive_root": true
+  },
   "niche_pillars": ["ingenieria", "aviacion", "arquitectura", "fisica", "software", "diseno_oculto"]
 }

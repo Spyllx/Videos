@@ -774,6 +774,29 @@ class TestAutopilotSocial(unittest.TestCase):
         self.assertGreater(float(np.max(np.abs(seg2))), 0.05)
         self.assertLess(float(np.max(np.abs(seg2))), float(np.max(np.abs(seg1))))
 
+    def test_v3_3d_retention_and_drive_standard_config(self) -> None:
+        cfg = json.loads((REPO_ROOT / "AUTOPILOT_CONFIG.json").read_text(encoding="utf-8"))
+
+        v3 = cfg["visual_3d_standard"]
+        self.assertTrue((REPO_ROOT / v3["vendor_module"]).is_file())
+        self.assertTrue((REPO_ROOT / v3["license_file"]).is_file())
+        tpl_dir = REPO_ROOT / v3["reference_template"]
+        self.assertTrue(tpl_dir.is_dir())
+        render_py = (tpl_dir / "render_video.py").read_text(encoding="utf-8")
+        self.assertIn("--use-angle=swiftshader", render_py)
+        self.assertIn("/vendor/", render_py)
+
+        ret = cfg["retention_audio_standard"]
+        self.assertTrue((REPO_ROOT / ret["module"]).is_file())
+        self.assertIn("ENVÍASELO A UN AMIGO", cfg["subscribe_cta"]["shorts_visual_pill"])
+
+        drv = cfg["drive_organization"]
+        self.assertEqual(cfg["drive_backup_folder_id"], drv["root_folder_id"])
+        self.assertNotEqual(cfg["drive_backup_folder_id"], "0AIWIcmCk1PINUk9PVA")
+        self.assertTrue(drv["never_upload_to_my_drive_root"])
+        self.assertTrue(drv["longform_parent_folder_id"])
+        self.assertTrue(drv["branding_folder_id"])
+
 
 if __name__ == "__main__":
     unittest.main()

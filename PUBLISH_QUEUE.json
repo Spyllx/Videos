@@ -90,6 +90,15 @@
         "audio_codec": "aac",
         "duration_s": 52.8
       }
+    },
+    {
+      "video_dir": "videos/video-13-vidrio-microondas-malla",
+      "status": "pending",
+      "scheduled_for": null,
+      "providers": {
+        "zernio": null,
+        "buffer": null
+      }
     }
   ],
   "last_quota_after": {
