@@ -1,0 +1,84 @@
+name: Social Autopublish (Zernio v2)
+
+on:
+  workflow_dispatch:
+    inputs:
+      action:
+        description: "Operación a ejecutar"
+        required: true
+        type: choice
+        default: accounts
+        options:
+          - accounts
+          - publish
+          - fix-youtube-published
+          - sync-facebook-branding
+          - analytics
+      video_dir:
+        description: "Carpeta del video (solo para publish, ej. videos/video-05-barras-de-carga)"
+        required: false
+        default: "videos/video-05-barras-de-carga"
+      video_url:
+        description: "URL pública del MP4 (Google Drive público o HTTPS, solo para publish)"
+        required: false
+        default: ""
+      scheduled_for:
+        description: "Fecha/hora local YYYY-MM-DDTHH:MM:SS (opcional, si se omite publica como borrador)"
+        required: false
+        default: ""
+      timezone:
+        description: "Zona horaria IANA"
+        required: false
+        default: "America/Caracas"
+      platforms:
+        description: "Plataformas separadas por coma"
+        required: false
+        default: "youtube,tiktok,instagram,facebook"
+      dry_run:
+        description: "Simular sin llamar a api.zernio.com"
+        required: false
+        type: boolean
+        default: false
+
+jobs:
+  autopublish:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Validate packaging.json files
+        run: python3 scripts/audit_packaging.py
+
+      - name: Run autopilot_social.py
+        env:
+          ZERNIO_API_KEY: ${{ secrets.ZERNIO_API_KEY }}
+          ACTION: ${{ inputs.action }}
+          VIDEO_DIR: ${{ inputs.video_dir }}
+          VIDEO_URL: ${{ inputs.video_url }}
+          SCHEDULED_FOR: ${{ inputs.scheduled_for }}
+          TIMEZONE: ${{ inputs.timezone }}
+          PLATFORMS: ${{ inputs.platforms }}
+          DRY_RUN: ${{ inputs.dry_run }}
+        run: |
+          ARGS=("$ACTION")
+          if [ "$DRY_RUN" = "true" ]; then
+            ARGS+=("--dry-run")
+          fi
+          if [ "$ACTION" = "publish" ]; then
+            ARGS+=("--video-dir" "$VIDEO_DIR" "--platforms" "$PLATFORMS" "--timezone" "$TIMEZONE")
+            if [ -n "$VIDEO_URL" ]; then
+              ARGS+=("--video-url" "$VIDEO_URL")
+            fi
+            if [ -n "$SCHEDULED_FOR" ]; then
+              ARGS+=("--schedule" "$SCHEDULED_FOR")
+            else
+              ARGS+=("--draft")
+            fi
+          fi
+          python3 scripts/autopilot_social.py "${ARGS[@]}"

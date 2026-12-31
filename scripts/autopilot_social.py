@@ -1,0 +1,804 @@
+#!/usr/bin/env python3
+"""Multi-platform social publishing autopilot via Zernio API v2.
+
+Supports:
+  - accounts                List connected social accounts in Zernio
+  - publish                 Validate packaging & publish/schedule one video
+  - schedule-batch          Schedule multiple videos strictly 1 per day
+  - fix-youtube-published   Fix metadata on the 4 previously published YouTube Shorts
+  - sync-facebook-branding    Update Facebook Page avatar, banner, and bio
+  - analytics               Read account and post metrics from Zernio
+
+Uses only Python 3.12 standard library. Never prints ZERNIO_API_KEY.
+"""
+
+from __future__ import annotations
+
+import argparse
+import datetime as dt
+import hashlib
+import json
+import mimetypes
+import os
+import sys
+import urllib.error
+import urllib.parse
+import urllib.request
+from pathlib import Path
+from typing import Any
+
+REPO_ROOT = Path(__file__).resolve().parent.parent
+SCRIPTS_DIR = Path(__file__).resolve().parent
+if str(SCRIPTS_DIR) not in sys.path:
+    sys.path.insert(0, str(SCRIPTS_DIR))
+
+import audit_packaging  # noqa: E402
+
+BASE_URL = "https://api.zernio.com/v2"
+DEFAULT_TIMEZONE = "America/Caracas"
+DEFAULT_PLATFORMS = ("youtube", "tiktok", "instagram", "facebook")
+
+FACEBOOK_INTRO = (
+    "Ingeniería, física y tecnología explicadas en <60 s ⚡ "
+    "Cero relleno · 1 misterio técnico cada día."
+)
+FACEBOOK_DESCRIPTION = (
+    "En Aprende Rápido destapamos la ingeniería y la ciencia oculta detrás de los "
+    "objetos, máquinas y sistemas que usas todos los días.\n\n"
+    "Cada video te muestra el mecanismo por dentro en menos de 60 segundos: cortes "
+    "técnicos, física real y cero relleno. Un misterio nuevo cada día."
+)
+
+CONTENT_TYPE_MAP = {
+    ".mp4": "video/mp4",
+    ".mov": "video/quicktime",
+    ".jpg": "image/jpeg",
+    ".jpeg": "image/jpeg",
+    ".png": "image/png",
+    ".webp": "image/webp",
+}
+
+
+class ZernioError(RuntimeError):
+    """Raised when a Zernio API call fails."""
+
+
+def get_api_key(required: bool = True) -> str:
+    key = os.environ.get("ZERNIO_API_KEY", "").strip()
+    if required and not key:
+        print(
+            "ERROR: Falta la variable de entorno ZERNIO_API_KEY.\n"
+            "Configúrala en la tarjeta de credenciales segura o en GitHub Secrets "
+            "antes de ejecutar comandos contra api.zernio.com.",
+            file=sys.stderr,
+        )
+        raise SystemExit(2)
+    return key
+
+
+def _redact(text: str, secret: str) -> str:
+    if secret:
+        return text.replace(secret, "[REDACTED]")
+    return text
+
+
+def _request_json(
+    method: str,
+    path: str,
+    api_key: str,
+    body: dict[str, Any] | None = None,
+    extra_headers: dict[str, str] | None = None,
+    timeout: int = 60,
+) -> Any:
+    url = path if path.startswith("http") else f"{BASE_URL}{path}"
+    headers: dict[str, str] = {
+        "Authorization": f"Bearer {api_key}",
+        "Accept": "application/json",
+    }
+    data_bytes: bytes | None = None
+    if body is not None:
+        data_bytes = json.dumps(body, ensure_ascii=False).encode("utf-8")
+        headers["Content-Type"] = "application/json"
+    if extra_headers:
+        headers.update(extra_headers)
+
+    req = urllib.request.Request(url, data=data_bytes, headers=headers, method=method)
+    try:
+        with urllib.request.urlopen(req, timeout=timeout) as resp:
+            raw = resp.read().decode("utf-8", errors="replace")
+            if not raw.strip():
+                return {}
+            return json.loads(raw)
+    except urllib.error.HTTPError as exc:
+        err_body = exc.read().decode("utf-8", errors="replace")
+        detail = _redact(err_body, api_key)
+        try:
+            parsed = json.loads(err_body)
+            detail = json.dumps(parsed, ensure_ascii=False)
+        except json.JSONDecodeError:
+            pass
+        raise ZernioError(f"{method} {path} -> HTTP {exc.code}: {detail}") from None
+    except urllib.error.URLError as exc:
+        raise ZernioError(f"{method} {path} -> Error de red: {_redact(str(exc.reason), api_key)}") from None
+
+
+def detect_content_type(file_path: Path) -> str:
+    suffix = file_path.suffix.lower()
+    if suffix in CONTENT_TYPE_MAP:
+        return CONTENT_TYPE_MAP[suffix]
+    guessed, _ = mimetypes.guess_type(str(file_path))
+    if guessed:
+        return guessed
+    raise ValueError(f"No se pudo determinar Content-Type para: {file_path}")
+
+
+def upload_local_media(file_path: Path, api_key: str) -> str:
+    if not file_path.is_file():
+        raise FileNotFoundError(f"Archivo no encontrado: {file_path}")
+    content_type = detect_content_type(file_path)
+    size = file_path.stat().st_size
+
+    init_resp = _request_json(
+        "POST",
+        "/media/uploads",
+        api_key,
+        body={"filename": file_path.name, "contentType": content_type, "size": size},
+    )
+    upload_id = init_resp.get("id") or init_resp.get("uploadId")
+    upload_url = init_resp.get("uploadUrl")
+    fallback_url = init_resp.get("url")
+    if not upload_id or not upload_url:
+        raise ZernioError(f"Respuesta inesperada de /media/uploads: {init_resp}")
+
+    # Direct PUT to presigned object storage URL (no Authorization header).
+    file_bytes = file_path.read_bytes()
+    put_req = urllib.request.Request(
+        upload_url,
+        data=file_bytes,
+        headers={"Content-Type": content_type},
+        method="PUT",
+    )
+    try:
+        with urllib.request.urlopen(put_req, timeout=300) as resp:
+            _ = resp.read()
+    except urllib.error.HTTPError as exc:
+        err_body = exc.read().decode("utf-8", errors="replace")
+        raise ZernioError(f"PUT upload -> HTTP {exc.code}: {err_body}") from None
+
+    complete_resp = _request_json("POST", f"/media/uploads/{upload_id}/complete", api_key, body={})
+    final_url = complete_resp.get("url") or fallback_url
+    if not final_url:
+        raise ZernioError(f"No se recibió URL final tras completar upload {upload_id}")
+    return str(final_url)
+
+
+def normalize_accounts_response(raw: Any) -> dict[str, dict[str, Any]]:
+    if isinstance(raw, dict):
+        items = raw.get("data")
+        if items is None:
+            items = raw.get("accounts")
+        if items is None:
+            items = []
+    elif isinstance(raw, list):
+        items = raw
+    else:
+        items = []
+
+    by_platform: dict[str, dict[str, Any]] = {}
+    for acc in items:
+        if not isinstance(acc, dict):
+            continue
+        platform = str(acc.get("platform") or "").strip().lower()
+        account_id = acc.get("id") or acc.get("_id")
+        if not platform or not account_id:
+            continue
+        # Keep first connected account per platform unless marked inactive.
+        if platform not in by_platform:
+            by_platform[platform] = {
+                "id": str(account_id),
+                "platform": platform,
+                "username": acc.get("username") or acc.get("handle") or acc.get("name") or "",
+                "name": acc.get("displayName") or acc.get("name") or "",
+            }
+    return by_platform
+
+
+def list_accounts(api_key: str) -> dict[str, dict[str, Any]]:
+    resp = _request_json("GET", "/accounts", api_key)
+    return normalize_accounts_response(resp)
+
+
+def compute_idempotency_key(video_id: str, platforms: list[str], schedule_slot: str) -> str:
+    sorted_platforms = ",".join(sorted(p.strip().lower() for p in platforms if p.strip()))
+    seed = f"{video_id.strip()}|{sorted_platforms}|{schedule_slot.strip()}"
+    digest = hashlib.sha256(seed.encode("utf-8")).hexdigest()[:32]
+    return f"aprende-rapido-{digest}"
+
+
+def parse_platforms(raw: str | None) -> list[str]:
+    if not raw:
+        return list(DEFAULT_PLATFORMS)
+    out: list[str] = []
+    for part in raw.split(","):
+        p = part.strip().lower()
+        if p and p not in out:
+            out.append(p)
+    return out
+
+
+def find_default_cover(video_dir: Path) -> Path | None:
+    assets_dir = video_dir / "assets"
+    if not assets_dir.is_dir():
+        return None
+    for pattern in ("*-cover.jpg", "*-cover.jpeg", "*-cover.png"):
+        matches = sorted(assets_dir.glob(pattern))
+        if matches:
+            return matches[0]
+    return None
+
+
+def find_default_video(video_dir: Path) -> Path | None:
+    out_dir = video_dir / "out"
+    if not out_dir.is_dir():
+        return None
+    mp4s = sorted(out_dir.glob("*.mp4"), key=lambda p: p.stat().st_mtime, reverse=True)
+    return mp4s[0] if mp4s else None
+
+
+def load_and_audit_packaging(video_dir: Path) -> dict[str, Any]:
+    pkg_path = video_dir / "packaging.json"
+    if not pkg_path.is_file():
+        raise FileNotFoundError(f"No existe packaging.json en {video_dir}")
+    errors = audit_packaging.audit_file(pkg_path)
+    if errors:
+        joined = "\n  - ".join(errors)
+        raise ValueError(f"packaging.json inválido ({pkg_path}):\n  - {joined}")
+    return json.loads(pkg_path.read_text(encoding="utf-8"))
+
+
+def build_post_payload(
+    packaging: dict[str, Any],
+    accounts_by_platform: dict[str, dict[str, Any]],
+    video_url: str,
+    cover_url: str | None = None,
+    scheduled_for: str | None = None,
+    timezone: str = DEFAULT_TIMEZONE,
+    publish_now: bool = False,
+    draft: bool = False,
+    selected_platforms: list[str] | None = None,
+) -> dict[str, Any]:
+    requested = selected_platforms or list(DEFAULT_PLATFORMS)
+    platforms_cfg = packaging["platforms"]
+    yt_cfg = platforms_cfg["youtube"]
+    tt_cfg = platforms_cfg["tiktok"]
+    igfb_cfg = platforms_cfg["instagram_facebook"]
+
+    media_item: dict[str, Any] = {"type": "video", "url": video_url}
+    if cover_url:
+        media_item["thumbnail"] = cover_url
+
+    entries: list[dict[str, Any]] = []
+    for platform in requested:
+        acc = accounts_by_platform.get(platform)
+        if not acc:
+            continue
+        account_id = acc["id"]
+
+        if platform == "youtube":
+            content = f"{yt_cfg['description'].strip()}\n\n{' '.join(yt_cfg['hashtags'])}"
+            options: dict[str, Any] = {
+                "title": packaging["title"][:100],
+                "visibility": "public",
+                "categoryId": "28",
+                "madeForKids": False,
+                "defaultLanguage": "es",
+                "defaultAudioLanguage": "es",
+                "firstComment": packaging["comment_question"],
+            }
+            if cover_url:
+                options["thumbnailUrl"] = cover_url
+            entries.append(
+                {
+                    "platform": "youtube",
+                    "accountId": account_id,
+                    "customContent": content,
+                    "platformOptions": options,
+                }
+            )
+        elif platform == "tiktok":
+            content = f"{tt_cfg['caption'].strip()}\n\n{' '.join(tt_cfg['hashtags'])}"
+            options = {
+                "privacyLevel": "PUBLIC_TO_EVERYONE",
+                "allowComment": True,
+                "allowDuet": True,
+                "allowStitch": True,
+                "contentPreviewConfirmed": True,
+                "expressConsentGiven": True,
+            }
+            if cover_url:
+                options["videoCoverImageUrl"] = cover_url
+            entries.append(
+                {
+                    "platform": "tiktok",
+                    "accountId": account_id,
+                    "customContent": content,
+                    "platformOptions": options,
+                }
+            )
+        elif platform == "instagram":
+            content = f"{igfb_cfg['caption'].strip()}\n\n{' '.join(igfb_cfg['hashtags'])}"
+            options = {
+                "shareToFeed": True,
+                "firstComment": packaging["comment_question"],
+            }
+            if cover_url:
+                options["thumbnailUrl"] = cover_url
+            entries.append(
+                {
+                    "platform": "instagram",
+                    "accountId": account_id,
+                    "customContent": content,
+                    "platformOptions": options,
+                }
+            )
+        elif platform == "facebook":
+            content = f"{igfb_cfg['caption'].strip()}\n\n{' '.join(igfb_cfg['hashtags'])}"
+            entries.append(
+                {
+                    "platform": "facebook",
+                    "accountId": account_id,
+                    "customContent": content,
+                    "platformOptions": {},
+                }
+            )
+
+    if not entries:
+        raise ValueError(
+            "Ninguna de las plataformas solicitadas está conectada: "
+            + ", ".join(requested)
+        )
+
+    yt_tags = [tag.lstrip("#").strip() for tag in yt_cfg["hashtags"] if tag.lstrip("#").strip()]
+    payload: dict[str, Any] = {
+        "content": packaging["caption"],
+        "tags": yt_tags,
+        "mediaItems": [media_item],
+        "platforms": entries,
+    }
+
+    if draft:
+        payload["isDraft"] = True
+    elif publish_now:
+        payload["publishNow"] = True
+    elif scheduled_for:
+        payload["scheduledFor"] = scheduled_for
+        payload["timezone"] = timezone
+
+    return payload
+
+
+def compute_batch_schedule(
+    video_dirs: list[str],
+    start_date: str,
+    time_str: str = "18:00:00",
+) -> list[tuple[str, str]]:
+    base_date = dt.date.fromisoformat(start_date)
+    # Validate time format early.
+    dt.time.fromisoformat(time_str)
+    schedule: list[tuple[str, str]] = []
+    for idx, vdir in enumerate(video_dirs):
+        day = base_date + dt.timedelta(days=idx)
+        schedule.append((vdir, f"{day.isoformat()}T{time_str}"))
+    return schedule
+
+
+def build_youtube_fix_payloads(repo_root: Path = REPO_ROOT) -> list[dict[str, Any]]:
+    v4_pkg = load_and_audit_packaging(repo_root / "videos" / "video-04-agujero-ventana-avion")
+    v3_pkg = load_and_audit_packaging(repo_root / "videos" / "video-03-aviones-blancos")
+
+    def format_yt(pkg: dict[str, Any]) -> str:
+        yt = pkg["platforms"]["youtube"]
+        return f"{yt['description'].strip()}\n\n{' '.join(yt['hashtags'])}"
+
+    common_opts = {
+        "categoryId": "28",
+        "madeForKids": False,
+        "defaultLanguage": "es",
+        "defaultAudioLanguage": "es",
+    }
+
+    return [
+        {
+            "videoId": "Lx68ZgXe-EE",
+            "label": "video-04-agujero-ventana-avion",
+            "body": {"content": format_yt(v4_pkg), "platformOptions": dict(common_opts)},
+        },
+        {
+            "videoId": "6QO0B1ms5rk",
+            "label": "video-03-aviones-blancos",
+            "body": {"content": format_yt(v3_pkg), "platformOptions": dict(common_opts)},
+        },
+        {
+            "videoId": "KR-a9wCoH5k",
+            "label": "El truco oculto de la barra espaciadora",
+            "body": {
+                "content": (
+                    "Si corriges texto tocando la pantalla, estás tardando el triple. "
+                    "Pruébalo ahora mismo.\n\n"
+                    "¿Ya conocías este atajo o seguías tocando letra por letra?\n\n"
+                    "#Shorts #Productividad #Teclado #Tecnologia #AprendeRapido"
+                ),
+                "platformOptions": dict(common_opts),
+            },
+        },
+        {
+            "videoId": "dOdx2Tog0UM",
+            "label": "Cómo enfriar una bebida caliente en minutos",
+            "body": {
+                "content": (
+                    "El truco de física más simple para salir de un apuro. "
+                    "Guárdalo para la próxima.\n\n"
+                    "¿Cuánto tardó en enfriarse la última vez que lo probaste?\n\n"
+                    "#Shorts #Fisica #CienciaCotidiana #DatosCuriosos #AprendeRapido"
+                ),
+                "platformOptions": dict(common_opts),
+            },
+        },
+    ]
+
+
+def _placeholder_accounts(platforms: list[str]) -> dict[str, dict[str, Any]]:
+    return {
+        p: {"id": f"DRY_RUN_{p.upper()}_ACCOUNT_ID", "platform": p, "username": f"dryrun_{p}"}
+        for p in platforms
+    }
+
+
+def _resolve_video_dir(raw_path: str) -> Path:
+    p = Path(raw_path)
+    if p.is_absolute():
+        return p
+    if p.exists():
+        return p.resolve()
+    return (REPO_ROOT / p).resolve()
+
+
+def _execute_publish(
+    video_dir: Path,
+    video_file: Path | None,
+    video_url: str | None,
+    cover_file: Path | None,
+    cover_url: str | None,
+    platforms: list[str],
+    scheduled_for: str | None,
+    timezone: str,
+    publish_now: bool,
+    draft: bool,
+    skip_validate: bool,
+    dry_run: bool,
+    accounts_cache: dict[str, dict[str, Any]] | None = None,
+) -> dict[str, Any]:
+    packaging = load_and_audit_packaging(video_dir)
+
+    resolved_cover_file = cover_file if cover_file is not None else find_default_cover(video_dir)
+    resolved_video_file = video_file if video_file is not None else find_default_video(video_dir)
+
+    if dry_run:
+        final_video_url = video_url or (
+            f"local://{resolved_video_file}" if resolved_video_file else "https://example.com/VIDEO_PLACEHOLDER.mp4"
+        )
+        final_cover_url = cover_url or (
+            f"local://{resolved_cover_file}" if resolved_cover_file else None
+        )
+        accounts = _placeholder_accounts(platforms)
+    else:
+        api_key = get_api_key(required=True)
+        accounts = accounts_cache if accounts_cache is not None else list_accounts(api_key)
+        if not video_url:
+            if not resolved_video_file:
+                raise FileNotFoundError(
+                    f"No se encontró MP4 en {video_dir / 'out'}. Usa --video-file o --video-url."
+                )
+            print(f"[upload] Subiendo video: {resolved_video_file.name} ...")
+            final_video_url = upload_local_media(resolved_video_file, api_key)
+        else:
+            final_video_url = video_url
+
+        if cover_url:
+            final_cover_url = cover_url
+        elif resolved_cover_file and resolved_cover_file.is_file():
+            print(f"[upload] Subiendo portada: {resolved_cover_file.name} ...")
+            final_cover_url = upload_local_media(resolved_cover_file, api_key)
+        else:
+            final_cover_url = None
+
+    payload = build_post_payload(
+        packaging=packaging,
+        accounts_by_platform=accounts,
+        video_url=final_video_url,
+        cover_url=final_cover_url,
+        scheduled_for=scheduled_for,
+        timezone=timezone,
+        publish_now=publish_now,
+        draft=draft,
+        selected_platforms=platforms,
+    )
+
+    slot = "draft" if draft else ("now" if publish_now else (scheduled_for or "unscheduled"))
+    idem_key = compute_idempotency_key(
+        packaging["video_id"],
+        [entry["platform"] for entry in payload["platforms"]],
+        slot,
+    )
+
+    if dry_run:
+        result = {"dryRun": True, "idempotencyKey": idem_key, "payload": payload}
+        print(json.dumps(result, ensure_ascii=False, indent=2))
+        return result
+
+    api_key = get_api_key(required=True)
+    if not skip_validate:
+        print("[validate] Validando post con Zernio POST /v2/posts/validations ...")
+        _request_json("POST", "/posts/validations", api_key, body=payload)
+
+    print(f"[publish] Enviando POST /v2/posts (Idempotency-Key: {idem_key}) ...")
+    resp = _request_json(
+        "POST",
+        "/posts",
+        api_key,
+        body=payload,
+        extra_headers={"Idempotency-Key": idem_key},
+    )
+    print(json.dumps(resp, ensure_ascii=False, indent=2))
+    return resp
+
+
+def cmd_accounts(args: argparse.Namespace) -> int:
+    if args.dry_run:
+        print(json.dumps({"dryRun": True, "accounts": _placeholder_accounts(list(DEFAULT_PLATFORMS))}, indent=2))
+        return 0
+    api_key = get_api_key(required=True)
+    accounts = list_accounts(api_key)
+    print(json.dumps(accounts, ensure_ascii=False, indent=2))
+    return 0
+
+
+def cmd_publish(args: argparse.Namespace) -> int:
+    video_dir = _resolve_video_dir(args.video_dir)
+    platforms = parse_platforms(args.platforms)
+    _execute_publish(
+        video_dir=video_dir,
+        video_file=Path(args.video_file) if args.video_file else None,
+        video_url=args.video_url,
+        cover_file=Path(args.cover_file) if args.cover_file else None,
+        cover_url=args.cover_url,
+        platforms=platforms,
+        scheduled_for=args.schedule,
+        timezone=args.timezone,
+        publish_now=args.publish_now,
+        draft=args.draft,
+        skip_validate=args.skip_validate,
+        dry_run=args.dry_run,
+    )
+    return 0
+
+
+def cmd_schedule_batch(args: argparse.Namespace) -> int:
+    platforms = parse_platforms(args.platforms)
+    plan = compute_batch_schedule(args.video_dirs, args.start_date, args.time)
+    accounts_cache = None
+    if not args.dry_run:
+        accounts_cache = list_accounts(get_api_key(required=True))
+
+    for vdir_str, slot in plan:
+        print(f"\n=== {vdir_str} -> {slot} ({args.timezone}) ===")
+        _execute_publish(
+            video_dir=_resolve_video_dir(vdir_str),
+            video_file=None,
+            video_url=None,
+            cover_file=None,
+            cover_url=None,
+            platforms=platforms,
+            scheduled_for=slot,
+            timezone=args.timezone,
+            publish_now=False,
+            draft=False,
+            skip_validate=False,
+            dry_run=args.dry_run,
+            accounts_cache=accounts_cache,
+        )
+    return 0
+
+
+def cmd_fix_youtube_published(args: argparse.Namespace) -> int:
+    fixes = build_youtube_fix_payloads(REPO_ROOT)
+    if args.dry_run:
+        account_id = args.account_id or "DRY_RUN_YOUTUBE_ACCOUNT_ID"
+        print(json.dumps({"dryRun": True, "accountId": account_id, "edits": fixes}, ensure_ascii=False, indent=2))
+        return 0
+
+    api_key = get_api_key(required=True)
+    account_id = args.account_id
+    if not account_id:
+        accounts = list_accounts(api_key)
+        yt = accounts.get("youtube")
+        if not yt:
+            raise ZernioError("No hay ninguna cuenta de YouTube conectada en Zernio.")
+        account_id = yt["id"]
+
+    results = []
+    for fix in fixes:
+        vid = fix["videoId"]
+        print(f"[edit] Corrigiendo {vid} ({fix['label']}) ...")
+        resp = _request_json(
+            "POST",
+            f"/accounts/{account_id}/youtube-videos/{vid}/edits",
+            api_key,
+            body=fix["body"],
+        )
+        results.append({"videoId": vid, "response": resp})
+    print(json.dumps(results, ensure_ascii=False, indent=2))
+    return 0
+
+
+def cmd_sync_facebook_branding(args: argparse.Namespace) -> int:
+    avatar_path = REPO_ROOT / "branding" / "aprende-rapido-avatar-1080x1080.png"
+    cover_path = REPO_ROOT / "branding" / "aprende-rapido-banner-facebook-1640x624.png"
+
+    if args.dry_run:
+        account_id = args.account_id or "DRY_RUN_FACEBOOK_ACCOUNT_ID"
+        payload = {
+            "dryRun": True,
+            "accountId": account_id,
+            "pageImages": {
+                "pictureUrl": args.avatar_url or f"local://{avatar_path}",
+                "coverUrl": args.cover_url or f"local://{cover_path}",
+            },
+            "pageInfo": {
+                "about": FACEBOOK_INTRO,
+                "description": FACEBOOK_DESCRIPTION,
+            },
+        }
+        print(json.dumps(payload, ensure_ascii=False, indent=2))
+        return 0
+
+    api_key = get_api_key(required=True)
+    account_id = args.account_id
+    if not account_id:
+        accounts = list_accounts(api_key)
+        fb = accounts.get("facebook")
+        if not fb:
+            raise ZernioError("No hay ninguna Página de Facebook conectada en Zernio.")
+        account_id = fb["id"]
+
+    pic_url = args.avatar_url or upload_local_media(avatar_path, api_key)
+    cov_url = args.cover_url or upload_local_media(cover_path, api_key)
+
+    images_resp = _request_json(
+        "PATCH",
+        f"/accounts/{account_id}/page-images",
+        api_key,
+        body={"pictureUrl": pic_url, "coverUrl": cov_url},
+    )
+
+    info_resp: Any = None
+    try:
+        info_resp = _request_json(
+            "PATCH",
+            f"/accounts/{account_id}/page-info",
+            api_key,
+            body={"about": FACEBOOK_INTRO, "description": FACEBOOK_DESCRIPTION},
+        )
+    except ZernioError as exc:
+        info_resp = {"warning": f"No se pudo actualizar page-info automáticamente: {exc}"}
+
+    print(json.dumps({"pageImages": images_resp, "pageInfo": info_resp}, ensure_ascii=False, indent=2))
+    return 0
+
+
+def cmd_analytics(args: argparse.Namespace) -> int:
+    end_date = dt.date.today()
+    start_date = end_date - dt.timedelta(days=max(1, args.days))
+    qs = urllib.parse.urlencode({"from": start_date.isoformat(), "to": end_date.isoformat()})
+    if args.dry_run:
+        print(
+            json.dumps(
+                {
+                    "dryRun": True,
+                    "queries": [f"/metrics/accounts?{qs}", f"/metrics/posts?{qs}"],
+                },
+                indent=2,
+            )
+        )
+        return 0
+
+    api_key = get_api_key(required=True)
+    accounts_metrics = _request_json("GET", f"/metrics/accounts?{qs}", api_key)
+    posts_metrics = _request_json("GET", f"/metrics/posts?{qs}", api_key)
+    print(
+        json.dumps(
+            {
+                "range": {"from": start_date.isoformat(), "to": end_date.isoformat()},
+                "accounts": accounts_metrics,
+                "posts": posts_metrics,
+            },
+            ensure_ascii=False,
+            indent=2,
+        )
+    )
+    return 0
+
+
+def build_parser() -> argparse.ArgumentParser:
+    parser = argparse.ArgumentParser(
+        description="Autopiloto multirred Aprende Rápido (Zernio API v2)"
+    )
+    sub = parser.add_subparsers(dest="command", required=True)
+
+    p_acc = sub.add_parser("accounts", help="Lista cuentas conectadas en Zernio")
+    p_acc.add_argument("--dry-run", action="store_true")
+    p_acc.set_defaults(func=cmd_accounts)
+
+    p_pub = sub.add_parser("publish", help="Valida packaging y publica o programa un video")
+    p_pub.add_argument("--video-dir", required=True)
+    p_pub.add_argument("--video-file")
+    p_pub.add_argument("--video-url")
+    p_pub.add_argument("--cover-file")
+    p_pub.add_argument("--cover-url")
+    p_pub.add_argument("--platforms", default=",".join(DEFAULT_PLATFORMS))
+    p_pub.add_argument("--schedule", help="ISO local YYYY-MM-DDTHH:MM:SS")
+    p_pub.add_argument("--timezone", default=DEFAULT_TIMEZONE)
+    mode = p_pub.add_mutually_exclusive_group()
+    mode.add_argument("--publish-now", action="store_true")
+    mode.add_argument("--draft", action="store_true")
+    p_pub.add_argument("--skip-validate", action="store_true")
+    p_pub.add_argument("--dry-run", action="store_true")
+    p_pub.set_defaults(func=cmd_publish)
+
+    p_batch = sub.add_parser("schedule-batch", help="Programa varios videos a 1 por día")
+    p_batch.add_argument("--video-dirs", nargs="+", required=True)
+    p_batch.add_argument("--start-date", required=True, help="YYYY-MM-DD")
+    p_batch.add_argument("--time", default="18:00:00", help="HH:MM:SS")
+    p_batch.add_argument("--timezone", default=DEFAULT_TIMEZONE)
+    p_batch.add_argument("--platforms", default=",".join(DEFAULT_PLATFORMS))
+    p_batch.add_argument("--dry-run", action="store_true")
+    p_batch.set_defaults(func=cmd_schedule_batch)
+
+    p_fix = sub.add_parser(
+        "fix-youtube-published",
+        help="Corrige descripciones de los 4 Shorts ya publicados en YouTube",
+    )
+    p_fix.add_argument("--account-id")
+    p_fix.add_argument("--dry-run", action="store_true")
+    p_fix.set_defaults(func=cmd_fix_youtube_published)
+
+    p_fb = sub.add_parser(
+        "sync-facebook-branding",
+        help="Actualiza avatar, portada y bio de la Página de Facebook",
+    )
+    p_fb.add_argument("--account-id")
+    p_fb.add_argument("--avatar-url")
+    p_fb.add_argument("--cover-url")
+    p_fb.add_argument("--dry-run", action="store_true")
+    p_fb.set_defaults(func=cmd_sync_facebook_branding)
+
+    p_ana = sub.add_parser("analytics", help="Lee métricas de cuentas y posts")
+    p_ana.add_argument("--days", type=int, default=30)
+    p_ana.add_argument("--dry-run", action="store_true")
+    p_ana.set_defaults(func=cmd_analytics)
+
+    return parser
+
+
+def main(argv: list[str] | None = None) -> int:
+    parser = build_parser()
+    args = parser.parse_args(argv)
+    try:
+        return args.func(args)
+    except (ZernioError, FileNotFoundError, ValueError) as exc:
+        print(f"ERROR: {exc}", file=sys.stderr)
+        return 1
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
