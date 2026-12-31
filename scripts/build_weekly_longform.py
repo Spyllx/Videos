@@ -48,7 +48,7 @@ OUTRO_CTA_TEXT = (
     "para seguir aprendiendo."
 )
 DESCRIPTION_SUBSCRIBE_LINE = (
-    "🔔 Suscríbete a Aprende Rápido para descubrir 2–3 misterios técnicos cada día "
+    "🔔 Suscríbete a Aprende Rápido para descubrir 2 misterios técnicos cada día "
     "y un especial largo cada domingo."
 )
 DEFAULT_LONGFORM_HASHTAGS = [
@@ -357,7 +357,7 @@ def _render_visual_assets(
         <div style="position:relative;width:1920px;height:1080px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:80px;">
           <div style="font-size:28px;color:#00e5ff;font-weight:900;letter-spacing:0.14em;margin-bottom:24px;">APRENDE RÁPIDO · INGENIERÍA Y CIENCIA</div>
           <div style="font-size:78px;font-weight:900;line-height:1.08;max-width:1300px;margin-bottom:36px;">¿Te gusta ver cómo funcionan <span style="color:#00e5ff;">estas cosas por dentro?</span></div>
-          <div class="sub-pill" style="font-size:34px;padding:24px 58px;">🔔 SUSCRÍBETE AHORA · 2–3 VIDEOS DIARIOS + ESPECIAL DEL DOMINGO</div>
+          <div class="sub-pill" style="font-size:34px;padding:24px 58px;">🔔 SUSCRÍBETE AHORA · 2 VIDEOS DIARIOS + ESPECIAL DEL DOMINGO</div>
         </div></body></html>"""
         midroll_path = work_dir / "midroll_subscribe.png"
         _render_html_png(page_1080, midroll_html, midroll_path)

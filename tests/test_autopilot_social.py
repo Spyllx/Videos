@@ -345,11 +345,11 @@ class TestAutopilotSocial(unittest.TestCase):
         cfg = json.loads((REPO_ROOT / "AUTOPILOT_CONFIG.json").read_text(encoding="utf-8"))
         ph1 = ap.resolve_active_phase(cfg, dt.date(2027, 1, 2))
         self.assertEqual(ph1["videos_per_day"], 2)
-        self.assertEqual(ph1["times"], ["09:00:00", "20:00:00"])
+        self.assertEqual(ph1["times"], ["13:00:00", "21:00:00"])
 
         ph2 = ap.resolve_active_phase(cfg, dt.date(2027, 1, 8))
-        self.assertEqual(ph2["videos_per_day"], 3)
-        self.assertEqual(ph2["times"], ["08:00:00", "14:00:00", "20:00:00"])
+        self.assertEqual(ph2["videos_per_day"], 2)
+        self.assertEqual(ph2["times"], ["13:00:00", "21:00:00"])
 
         items = [
             {"video_dir": "videos/v1", "status": "scheduled"},

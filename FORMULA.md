@@ -119,9 +119,8 @@ Cada video debe separar los textos y hashtags por plataforma, **sin spoiler** en
 
 ## 7. Cadencia, suscripción, especial semanal largo y validación
 
-- **Cadencia escalonada para monetizar sin bloqueo semilla:**
-  - **Arranque (semana 1):** **2 Shorts/día** (`09:00` y `20:00 VET`, separación ≥ 10–11 h).
-  - **Escala (desde semana 2):** **3 Shorts/día** (`08:00`, `14:00` y `20:00 VET`, separación ≥ 6 h). No subir 4–5 videos juntos el mismo minuto en un canal nuevo.
+- **Cadencia fija optimizada (las 4 redes):**
+  - **Diaria:** **2 Shorts/día** (`13:00` y `21:00 VET`, separación de `8 h` alineada a los picos de Latinoamérica y EE. UU. hispano). No subir 4–5 videos juntos el mismo minuto en un canal nuevo.
 - **Invitación a suscribirse (sin dañar retención):**
   - En **Shorts (`9:16`):** prohibido pedir suscripción en el gancho o tramo medio (0–75 %). Solo al final (`95–100 %`, tras la respuesta): micro-CTA hablado de 4–6 palabras (≤ 1.8 s, ej. *"Suscríbete para el misterio de mañana."*), píldora visual `🔔 SUSCRÍBETE · NUEVO MISTERIO CADA DÍA` durante el cierre limpio y línea de suscripción en `platforms.youtube.description`.
   - En **Especial semanal largo (`16:9`):** invitación natural a mitad de video (tras el capítulo 2) y cierre de `12 s` con zonas reservadas para la Pantalla Final de YouTube.

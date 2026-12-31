@@ -41,9 +41,9 @@ on:
         required: false
         default: ""
       times:
-        description: "Horarios diarios separados por coma para quota (ej. 09:00:00,20:00:00)"
+        description: "Horarios diarios separados por coma para quota (ej. 13:00:00,21:00:00)"
         required: false
-        default: "09:00:00,20:00:00"
+        default: "13:00:00,21:00:00"
       timezone:
         description: "Zona horaria IANA"
         required: false

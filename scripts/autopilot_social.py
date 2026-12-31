@@ -57,8 +57,8 @@ BUFFER_FREE_PLATFORMS = ("instagram", "facebook")
 BUFFER_FREE_MAX_SCHEDULED_PER_CHANNEL = 10
 DEFAULT_DAILY_SLOTS: dict[int, tuple[str, ...]] = {
     1: ("18:00:00",),
-    2: ("09:00:00", "20:00:00"),
-    3: ("08:00:00", "14:00:00", "20:00:00"),
+    2: ("13:00:00", "21:00:00"),
+    3: ("12:30:00", "17:30:00", "21:30:00"),
 }
 MAX_BUFFER_SINGLE_UPLOAD_BYTES = 100 * 1024 * 1024  # 100 MiB
 
@@ -1269,7 +1269,7 @@ def cmd_schedule_batch(args: argparse.Namespace) -> int:
 
 def cmd_quota(args: argparse.Namespace) -> int:
     provider = args.provider
-    slot_times = parse_times(args.times, fallback="09:00:00,20:00:00")
+    slot_times = parse_times(args.times, fallback="13:00:00,21:00:00")
     max_slots = max(1, int(args.max_slots))
 
     if args.dry_run:
@@ -1365,7 +1365,7 @@ def cmd_quota(args: argparse.Namespace) -> int:
 def resolve_active_phase(config: dict[str, Any], today_local: dt.date) -> dict[str, Any]:
     phases = config.get("cadence_phases") or []
     if not phases:
-        return {"name": "default", "videos_per_day": 2, "times": ["09:00:00", "20:00:00"]}
+        return {"name": "default", "videos_per_day": 2, "times": ["13:00:00", "21:00:00"]}
     iso_today = today_local.isoformat()
     for ph in phases:
         start_d = str(ph.get("start_date") or "")
@@ -1494,7 +1494,7 @@ def cmd_refill_queue(args: argparse.Namespace) -> int:
     tz = ZoneInfo(tz_name)
     now_local = dt.datetime.now(tz)
     phase = resolve_active_phase(config, now_local.date())
-    active_times = parse_times(",".join(phase.get("times") or ["09:00:00", "20:00:00"]))
+    active_times = parse_times(",".join(phase.get("times") or ["13:00:00", "21:00:00"]))
 
     buffer_cfg = ((config.get("providers") or {}).get("buffer_free")) or {}
     max_slots = int(buffer_cfg.get("max_scheduled_per_channel") or BUFFER_FREE_MAX_SCHEDULED_PER_CHANNEL)
@@ -2015,7 +2015,7 @@ def build_parser() -> argparse.ArgumentParser:
     p_batch.add_argument("--video-dirs", nargs="+", required=True)
     p_batch.add_argument("--start-date", required=True, help="YYYY-MM-DD")
     p_batch.add_argument("--time", default="18:00:00", help="HH:MM:SS")
-    p_batch.add_argument("--times", help="Horarios diarios separados por coma (ej. 09:00:00,20:00:00)")
+    p_batch.add_argument("--times", help="Horarios diarios separados por coma (ej. 13:00:00,21:00:00)")
     p_batch.add_argument("--timezone", default=DEFAULT_TIMEZONE)
     p_batch.add_argument("--platforms", default=",".join(DEFAULT_PLATFORMS))
     p_batch.add_argument("--provider", choices=("auto", "zernio", "buffer"), default="auto")
@@ -2027,7 +2027,7 @@ def build_parser() -> argparse.ArgumentParser:
         help="Revisa capacidad en cola de Buffer Free, cuentas Zernio y créditos ElevenLabs",
     )
     p_quota.add_argument("--provider", choices=("auto", "zernio", "buffer"), default="auto")
-    p_quota.add_argument("--times", default="09:00:00,20:00:00", help="Horarios diarios separados por coma")
+    p_quota.add_argument("--times", default="13:00:00,21:00:00", help="Horarios diarios separados por coma")
     p_quota.add_argument("--timezone", default=DEFAULT_TIMEZONE)
     p_quota.add_argument("--max-slots", type=int, default=BUFFER_FREE_MAX_SCHEDULED_PER_CHANNEL)
     p_quota.add_argument("--sync-queue", help="Sincroniza cuota en vivo y huecos recomendados en PUBLISH_QUEUE.json")

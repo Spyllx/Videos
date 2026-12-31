@@ -7,7 +7,7 @@ Arquitectura híbrida **\$0/mes sin tarjeta de crédito y sin esperar auditoría
 | **Zernio Free** (`api.zernio.com`) | **YouTube Shorts + TikTok** | 2 cuentas gratis · **ilimitado** | Publicación directa, portadas personalizadas, primer comentario en YouTube, edición de los 4 Shorts ya publicados y analíticas |
 | **Buffer Free** (`api.buffer.com` + `uploads.buffer.com`) | **Instagram Reels + Facebook Reels** | 3 canales gratis · **10 Reels en cola/canal** (se libera al publicarse) | API GraphQL + subida directa de video Tus (≤ 100 MB), programación automática en `Reels` |
 
-> Con el monitor de cuota (`quota`) y el trigger diario (`AUTOPILOT_CONFIG.json`), mantenemos **2–3 videos diarios los 7 días de la semana** sin pasar nunca de los **10 Reels en cola/canal** de Buffer Free (la cola se recarga sola conforme se van publicando).
+> Con el monitor de cuota (`quota`) y el trigger diario (`AUTOPILOT_CONFIG.json`), mantenemos **2 videos diarios los 7 días de la semana** (`1:00 PM` y `9:00 PM VET`) sin pasar nunca de los **10 Reels en cola/canal** de Buffer Free (la cola se recarga sola conforme se van publicando).
 
 ---
 
@@ -22,7 +22,7 @@ Arquitectura híbrida **\$0/mes sin tarjeta de crédito y sin esperar auditoría
 
 ## Voz comercial humana e ilimitada (\$0/mes): Kokoro-82M (Apache-2.0, `es-419`)
 
-El plan gratuito de ElevenLabs (10,000 caracteres/mes) **no incluye licencia comercial** para monetización y se agota en ~11 shorts. Para escalar a **2–3 videos/día + especial semanal largo** con voz cálida en **español latino (`es-419`, sin ceceo)**:
+El plan gratuito de ElevenLabs (10,000 caracteres/mes) **no incluye licencia comercial** para monetización y se agota en ~11 shorts. Para escalar a **2 videos/día + especial semanal largo** con voz cálida en **español latino (`es-419`, sin ceceo)**:
 
 - Usa [`scripts/kokoro_tts.py`](scripts/kokoro_tts.py) (modelo local **Kokoro-82M v1.0 ONNX**, licencia **Apache-2.0**, mezcla de estilos + masterización de estudio FFmpeg `-14 LUFS`, **\$0/mes** e ilimitado).
 - Presets disponibles: **`femenina_humana`** (`ef_dora:0.72,af_heart:0.28`, por defecto), **`masculina_documental`** (`em_alex:0.72,am_michael:0.28`), `dora_pura` y `alex_puro`.
@@ -50,10 +50,10 @@ python3 scripts/build_weekly_longform.py \
 
 ---
 
-## Fases de cadencia (`AUTOPILOT_CONFIG.json`)
+## Cadencia fija optimizada (`AUTOPILOT_CONFIG.json`)
 
-- **Fase 1 (`31 dic 2026` → `6 ene 2027`):** **2 videos/día** (`09:00` y `20:00 VET`, separación de 11 h).
-- **Fase 2 (desde `7 ene 2027`):** **3 videos/día** (`08:00`, `14:00` y `20:00 VET`, separación de 6 h).
+- **Shorts diarios (las 4 redes):** **2 videos/día fijos** (`13:00` y `21:00 VET`, separación de `8 h` alineada a los picos de Latinoamérica y EE. UU. hispano).
+- **Especial semanal largo (YouTube):** **domingos `17:00 VET`** (`16:9`, 6–9 min).
 
 ---
 
@@ -63,7 +63,7 @@ Todos los comandos validan primero `packaging.json` con [`scripts/audit_packagin
 
 ```bash
 # Ver cuota en vivo (Buffer IG/FB X/10, Zernio ilimitado, ElevenLabs restante y próximos huecos)
-python3 scripts/autopilot_social.py quota --provider auto --times 09:00:00,20:00:00 --timezone America/Caracas
+python3 scripts/autopilot_social.py quota --provider auto --times 13:00:00,21:00:00 --timezone America/Caracas
 
 # Ver cuentas conectadas en Zernio Free y Buffer Free
 python3 scripts/autopilot_social.py accounts --provider auto
@@ -79,12 +79,12 @@ python3 scripts/autopilot_social.py publish \
   --schedule 2027-01-01T18:00:00 \
   --timezone America/Caracas
 
-# Programar un lote a 2 o 3 videos diarios (separación mínima >= 3 h)
+# Programar un lote a 2 videos diarios en horarios pico LATAM (separación de 8 h)
 python3 scripts/autopilot_social.py schedule-batch \
   --provider auto \
   --video-dirs videos/video-11-* videos/video-12-* videos/video-13-* videos/video-14-* \
   --start-date 2027-01-01 \
-  --times 09:00:00,20:00:00 \
+  --times 13:00:00,21:00:00 \
   --timezone America/Caracas
 
 # Leer métricas de YouTube y TikTok (últimos 30 días, vía Zernio Free)

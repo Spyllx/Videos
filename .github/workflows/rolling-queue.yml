@@ -1,4 +1,4 @@
-name: Rolling Queue Auto-Refill ($0/mo · 2-3/day)
+name: Rolling Queue Auto-Refill ($0/mo · 2/day)
 
 on:
   schedule:
@@ -14,7 +14,7 @@ on:
       max_per_run:
         description: "Máximo de videos a programar en esta corrida"
         required: false
-        default: "3"
+        default: "2"
   workflow_call:
     inputs:
       dry_run:
@@ -24,7 +24,7 @@ on:
       max_per_run:
         required: false
         type: string
-        default: "3"
+        default: "2"
 
 permissions:
   contents: write
