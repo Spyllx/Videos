@@ -107,3 +107,5 @@ Para recargar la cola automáticamente sin trabas y a \$0/mes (arquitectura **ce
 python3 scripts/audit_packaging.py
 python3 -m unittest discover -s tests -v
 ```
+
+<!-- pipeline verified 2026-12-31 -->
