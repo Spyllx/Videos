@@ -2,5 +2,24 @@
   "schema_version": 1,
   "config_path": "AUTOPILOT_CONFIG.json",
   "notes": "Pending videos here are automatically rendered (if needed) and scheduled into Zernio Free (YT+TT) and Buffer Free (IG+FB) by .github/workflows/rolling-queue.yml every 6 hours, respecting Buffer Free's 10-post/channel rolling cap.",
-  "items": []
+  "items": [
+    {
+      "video_dir": "videos/video-11-juntas-expansion-puente",
+      "status": "pending",
+      "scheduled_for": null,
+      "providers": {
+        "zernio": null,
+        "buffer": null
+      }
+    },
+    {
+      "video_dir": "videos/video-12-alas-avion-hacia-arriba",
+      "status": "pending",
+      "scheduled_for": null,
+      "providers": {
+        "zernio": null,
+        "buffer": null
+      }
+    }
+  ]
 }

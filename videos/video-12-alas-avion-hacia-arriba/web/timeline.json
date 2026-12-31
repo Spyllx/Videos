@@ -1,0 +1,553 @@
+{
+  "fps": 30,
+  "width": 1080,
+  "height": 1920,
+  "totalFrames": 1748,
+  "duration": 58.267,
+  "provider": "kokoro",
+  "license": "Apache-2.0",
+  "voice": "femenina_humana",
+  "lang": "es-419",
+  "speed": 1.02,
+  "scenes": {
+    "s1_start": 0.0,
+    "s1_end": 8.894,
+    "s2_start": 8.894,
+    "s2_end": 18.325,
+    "s3_start": 18.325,
+    "s3_end": 31.392,
+    "s4_start": 31.392,
+    "s4_end": 43.425,
+    "s5_start": 43.425,
+    "s5_end": 58.267,
+    "cta_start": 54.684,
+    "cta_pill_start": 56.067
+  },
+  "markers": {
+    "t_doblan": 3.195,
+    "t_peso": 7.248,
+    "t_pararrayos": 10.432,
+    "t_litros": 16.027,
+    "t_presion": 21.586,
+    "t_vortice": 29.671,
+    "t_ancla": 34.636,
+    "t_puertas": 38.23,
+    "t_frenas": 40.191,
+    "t_winglet": 43.969,
+    "t_empuje": 50.038,
+    "t_cinco": 51.574,
+    "t_cta": 54.734
+  },
+  "audit": {
+    "architecture": "A",
+    "estimated_pre_kokoro": true,
+    "total_duration_s": 58.267,
+    "reveal_start_pct": 74.5,
+    "key_punch_pct": 88.5,
+    "max_cue_duration_s": 12.73,
+    "cta_duration_s": 1.46,
+    "zero_flat_stretches_under_20s": true
+  },
+  "cues": {
+    "cue_01": {
+      "id": "cue_01",
+      "scene": 1,
+      "text": "¿Por qué casi todos los aviones modernos doblan hacia arriba la punta de sus alas, aunque eso añada peso y frene el aire?",
+      "start": 0.35,
+      "end": 8.714,
+      "duration": 8.364,
+      "word_count": 23
+    },
+    "cue_02": {
+      "id": "cue_02",
+      "scene": 2,
+      "text": "No es estética ni un pararrayos para las nubes. De hecho, cada kilo extra en la punta cuesta miles de litros de combustible al año.",
+      "start": 9.034,
+      "end": 18.125,
+      "duration": 9.091,
+      "word_count": 25
+    },
+    "cue_03": {
+      "id": "cue_03",
+      "scene": 3,
+      "text": "El problema es invisible: abajo del ala hay alta presión y arriba baja presión. En el borde, el aire salta hacia arriba buscando equilibrio y arma un mini tornado llamado vórtice de punta de ala.",
+      "start": 18.465,
+      "end": 31.192,
+      "duration": 12.727,
+      "word_count": 35
+    },
+    "cue_04": {
+      "id": "cue_04",
+      "scene": 4,
+      "text": "Ese remolino jala el avión hacia atrás como un ancla. Alargar el ala lo evitaría… pero no cabría en las puertas del aeropuerto. ¿Cómo frenas un tornado sin ensanchar el ala?",
+      "start": 31.532,
+      "end": 42.805,
+      "duration": 11.273,
+      "word_count": 31
+    },
+    "cue_05": {
+      "id": "cue_05",
+      "scene": 5,
+      "text": "Con un winglet: una pared vertical en la punta. Bloquea la fuga de presión, encoge el tornado y devuelve empuje, ahorrando hasta cinco por ciento de combustible en cada vuelo.",
+      "start": 43.585,
+      "end": 54.494,
+      "duration": 10.909,
+      "word_count": 30
+    },
+    "cue_06": {
+      "id": "cue_06",
+      "scene": 5,
+      "text": "Suscríbete para ver más.",
+      "start": 54.734,
+      "end": 56.188,
+      "duration": 1.455,
+      "word_count": 4
+    }
+  },
+  "subtitles": [
+    {
+      "start": 0.35,
+      "end": 2.495,
+      "text": "¿POR QUÉ LOS AVIONES",
+      "accent": "cyan",
+      "segments": [
+        {
+          "text": "¿POR QUÉ",
+          "hl": null
+        },
+        {
+          "text": "LOS AVIONES",
+          "hl": "cyan"
+        }
+      ]
+    },
+    {
+      "start": 2.495,
+      "end": 4.532,
+      "text": "DOBLAN HACIA ARRIBA",
+      "accent": "coral",
+      "segments": [
+        {
+          "text": "DOBLAN",
+          "hl": "coral"
+        },
+        {
+          "text": "HACIA ARRIBA",
+          "hl": "coral"
+        }
+      ]
+    },
+    {
+      "start": 4.532,
+      "end": 6.784,
+      "text": "LA PUNTA DE SUS ALAS,",
+      "accent": "cyan",
+      "segments": [
+        {
+          "text": "LA PUNTA",
+          "hl": null
+        },
+        {
+          "text": "DE SUS ALAS,",
+          "hl": "cyan"
+        }
+      ]
+    },
+    {
+      "start": 6.784,
+      "end": 8.714,
+      "text": "AUNQUE AÑADA PESO?",
+      "accent": "coral",
+      "segments": [
+        {
+          "text": "AUNQUE AÑADA",
+          "hl": "amber"
+        },
+        {
+          "text": "PESO?",
+          "hl": "coral"
+        }
+      ]
+    },
+    {
+      "start": 9.034,
+      "end": 10.567,
+      "text": "NO ES ESTÉTICA",
+      "accent": "amber",
+      "segments": [
+        {
+          "text": "NO ES",
+          "hl": null
+        },
+        {
+          "text": "ESTÉTICA",
+          "hl": "amber"
+        }
+      ]
+    },
+    {
+      "start": 10.567,
+      "end": 12.429,
+      "text": "NI UN PARARRAYOS.",
+      "accent": "amber",
+      "segments": [
+        {
+          "text": "NI UN",
+          "hl": null
+        },
+        {
+          "text": "PARARRAYOS.",
+          "hl": "amber"
+        }
+      ]
+    },
+    {
+      "start": 12.429,
+      "end": 14.072,
+      "text": "CADA KILO EXTRA",
+      "accent": "coral",
+      "segments": [
+        {
+          "text": "CADA KILO",
+          "hl": "coral"
+        },
+        {
+          "text": "EXTRA",
+          "hl": "coral"
+        }
+      ]
+    },
+    {
+      "start": 14.072,
+      "end": 16.482,
+      "text": "CUESTA MILES DE LITROS",
+      "accent": "coral",
+      "segments": [
+        {
+          "text": "CUESTA",
+          "hl": null
+        },
+        {
+          "text": "MILES DE LITROS",
+          "hl": "coral"
+        }
+      ]
+    },
+    {
+      "start": 16.482,
+      "end": 18.125,
+      "text": "DE COMBUSTIBLE.",
+      "accent": "amber",
+      "segments": [
+        {
+          "text": "DE COMBUSTIBLE.",
+          "hl": "amber"
+        }
+      ]
+    },
+    {
+      "start": 18.465,
+      "end": 20.297,
+      "text": "ABAJO: ALTA PRESIÓN",
+      "accent": "coral",
+      "segments": [
+        {
+          "text": "ABAJO:",
+          "hl": "coral"
+        },
+        {
+          "text": "ALTA PRESIÓN",
+          "hl": "coral"
+        }
+      ]
+    },
+    {
+      "start": 20.297,
+      "end": 22.321,
+      "text": "ARRIBA: BAJA PRESIÓN.",
+      "accent": "cyan",
+      "segments": [
+        {
+          "text": "ARRIBA:",
+          "hl": "cyan"
+        },
+        {
+          "text": "BAJA PRESIÓN.",
+          "hl": "cyan"
+        }
+      ]
+    },
+    {
+      "start": 22.321,
+      "end": 24.828,
+      "text": "EN EL BORDE, EL AIRE SALTA",
+      "accent": "amber",
+      "segments": [
+        {
+          "text": "EN EL BORDE,",
+          "hl": null
+        },
+        {
+          "text": "EL AIRE SALTA",
+          "hl": "amber"
+        }
+      ]
+    },
+    {
+      "start": 24.828,
+      "end": 26.66,
+      "text": "BUSCANDO EQUILIBRIO",
+      "accent": "cyan",
+      "segments": [
+        {
+          "text": "BUSCANDO",
+          "hl": null
+        },
+        {
+          "text": "EQUILIBRIO",
+          "hl": "cyan"
+        }
+      ]
+    },
+    {
+      "start": 26.66,
+      "end": 28.878,
+      "text": "Y ARMA UN MINI TORNADO:",
+      "accent": "coral",
+      "segments": [
+        {
+          "text": "Y ARMA UN",
+          "hl": null
+        },
+        {
+          "text": "MINI TORNADO:",
+          "hl": "coral"
+        }
+      ]
+    },
+    {
+      "start": 28.878,
+      "end": 31.192,
+      "text": "VÓRTICE DE PUNTA DE ALA.",
+      "accent": "coral",
+      "segments": [
+        {
+          "text": "VÓRTICE",
+          "hl": "coral"
+        },
+        {
+          "text": "DE PUNTA DE ALA.",
+          "hl": "coral"
+        }
+      ]
+    },
+    {
+      "start": 31.532,
+      "end": 33.481,
+      "text": "ESE REMOLINO JALA ATRÁS",
+      "accent": "coral",
+      "segments": [
+        {
+          "text": "ESE REMOLINO",
+          "hl": "coral"
+        },
+        {
+          "text": "JALA ATRÁS",
+          "hl": "coral"
+        }
+      ]
+    },
+    {
+      "start": 33.481,
+      "end": 34.668,
+      "text": "COMO UN ANCLA.",
+      "accent": "amber",
+      "segments": [
+        {
+          "text": "COMO UN ANCLA.",
+          "hl": "amber"
+        }
+      ]
+    },
+    {
+      "start": 34.668,
+      "end": 36.533,
+      "text": "ALARGAR EL ALA NO CABE",
+      "accent": "coral",
+      "segments": [
+        {
+          "text": "ALARGAR EL ALA",
+          "hl": "cyan"
+        },
+        {
+          "text": "NO CABE",
+          "hl": "coral"
+        }
+      ]
+    },
+    {
+      "start": 36.533,
+      "end": 39.075,
+      "text": "EN LAS PUERTAS DEL AEROPUERTO.",
+      "accent": "amber",
+      "segments": [
+        {
+          "text": "EN LAS PUERTAS",
+          "hl": null
+        },
+        {
+          "text": "DEL AEROPUERTO.",
+          "hl": "amber"
+        }
+      ]
+    },
+    {
+      "start": 39.075,
+      "end": 41.025,
+      "text": "¿CÓMO FRENAS UN TORNADO",
+      "accent": "coral",
+      "segments": [
+        {
+          "text": "¿CÓMO FRENAS",
+          "hl": "amber"
+        },
+        {
+          "text": "UN TORNADO",
+          "hl": "coral"
+        }
+      ]
+    },
+    {
+      "start": 41.025,
+      "end": 42.805,
+      "text": "SIN ENSANCHAR EL ALA?",
+      "accent": "cyan",
+      "segments": [
+        {
+          "text": "SIN ENSANCHAR",
+          "hl": null
+        },
+        {
+          "text": "EL ALA?",
+          "hl": "cyan"
+        }
+      ]
+    },
+    {
+      "start": 43.585,
+      "end": 44.926,
+      "text": "CON UN WINGLET:",
+      "accent": "emerald",
+      "segments": [
+        {
+          "text": "CON UN",
+          "hl": null
+        },
+        {
+          "text": "WINGLET:",
+          "hl": "emerald"
+        }
+      ]
+    },
+    {
+      "start": 44.926,
+      "end": 46.625,
+      "text": "UNA PARED VERTICAL.",
+      "accent": "cyan",
+      "segments": [
+        {
+          "text": "UNA PARED",
+          "hl": "cyan"
+        },
+        {
+          "text": "VERTICAL.",
+          "hl": "cyan"
+        }
+      ]
+    },
+    {
+      "start": 46.625,
+      "end": 48.95,
+      "text": "BLOQUEA LA FUGA DE PRESIÓN",
+      "accent": "emerald",
+      "segments": [
+        {
+          "text": "BLOQUEA LA",
+          "hl": null
+        },
+        {
+          "text": "FUGA DE PRESIÓN",
+          "hl": "emerald"
+        }
+      ]
+    },
+    {
+      "start": 48.95,
+      "end": 50.47,
+      "text": "ENCOGE EL TORNADO",
+      "accent": "cyan",
+      "segments": [
+        {
+          "text": "ENCOGE EL",
+          "hl": null
+        },
+        {
+          "text": "TORNADO",
+          "hl": "cyan"
+        }
+      ]
+    },
+    {
+      "start": 50.47,
+      "end": 52.079,
+      "text": "Y DEVUELVE EMPUJE:",
+      "accent": "emerald",
+      "segments": [
+        {
+          "text": "Y DEVUELVE",
+          "hl": null
+        },
+        {
+          "text": "EMPUJE:",
+          "hl": "emerald"
+        }
+      ]
+    },
+    {
+      "start": 52.079,
+      "end": 54.494,
+      "text": "HASTA 5% MENOS COMBUSTIBLE.",
+      "accent": "emerald",
+      "segments": [
+        {
+          "text": "HASTA",
+          "hl": null
+        },
+        {
+          "text": "5% MENOS",
+          "hl": "emerald"
+        },
+        {
+          "text": "COMBUSTIBLE.",
+          "hl": "emerald"
+        }
+      ]
+    },
+    {
+      "start": 54.734,
+      "end": 56.188,
+      "text": "SUSCRÍBETE PARA VER MÁS.",
+      "accent": "emerald",
+      "segments": [
+        {
+          "text": "SUSCRÍBETE",
+          "hl": "emerald"
+        },
+        {
+          "text": "PARA VER MÁS.",
+          "hl": "cyan"
+        }
+      ]
+    }
+  ]
+}
