@@ -1,0 +1,56 @@
+{
+  "video_id": "video-10-codigo-qr-roto",
+  "category": "Software y matemáticas",
+  "title": "Por qué un código QR sigue funcionando aunque le falte un pedazo",
+  "caption": "En una dirección web escrita, borrar dos letras rompe todo por completo. Pero si le arrancas casi un tercio a un código QR, tu teléfono aún abre el enlace exacto sin internet extra.",
+  "comment_question": "¿Cuál fue el código QR más roto o rayado que lograste escanear?",
+  "sources": [
+    "ISO/IEC 18004 — Information technology — QR Code bar code symbology specification",
+    "Reed, I. S. & Solomon, G. (1960) — Polynomial Codes over Certain Finite Fields (SIAM Journal)"
+  ],
+  "hashtags": [
+    "#Software",
+    "#Tecnologia",
+    "#Matematicas",
+    "#DatosCuriosos",
+    "#AprendeRapido"
+  ],
+  "platforms": {
+    "youtube": {
+      "description": "En una dirección web escrita, borrar dos letras rompe todo por completo. Pero si le arrancas casi un tercio a un código QR, tu teléfono aún abre el enlace exacto sin internet extra.\n\n¿Cuál fue el código QR más roto o rayado que lograste escanear?\n\nFuentes:\n• ISO/IEC 18004 — Information technology — QR Code bar code symbology specification\n• Reed, I. S. & Solomon, G. (1960) — Polynomial Codes over Certain Finite Fields (SIAM Journal)",
+      "hashtags": [
+        "#Shorts",
+        "#Software",
+        "#Tecnologia",
+        "#Matematicas",
+        "#AprendeRapido"
+      ]
+    },
+    "tiktok": {
+      "caption": "En una dirección web escrita, borrar dos letras rompe todo por completo. Pero si le arrancas casi un tercio a un código QR, tu teléfono aún abre el enlace exacto sin internet extra.\n\n¿Cuál fue el código QR más roto o rayado que lograste escanear?",
+      "hashtags": [
+        "#Software",
+        "#Tecnologia",
+        "#Matematicas",
+        "#CienciaCotidiana",
+        "#AprendeRapido"
+      ]
+    },
+    "instagram_facebook": {
+      "caption": "En una dirección web escrita, borrar dos letras rompe todo por completo. Pero si le arrancas casi un tercio a un código QR, tu teléfono aún abre el enlace exacto sin internet extra.\n\n¿Cuál fue el código QR más roto o rayado que lograste escanear?",
+      "hashtags": [
+        "#Software",
+        "#Tecnologia",
+        "#SabiasQue",
+        "#DatosCuriosos",
+        "#AprendeRapido"
+      ]
+    }
+  },
+  "format": {
+    "aspect_ratio": "9:16",
+    "width": 1080,
+    "height": 1920,
+    "fps": 30
+  }
+}
