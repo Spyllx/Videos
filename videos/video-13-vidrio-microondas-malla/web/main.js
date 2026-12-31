@@ -45,6 +45,15 @@ function updateTopPill(t, loopBlend) {
   } else if (t >= sc.s2_start) {
     label = "1.000 VATIOS DETRÁS DEL VIDRIO";
     cls = "accent-amber";
+  } else if (t >= 2.84) {
+    label = "¿CÓMO TE PROTEGE UN HUECO?";
+    cls = "accent-coral";
+  } else if (t >= 1.88) {
+    label = "⚡ 1.000 W VS TU VISTA";
+    cls = "accent-coral";
+  } else if (t >= 0.92) {
+    label = "ZOOM 5× · HUECOS DE 1 MM";
+    cls = "accent-amber";
   }
 
   if (elStepText.textContent !== label) elStepText.textContent = label;
@@ -114,8 +123,8 @@ function renderFrame(t) {
   const loopStart = sc.loop_start ?? (timeline.duration - 0.70);
   const loopBlend = t >= loopStart ? easeInOutCubic(norm(t, loopStart, timeline.duration - 0.04)) : 0;
 
-  let a1 = windowAlpha(t, sc.s1_start, sc.s1_end, 0.0, 0.30);
-  const a2 = windowAlpha(t, sc.s2_start, sc.s2_end, 0.26, 0.30);
+  let a1 = windowAlpha(t, sc.s1_start, sc.s1_end, 0.0, 0.12);
+  const a2 = windowAlpha(t, sc.s2_start, sc.s2_end, 0.12, 0.30);
   const a3 = windowAlpha(t, sc.s3_start, sc.s3_end, 0.26, 0.30);
   const a4 = windowAlpha(t, sc.s4_start, sc.s4_end, 0.26, 0.28);
   let a5 = windowAlpha(t, sc.s5_start, sc.s5_end + 1.0, 0.26, 0.0);

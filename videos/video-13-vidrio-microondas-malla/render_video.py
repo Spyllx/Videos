@@ -104,16 +104,14 @@ def render_chunk(args: tuple[int, int, int, int, int, str]):
 
 
 def keyframe_specs(timeline: dict) -> list[tuple[str, float]]:
-    mk = timeline["markers"]
     sc = timeline["scenes"]
     return [
-        ("01_s1_frame0_hook", 0.0),
-        ("02_s2_myths_power", mk["t_mil_vatios"] + 0.5),
-        ("03_s3_glass_vs_metal", mk["t_metal"] + 0.6),
-        ("04_s4_mesh_paradox", mk["t_espera"] + 0.4),
-        ("05_s5_wavelength_reveal", mk["t_doce"] + 0.6),
-        ("06_s5_share_follow_cta", sc["cta_start"] + 1.0),
-        ("07_s5_loop_end_frame", max(0.0, timeline["duration"] - 0.04)),
+        ("01_s1_b1_frame0_hook", 0.0),
+        ("02_s1_b2_macro_5x", 1.25),
+        ("03_s1_b3_xray_flash", 2.25),
+        ("04_s1_b4_alert_slam", 3.25),
+        ("05_s5_share_follow_cta", sc["cta_start"] + 1.0),
+        ("06_s5_loop_end_frame", max(0.0, timeline["duration"] - 0.04)),
     ]
 
 

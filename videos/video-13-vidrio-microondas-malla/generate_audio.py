@@ -297,8 +297,13 @@ def synth_ambient_bed(total_samples: int) -> np.ndarray:
 
 def build_sfx_track(total_samples: int, scenes: dict, markers: dict) -> np.ndarray:
     buf = np.zeros((total_samples, 2), dtype=np.float32)
-    add_stereo(buf, markers["t_rejilla"], sfx_chime(784.0, 0.26), gain=0.14, pan=-0.1)
-    add_stereo(buf, scenes["s2_start"] - 0.08, sfx_whoosh(0.36, 260.0, 1650.0, seed=31), gain=0.22)
+    # Rapid 4-beat opening cut SFX (after Ping #1 at 0.20-0.59 s)
+    add_stereo(buf, 0.88, sfx_whoosh(0.18, 380.0, 2400.0, seed=41), gain=0.24, pan=-0.06)
+    add_stereo(buf, 1.84, sfx_whoosh(0.18, 460.0, 2800.0, seed=42), gain=0.24, pan=0.06)
+    add_stereo(buf, 1.84, sfx_thud(220.0, 75.0, 0.08), gain=0.18)
+    add_stereo(buf, 2.80, sfx_thud(160.0, 48.0, 0.16), gain=0.25)
+    add_stereo(buf, 2.80, sfx_whoosh(0.16, 300.0, 1900.0, seed=43), gain=0.20)
+    add_stereo(buf, scenes["s2_start"] - 0.08, sfx_whoosh(0.34, 260.0, 1650.0, seed=31), gain=0.22)
     add_stereo(buf, markers["t_mil_vatios"], sfx_thud(128.0, 40.0, 0.28), gain=0.26)
     add_stereo(buf, scenes["s3_start"] - 0.08, sfx_whoosh(0.40, 290.0, 1800.0, seed=32), gain=0.22, pan=0.08)
     add_stereo(buf, markers["t_invisible"], sfx_whoosh(0.48, 220.0, 1200.0, seed=33), gain=0.24, pan=-0.08)
