@@ -1,0 +1,56 @@
+{
+  "video_id": "video-08-tapa-alcantarilla-redonda",
+  "category": "Ingeniería y geometría",
+  "title": "Por qué las tapas de alcantarilla casi nunca son cuadradas",
+  "caption": "Una tapa cuadrada sería más barata de fabricar y más fácil de encajar en el asfalto… pero en casi todas las ciudades del mundo se evita por una trampa geométrica.",
+  "comment_question": "¿Alguna vez te habías fijado en esto al caminar por la calle?",
+  "sources": [
+    "EN 124 / ASTM A48 — Gully Tops and Manhole Tops for Vehicular and Pedestrian Areas",
+    "Martin Gardner — Curves of Constant Width (Geometric Invariants)"
+  ],
+  "hashtags": [
+    "#Ingenieria",
+    "#Geometria",
+    "#CienciaCotidiana",
+    "#DatosCuriosos",
+    "#AprendeRapido"
+  ],
+  "platforms": {
+    "youtube": {
+      "description": "Una tapa cuadrada sería más barata de fabricar y más fácil de encajar en el asfalto… pero en casi todas las ciudades del mundo se evita por una trampa geométrica.\n\n¿Alguna vez te habías fijado en esto al caminar por la calle?\n\nFuentes:\n• EN 124 / ASTM A48 — Gully Tops and Manhole Tops for Vehicular and Pedestrian Areas\n• Martin Gardner — Curves of Constant Width (Geometric Invariants)",
+      "hashtags": [
+        "#Shorts",
+        "#Ingenieria",
+        "#Matematicas",
+        "#DatosCuriosos",
+        "#AprendeRapido"
+      ]
+    },
+    "tiktok": {
+      "caption": "Una tapa cuadrada sería más barata de fabricar y más fácil de encajar en el asfalto… pero en casi todas las ciudades del mundo se evita por una trampa geométrica.\n\n¿Alguna vez te habías fijado en esto al caminar por la calle?",
+      "hashtags": [
+        "#Ingenieria",
+        "#Geometria",
+        "#CienciaCotidiana",
+        "#DatosCuriosos",
+        "#AprendeRapido"
+      ]
+    },
+    "instagram_facebook": {
+      "caption": "Una tapa cuadrada sería más barata de fabricar y más fácil de encajar en el asfalto… pero en casi todas las ciudades del mundo se evita por una trampa geométrica.\n\n¿Alguna vez te habías fijado en esto al caminar por la calle?",
+      "hashtags": [
+        "#Ingenieria",
+        "#Geometria",
+        "#SabiasQue",
+        "#DatosCuriosos",
+        "#AprendeRapido"
+      ]
+    }
+  },
+  "format": {
+    "aspect_ratio": "9:16",
+    "width": 1080,
+    "height": 1920,
+    "fps": 30
+  }
+}
