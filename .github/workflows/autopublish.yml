@@ -31,6 +31,10 @@ on:
         description: "URL pública del MP4 (Google Drive público o HTTPS, solo para publish)"
         required: false
         default: ""
+      video_branch_path:
+        description: "Ruta del MP4 en la rama temporal media-staging (ej. barras-de-carga-elevenlabs-short.mp4)"
+        required: false
+        default: ""
       scheduled_for:
         description: "Fecha/hora local YYYY-MM-DDTHH:MM:SS (opcional, si se omite publica como borrador)"
         required: false
@@ -72,6 +76,7 @@ jobs:
           PROVIDER: ${{ inputs.provider }}
           VIDEO_DIR: ${{ inputs.video_dir }}
           VIDEO_URL: ${{ inputs.video_url }}
+          VIDEO_BRANCH_PATH: ${{ inputs.video_branch_path }}
           SCHEDULED_FOR: ${{ inputs.scheduled_for }}
           TIMEZONE: ${{ inputs.timezone }}
           PLATFORMS: ${{ inputs.platforms }}
@@ -86,7 +91,13 @@ jobs:
           fi
           if [ "$ACTION" = "publish" ]; then
             ARGS+=("--video-dir" "$VIDEO_DIR" "--platforms" "$PLATFORMS" "--timezone" "$TIMEZONE")
-            if [ -n "$VIDEO_URL" ]; then
+            if [ -n "$VIDEO_BRANCH_PATH" ] && [ "$DRY_RUN" != "true" ]; then
+              git fetch --depth=1 origin media-staging
+              VIDEO_LOCAL="/tmp/$(basename "$VIDEO_BRANCH_PATH")"
+              git show "origin/media-staging:${VIDEO_BRANCH_PATH}" > "$VIDEO_LOCAL"
+              ls -lh "$VIDEO_LOCAL"
+              ARGS+=("--video-file" "$VIDEO_LOCAL")
+            elif [ -n "$VIDEO_URL" ]; then
               if [ "$DRY_RUN" != "true" ]; then
                 BASENAME="$(basename "${VIDEO_URL%%\?*}")"
                 case "$BASENAME" in
