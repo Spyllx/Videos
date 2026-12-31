@@ -117,9 +117,12 @@ Cada video debe separar los textos y hashtags por plataforma, **sin spoiler** en
 
 ---
 
-## 7. Cadencia y validación automática
+## 7. Cadencia, monetización y validación automática
 
-- **Cadencia:** **1 video al día** (máximo 2 separados por ≥ 10–12 h) durante las primeras semanas. No subir 4–5 videos el mismo día en un canal nuevo.
+- **Cadencia escalonada para monetizar sin bloqueo semilla:**
+  - **Arranque (semana 1):** **2 videos/día** (`09:00` y `20:00 VET`, separación ≥ 10–11 h).
+  - **Escala (desde semana 2):** **3 videos/día** (`08:00`, `14:00` y `20:00 VET`, separación ≥ 6 h). No subir 4–5 videos juntos el mismo minuto en un canal nuevo.
+- **Voz comercial segura (\$0/mes):** usa **Kokoro-82M (Apache-2.0)** vía `scripts/kokoro_tts.py` para escalar a volumen monetizable sin el tope de 10k caracteres ni la restricción no comercial del plan Free de ElevenLabs.
 - **Validar empaquetados antes de entregar o hacer commit:**
 
 ```bash

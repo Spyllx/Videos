@@ -248,6 +248,97 @@ class TestAutopilotSocial(unittest.TestCase):
         self.assertEqual(data["routing"]["buffer"], ["instagram", "facebook"])
         self.assertEqual(len(data["buffer"]), 2)
 
+    def test_parse_times_valid_and_gap_validation(self) -> None:
+        self.assertEqual(ap.parse_times("20:00:00,09:00:00"), ["09:00:00", "20:00:00"])
+        self.assertEqual(
+            ap.parse_times("14:00:00,20:00:00,08:00:00,08:00:00"),
+            ["08:00:00", "14:00:00", "20:00:00"],
+        )
+        with self.assertRaises(ValueError):
+            ap.parse_times("09:00:00,11:00:00")
+
+    def test_compute_batch_schedule_multi_slots(self) -> None:
+        dirs = [f"videos/v{i}" for i in range(1, 7)]
+        s2 = ap.compute_batch_schedule(dirs[:4], "2027-01-01", times=["09:00:00", "20:00:00"])
+        self.assertEqual(
+            [slot for _, slot in s2],
+            [
+                "2027-01-01T09:00:00",
+                "2027-01-01T20:00:00",
+                "2027-01-02T09:00:00",
+                "2027-01-02T20:00:00",
+            ],
+        )
+        s3 = ap.compute_batch_schedule(dirs, "2027-01-07", times=["08:00:00", "14:00:00", "20:00:00"])
+        self.assertEqual(
+            [slot for _, slot in s3],
+            [
+                "2027-01-07T08:00:00",
+                "2027-01-07T14:00:00",
+                "2027-01-07T20:00:00",
+                "2027-01-08T08:00:00",
+                "2027-01-08T14:00:00",
+                "2027-01-08T20:00:00",
+            ],
+        )
+
+    def test_compute_next_slots_skips_past_and_collisions(self) -> None:
+        import datetime as dt
+        from zoneinfo import ZoneInfo
+
+        tz = ZoneInfo("America/Caracas")
+        # Dec 31, 2026 at 09:45 VET -> 09:00 today is past; 18:00 today is booked (20:00 collides within 3h!)
+        now_local = dt.datetime(2026, 12, 31, 9, 45, tzinfo=tz)
+        existing = [
+            "2026-12-31T22:00:00.000Z",  # 2026-12-31 18:00 VET
+            "2027-01-01T22:00:00.000Z",  # 2027-01-01 18:00 VET
+            "2027-01-02T22:00:00.000Z",  # 2027-01-02 18:00 VET
+        ]
+        slots = ap.compute_next_slots(
+            count=3,
+            times=["09:00:00", "20:00:00"],
+            timezone_name="America/Caracas",
+            existing_due_ats=existing,
+            now_local=now_local,
+            min_lead_minutes=30,
+            min_gap_hours=3.0,
+        )
+        # Should pick open morning slots on Jan 1, Jan 2, Jan 3 (skipping Dec 31 09:00 past & Dec 31/Jan 1/Jan 2 20:00 colliding with 18:00!)
+        self.assertEqual(
+            slots,
+            [
+                "2027-01-01T09:00:00",
+                "2027-01-02T09:00:00",
+                "2027-01-03T09:00:00",
+            ],
+        )
+
+    def test_cli_dry_run_quota(self) -> None:
+        script = str(SCRIPTS_DIR / "autopilot_social.py")
+        res = subprocess.run(
+            [
+                sys.executable,
+                script,
+                "quota",
+                "--provider",
+                "auto",
+                "--times",
+                "09:00:00,20:00:00",
+                "--timezone",
+                "America/Caracas",
+                "--dry-run",
+            ],
+            cwd=REPO_ROOT,
+            capture_output=True,
+            text=True,
+            check=False,
+        )
+        self.assertEqual(res.returncode, 0, msg=res.stderr)
+        data = json.loads(res.stdout)
+        self.assertTrue(data["dryRun"])
+        self.assertEqual(data["buffer"]["minFreeSlots"], 4)
+        self.assertEqual(len(data["recommendedNextSlots"]), 4)
+
 
 if __name__ == "__main__":
     unittest.main()

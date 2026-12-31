@@ -14,6 +14,7 @@ on:
           - fix-youtube-published
           - sync-facebook-branding
           - analytics
+          - quota
       provider:
         description: "Enrutador (auto = $0 Zernio Free YT+TT + Buffer Free IG+FB)"
         required: false
@@ -39,6 +40,10 @@ on:
         description: "Fecha/hora local YYYY-MM-DDTHH:MM:SS (opcional, si se omite publica como borrador)"
         required: false
         default: ""
+      times:
+        description: "Horarios diarios separados por coma para quota (ej. 09:00:00,20:00:00)"
+        required: false
+        default: "09:00:00,20:00:00"
       timezone:
         description: "Zona horaria IANA"
         required: false
@@ -72,19 +77,24 @@ jobs:
         env:
           ZERNIO_API_KEY: ${{ secrets.ZERNIO_API_KEY }}
           BUFFER_API_KEY: ${{ secrets.BUFFER_API_KEY }}
+          ELEVEN_LABS_APIKEY: ${{ secrets.ELEVEN_LABS_APIKEY }}
           ACTION: ${{ inputs.action }}
           PROVIDER: ${{ inputs.provider }}
           VIDEO_DIR: ${{ inputs.video_dir }}
           VIDEO_URL: ${{ inputs.video_url }}
           VIDEO_BRANCH_PATH: ${{ inputs.video_branch_path }}
           SCHEDULED_FOR: ${{ inputs.scheduled_for }}
+          TIMES: ${{ inputs.times }}
           TIMEZONE: ${{ inputs.timezone }}
           PLATFORMS: ${{ inputs.platforms }}
           DRY_RUN: ${{ inputs.dry_run }}
         run: |
           ARGS=("$ACTION")
-          if [ "$ACTION" = "accounts" ] || [ "$ACTION" = "publish" ]; then
+          if [ "$ACTION" = "accounts" ] || [ "$ACTION" = "publish" ] || [ "$ACTION" = "quota" ]; then
             ARGS+=("--provider" "$PROVIDER")
+          fi
+          if [ "$ACTION" = "quota" ]; then
+            ARGS+=("--times" "$TIMES" "--timezone" "$TIMEZONE")
           fi
           if [ "$DRY_RUN" = "true" ]; then
             ARGS+=("--dry-run")

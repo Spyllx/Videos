@@ -14,6 +14,7 @@ Subcommands:
   - fix-youtube-published   Fix metadata on the 4 previously published YouTube Shorts
   - sync-facebook-branding    Update Facebook Page avatar, banner, and bio (Zernio)
   - analytics               Read account and post metrics from Zernio
+  - quota                   Inspect live Zernio/Buffer queue limits & ElevenLabs quota
 
 Uses only Python 3.12 standard library. Never prints ZERNIO_API_KEY or BUFFER_API_KEY.
 """
@@ -47,11 +48,18 @@ BASE_URL = "https://api.zernio.com/v2"
 BUFFER_GRAPHQL_URL = "https://api.buffer.com"
 BUFFER_UPLOAD_URL = "https://uploads.buffer.com/uploads"
 BUFFER_UPLOAD_FROM_URL = "https://uploads.buffer.com/uploads/url"
+ELEVENLABS_SUBSCRIPTION_URL = "https://api.elevenlabs.io/v1/user/subscription"
 
 DEFAULT_TIMEZONE = "America/Caracas"
 DEFAULT_PLATFORMS = ("youtube", "tiktok", "instagram", "facebook")
 ZERNIO_FREE_PLATFORMS = ("youtube", "tiktok")
 BUFFER_FREE_PLATFORMS = ("instagram", "facebook")
+BUFFER_FREE_MAX_SCHEDULED_PER_CHANNEL = 10
+DEFAULT_DAILY_SLOTS: dict[int, tuple[str, ...]] = {
+    1: ("18:00:00",),
+    2: ("09:00:00", "20:00:00"),
+    3: ("08:00:00", "14:00:00", "20:00:00"),
+}
 MAX_BUFFER_SINGLE_UPLOAD_BYTES = 100 * 1024 * 1024  # 100 MiB
 
 FACEBOOK_INTRO = (
@@ -378,6 +386,107 @@ def buffer_list_channels(api_key: str) -> tuple[str, dict[str, dict[str, Any]]]:
     return org_id, by_service
 
 
+def buffer_list_scheduled_posts(org_id: str, channel_id: str, api_key: str) -> list[dict[str, Any]]:
+    query = """query GetScheduledPosts($orgId: OrganizationId!, $channelIds: [ChannelId!]!) {
+      posts(
+        first: 20
+        input: {
+          organizationId: $orgId
+          filter: { status: [scheduled], channelIds: $channelIds }
+        }
+      ) {
+        edges {
+          node {
+            id
+            dueAt
+            status
+            channelId
+          }
+        }
+      }
+    }"""
+    resp = buffer_graphql(query, api_key, variables={"orgId": org_id, "channelIds": [channel_id]})
+    edges = (((resp.get("data") or {}).get("posts") or {}).get("edges")) or []
+    return [edge["node"] for edge in edges if isinstance(edge, dict) and isinstance(edge.get("node"), dict)]
+
+
+def buffer_get_queue_status(
+    api_key: str,
+    max_per_channel: int = BUFFER_FREE_MAX_SCHEDULED_PER_CHANNEL,
+    timezone_name: str = DEFAULT_TIMEZONE,
+) -> dict[str, Any]:
+    org_id, channels = buffer_list_channels(api_key)
+    tz = ZoneInfo(timezone_name)
+    channels_status: dict[str, dict[str, Any]] = {}
+    all_due_ats: set[str] = set()
+    free_counts: list[int] = []
+
+    for service, ch in channels.items():
+        nodes = buffer_list_scheduled_posts(org_id, ch["id"], api_key)
+        due_ats = sorted(str(n["dueAt"]) for n in nodes if n.get("dueAt"))
+        all_due_ats.update(due_ats)
+        count = len(nodes)
+        free = max(0, max_per_channel - count)
+        free_counts.append(free)
+        latest_utc = due_ats[-1] if due_ats else None
+        latest_local = None
+        if latest_utc:
+            parsed = dt.datetime.fromisoformat(latest_utc.replace("Z", "+00:00"))
+            latest_local = parsed.astimezone(tz).isoformat()
+        channels_status[service] = {
+            "id": ch["id"],
+            "name": ch["name"],
+            "type": ch["type"],
+            "isQueuePaused": ch["isQueuePaused"],
+            "scheduledCount": count,
+            "maxSlots": max_per_channel,
+            "freeSlots": free,
+            "scheduledDueAts": due_ats,
+            "latestDueAt": latest_utc,
+            "latestDueAtLocal": latest_local,
+        }
+
+    return {
+        "organizationId": org_id,
+        "maxSlotsPerChannel": max_per_channel,
+        "minFreeSlots": min(free_counts) if free_counts else 0,
+        "allScheduledDueAts": sorted(all_due_ats),
+        "channels": channels_status,
+    }
+
+
+def elevenlabs_get_quota(api_key: str) -> dict[str, Any]:
+    req = urllib.request.Request(
+        ELEVENLABS_SUBSCRIPTION_URL,
+        headers={"xi-api-key": api_key, "Accept": "application/json"},
+        method="GET",
+    )
+    try:
+        with urllib.request.urlopen(req, timeout=30) as resp:
+            data = json.loads(resp.read().decode("utf-8", errors="replace"))
+    except urllib.error.HTTPError as exc:
+        err_body = _redact(exc.read().decode("utf-8", errors="replace"), api_key)
+        raise ZernioError(f"GET elevenlabs subscription -> HTTP {exc.code}: {err_body}") from None
+    except urllib.error.URLError as exc:
+        raise ZernioError(
+            f"GET elevenlabs subscription -> Error de red: {_redact(str(exc.reason), api_key)}"
+        ) from None
+
+    tier = str(data.get("tier") or "unknown").lower()
+    char_count = int(data.get("character_count") or 0)
+    char_limit = int(data.get("character_limit") or 0)
+    remaining = max(0, char_limit - char_count)
+    return {
+        "tier": tier,
+        "characterCount": char_count,
+        "characterLimit": char_limit,
+        "remainingCharacters": remaining,
+        "estimatedVideosLeft": remaining // 850,
+        "commercialLicense": tier != "free" and tier != "unknown",
+        "nextResetUnix": data.get("next_character_count_reset_unix"),
+    }
+
+
 def buffer_upload_local_video(file_path: Path, org_id: str, api_key: str) -> str:
     if not file_path.is_file():
         raise FileNotFoundError(f"Archivo no encontrado: {file_path}")
@@ -699,18 +808,92 @@ def build_post_payload(
     return payload
 
 
+def parse_times(
+    raw: str | None,
+    fallback: str = "18:00:00",
+    min_gap_hours: float = 3.0,
+) -> list[str]:
+    text = (raw or "").strip()
+    items = [part.strip() for part in text.split(",") if part.strip()] if text else [fallback]
+    parsed_times: list[dt.time] = []
+    seen: set[dt.time] = set()
+    for item in items:
+        t_obj = dt.time.fromisoformat(item)
+        if t_obj not in seen:
+            seen.add(t_obj)
+            parsed_times.append(t_obj)
+    parsed_times.sort()
+    for i in range(1, len(parsed_times)):
+        prev_sec = parsed_times[i - 1].hour * 3600 + parsed_times[i - 1].minute * 60 + parsed_times[i - 1].second
+        curr_sec = parsed_times[i].hour * 3600 + parsed_times[i].minute * 60 + parsed_times[i].second
+        gap_h = (curr_sec - prev_sec) / 3600.0
+        if gap_h < min_gap_hours:
+            raise ValueError(
+                f"Los horarios {parsed_times[i - 1].isoformat()} y {parsed_times[i].isoformat()} "
+                f"están separados por {gap_h:.1f} h (mínimo recomendado: {min_gap_hours:.1f} h)."
+            )
+    return [t_obj.strftime("%H:%M:%S") for t_obj in parsed_times]
+
+
 def compute_batch_schedule(
     video_dirs: list[str],
     start_date: str,
     time_str: str = "18:00:00",
+    times: list[str] | None = None,
 ) -> list[tuple[str, str]]:
     base_date = dt.date.fromisoformat(start_date)
-    dt.time.fromisoformat(time_str)
+    slot_times = parse_times(",".join(times)) if times else parse_times(time_str)
+    per_day = len(slot_times)
     schedule: list[tuple[str, str]] = []
     for idx, vdir in enumerate(video_dirs):
-        day = base_date + dt.timedelta(days=idx)
-        schedule.append((vdir, f"{day.isoformat()}T{time_str}"))
+        day = base_date + dt.timedelta(days=idx // per_day)
+        slot_time = slot_times[idx % per_day]
+        schedule.append((vdir, f"{day.isoformat()}T{slot_time}"))
     return schedule
+
+
+def compute_next_slots(
+    count: int,
+    times: list[str],
+    timezone_name: str = DEFAULT_TIMEZONE,
+    existing_due_ats: list[str] | None = None,
+    now_local: dt.datetime | None = None,
+    min_lead_minutes: int = 30,
+    min_gap_hours: float = 3.0,
+) -> list[str]:
+    if count <= 0:
+        return []
+    tz = ZoneInfo(timezone_name)
+    validated_times = parse_times(",".join(times), min_gap_hours=min_gap_hours)
+    ref_now = now_local.astimezone(tz) if now_local is not None else dt.datetime.now(tz)
+    earliest = ref_now + dt.timedelta(minutes=min_lead_minutes)
+
+    booked: list[dt.datetime] = []
+    for raw_due in existing_due_ats or []:
+        if not raw_due:
+            continue
+        parsed = dt.datetime.fromisoformat(str(raw_due).strip().replace("Z", "+00:00"))
+        if parsed.tzinfo is None:
+            parsed = parsed.replace(tzinfo=tz)
+        booked.append(parsed.astimezone(tz))
+
+    min_gap_sec = min_gap_hours * 3600.0
+    chosen: list[str] = []
+    start_day = ref_now.date()
+    for day_offset in range(60):
+        day = start_day + dt.timedelta(days=day_offset)
+        for t_str in validated_times:
+            t_obj = dt.time.fromisoformat(t_str)
+            candidate = dt.datetime.combine(day, t_obj, tzinfo=tz)
+            if candidate < earliest:
+                continue
+            if any(abs((candidate - existing).total_seconds()) < min_gap_sec for existing in booked):
+                continue
+            booked.append(candidate)
+            chosen.append(candidate.replace(tzinfo=None).isoformat(timespec="seconds"))
+            if len(chosen) >= count:
+                return chosen
+    return chosen
 
 
 def build_youtube_fix_payloads(repo_root: Path = REPO_ROOT) -> list[dict[str, Any]]:
@@ -1032,7 +1215,8 @@ def cmd_publish(args: argparse.Namespace) -> int:
 
 def cmd_schedule_batch(args: argparse.Namespace) -> int:
     platforms = parse_platforms(args.platforms)
-    plan = compute_batch_schedule(args.video_dirs, args.start_date, args.time)
+    slot_times = parse_times(args.times, fallback=args.time) if args.times else parse_times(args.time)
+    plan = compute_batch_schedule(args.video_dirs, args.start_date, args.time, times=slot_times)
     z_cache = None
     b_cache = None
     if not args.dry_run:
@@ -1062,6 +1246,90 @@ def cmd_schedule_batch(args: argparse.Namespace) -> int:
             zernio_accounts_cache=z_cache,
             buffer_cache=b_cache,
         )
+    return 0
+
+
+def cmd_quota(args: argparse.Namespace) -> int:
+    provider = args.provider
+    slot_times = parse_times(args.times, fallback="09:00:00,20:00:00")
+    max_slots = max(1, int(args.max_slots))
+
+    if args.dry_run:
+        sample_next = compute_next_slots(
+            count=4,
+            times=slot_times,
+            timezone_name=args.timezone,
+        )
+        print(
+            json.dumps(
+                {
+                    "dryRun": True,
+                    "provider": provider,
+                    "timezone": args.timezone,
+                    "times": slot_times,
+                    "zernio": {"unlimitedPosts": True, "accounts": _placeholder_accounts(["youtube", "tiktok"])},
+                    "buffer": {
+                        "maxSlotsPerChannel": max_slots,
+                        "minFreeSlots": 4,
+                        "channels": {
+                            "instagram": {"scheduledCount": 6, "maxSlots": max_slots, "freeSlots": 4},
+                            "facebook": {"scheduledCount": 6, "maxSlots": max_slots, "freeSlots": 4},
+                        },
+                    },
+                    "recommendedNextSlots": sample_next,
+                    "elevenlabs": {
+                        "tier": "free",
+                        "remainingCharacters": 4900,
+                        "estimatedVideosLeft": 5,
+                        "commercialLicense": False,
+                    },
+                },
+                ensure_ascii=False,
+                indent=2,
+            )
+        )
+        return 0
+
+    z_key = get_api_key(required=(provider == "zernio"))
+    b_key = get_buffer_api_key(required=(provider == "buffer"))
+    if not z_key and not b_key:
+        print("ERROR: Falta ZERNIO_API_KEY o BUFFER_API_KEY.", file=sys.stderr)
+        return 2
+
+    out: dict[str, Any] = {
+        "timezone": args.timezone,
+        "times": slot_times,
+        "zernio": None,
+        "buffer": None,
+        "recommendedNextSlots": [],
+        "elevenlabs": None,
+    }
+
+    if provider in ("auto", "zernio") and z_key:
+        out["zernio"] = {"unlimitedPosts": True, "accounts": list_accounts(z_key)}
+
+    if provider in ("auto", "buffer") and b_key:
+        b_status = buffer_get_queue_status(
+            api_key=b_key,
+            max_per_channel=max_slots,
+            timezone_name=args.timezone,
+        )
+        out["buffer"] = b_status
+        out["recommendedNextSlots"] = compute_next_slots(
+            count=b_status["minFreeSlots"],
+            times=slot_times,
+            timezone_name=args.timezone,
+            existing_due_ats=b_status["allScheduledDueAts"],
+        )
+
+    el_key = os.environ.get("ELEVEN_LABS_APIKEY", "").strip()
+    if el_key:
+        try:
+            out["elevenlabs"] = elevenlabs_get_quota(el_key)
+        except ZernioError as exc:
+            out["elevenlabs"] = {"error": str(exc)}
+
+    print(json.dumps(out, ensure_ascii=False, indent=2))
     return 0
 
 
@@ -1222,15 +1490,27 @@ def build_parser() -> argparse.ArgumentParser:
     p_pub.add_argument("--dry-run", action="store_true")
     p_pub.set_defaults(func=cmd_publish)
 
-    p_batch = sub.add_parser("schedule-batch", help="Programa varios videos a 1 por día")
+    p_batch = sub.add_parser("schedule-batch", help="Programa varios videos a 1, 2 o 3 por día")
     p_batch.add_argument("--video-dirs", nargs="+", required=True)
     p_batch.add_argument("--start-date", required=True, help="YYYY-MM-DD")
     p_batch.add_argument("--time", default="18:00:00", help="HH:MM:SS")
+    p_batch.add_argument("--times", help="Horarios diarios separados por coma (ej. 09:00:00,20:00:00)")
     p_batch.add_argument("--timezone", default=DEFAULT_TIMEZONE)
     p_batch.add_argument("--platforms", default=",".join(DEFAULT_PLATFORMS))
     p_batch.add_argument("--provider", choices=("auto", "zernio", "buffer"), default="auto")
     p_batch.add_argument("--dry-run", action="store_true")
     p_batch.set_defaults(func=cmd_schedule_batch)
+
+    p_quota = sub.add_parser(
+        "quota",
+        help="Revisa capacidad en cola de Buffer Free, cuentas Zernio y créditos ElevenLabs",
+    )
+    p_quota.add_argument("--provider", choices=("auto", "zernio", "buffer"), default="auto")
+    p_quota.add_argument("--times", default="09:00:00,20:00:00", help="Horarios diarios separados por coma")
+    p_quota.add_argument("--timezone", default=DEFAULT_TIMEZONE)
+    p_quota.add_argument("--max-slots", type=int, default=BUFFER_FREE_MAX_SCHEDULED_PER_CHANNEL)
+    p_quota.add_argument("--dry-run", action="store_true")
+    p_quota.set_defaults(func=cmd_quota)
 
     p_fix = sub.add_parser(
         "fix-youtube-published",
