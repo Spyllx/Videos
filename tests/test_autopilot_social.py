@@ -743,6 +743,37 @@ class TestAutopilotSocial(unittest.TestCase):
             self.assertEqual(data["short_count"], 1)
             self.assertEqual(data["voice"], "femenina_humana")
 
+    def test_sfx_retention_chime_and_subliminal_mix(self) -> None:
+        import numpy as np
+        import sfx_retention as sr_mod
+
+        sr = 48000
+        chime = sr_mod.synth_samsung_latam_chime(sr=sr)
+        self.assertEqual(chime.ndim, 2)
+        self.assertEqual(chime.shape[1], 2)
+        self.assertTrue(np.all(np.isfinite(chime)))
+        self.assertAlmostEqual(float(np.max(np.abs(chime))), 1.0, places=3)
+
+        total_samples = sr * 4
+        ping_db = -18.0
+        buf = sr_mod.mix_subliminal_pings(total_samples, sr, [(0.25, ping_db), (2.20, -20.0)])
+        self.assertEqual(buf.shape, (total_samples, 2))
+        self.assertTrue(np.all(np.isfinite(buf)))
+
+        # Expected peak amplitude at first ping ~ 10^(-18/20) = 0.1259
+        expected_peak = 10.0 ** (ping_db / 20.0)
+        seg1 = buf[int(0.25 * sr) : int(0.65 * sr)]
+        self.assertAlmostEqual(float(np.max(np.abs(seg1))), expected_peak, places=3)
+
+        # Quiet zone between pings must be exact zero
+        quiet = buf[int(0.85 * sr) : int(2.10 * sr)]
+        self.assertEqual(float(np.max(np.abs(quiet))), 0.0)
+
+        # Second ping present and softer than first
+        seg2 = buf[int(2.20 * sr) : int(2.60 * sr)]
+        self.assertGreater(float(np.max(np.abs(seg2))), 0.05)
+        self.assertLess(float(np.max(np.abs(seg2))), float(np.max(np.abs(seg1))))
+
 
 if __name__ == "__main__":
     unittest.main()

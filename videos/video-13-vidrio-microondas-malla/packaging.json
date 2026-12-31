@@ -1,0 +1,57 @@
+{
+  "video_id": "video-13-vidrio-microondas-malla",
+  "category": "Física e ingeniería",
+  "title": "Por qué la puerta de tu microondas tiene esa rejilla llena de huecos",
+  "caption": "Detrás de ese vidrio hay mil vatios de microondas intentando salir, pero puedes ver tu comida perfectamente a través de miles de agujeros.",
+  "comment_question": "¿Tú también te quedas mirando girar la comida pegado al vidrio del microondas?",
+  "sources": [
+    "FDA 21 CFR 1030.10 & IEEE C95.1 — Microwave Oven Leakage Safety Standard (< 5 mW/cm²)",
+    "David M. Pozar — Microwave Engineering (2.45 GHz wavelength λ ≈ 12.24 cm)",
+    "IEC 60335-2-25 — Safety Requirements for Microwave Ovens (Door Attenuation & Shielding)"
+  ],
+  "hashtags": [
+    "#Fisica",
+    "#Ingenieria",
+    "#CienciaCotidiana",
+    "#DatosCuriosos",
+    "#AprendeRapido"
+  ],
+  "platforms": {
+    "youtube": {
+      "description": "Detrás de ese vidrio hay mil vatios de microondas intentando salir, pero puedes ver tu comida perfectamente a través de miles de agujeros.\n\n✈️ Envíale este misterio a ese amigo que pega la cara al vidrio y 🔔 suscríbete a Aprende Rápido para descubrir 2 misterios técnicos cada día.\n\n¿Tú también te quedas mirando girar la comida pegado al vidrio del microondas?\n\nFuentes:\n• FDA 21 CFR 1030.10 & IEEE C95.1 — Microwave Oven Leakage Safety Standard (< 5 mW/cm²)\n• David M. Pozar — Microwave Engineering (2.45 GHz wavelength λ ≈ 12.24 cm)\n• IEC 60335-2-25 — Safety Requirements for Microwave Ovens (Door Attenuation & Shielding)",
+      "hashtags": [
+        "#Shorts",
+        "#Fisica",
+        "#Ingenieria",
+        "#CienciaCotidiana",
+        "#AprendeRapido"
+      ]
+    },
+    "tiktok": {
+      "caption": "Detrás de ese vidrio hay mil vatios de microondas intentando salir, pero puedes ver tu comida perfectamente a través de miles de agujeros.\n\nEnvíaselo a ese amigo curioso.\n\n¿Tú también te quedas mirando girar la comida pegado al vidrio del microondas?",
+      "hashtags": [
+        "#Fisica",
+        "#Ingenieria",
+        "#CienciaCotidiana",
+        "#Curiosidades",
+        "#AprendeRapido"
+      ]
+    },
+    "instagram_facebook": {
+      "caption": "Detrás de ese vidrio hay mil vatios de microondas intentando salir, pero puedes ver tu comida perfectamente a través de miles de agujeros.\n\nEnvíaselo a ese amigo curioso.\n\n¿Tú también te quedas mirando girar la comida pegado al vidrio del microondas?",
+      "hashtags": [
+        "#Fisica",
+        "#Ingenieria",
+        "#SabiasQue",
+        "#DatosCuriosos",
+        "#AprendeRapido"
+      ]
+    }
+  },
+  "format": {
+    "aspect_ratio": "9:16",
+    "width": 1080,
+    "height": 1920,
+    "fps": 30
+  }
+}
