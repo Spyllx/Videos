@@ -27,8 +27,8 @@ export function mountScene3(container) {
           <line x1="-110" y1="142" x2="-110" y2="430" stroke="rgba(148,179,219,0.45)" stroke-width="4"/>
           <line x1="110" y1="142" x2="110" y2="430" stroke="rgba(148,179,219,0.45)" stroke-width="4"/>
           <rect x="-110" y="142" width="220" height="288" fill="rgba(255,59,92,0.06)"/>
-          <text x="0" y="178" text-anchor="middle" fill="#9bb0cb" font-family="JetBrains Mono, monospace" font-size="18">HUECO DIAGONAL</text>
-          <text x="0" y="204" text-anchor="middle" fill="#ff6b81" font-family="JetBrains Mono, monospace" font-size="19" font-weight="800">(1.41 × L)</text>
+          <text x="0" y="10" text-anchor="middle" fill="#9bb0cb" font-family="JetBrains Mono, monospace" font-size="18" font-weight="700">HUECO DIAGONAL</text>
+          <text x="0" y="36" text-anchor="middle" fill="#ff6b81" font-family="JetBrains Mono, monospace" font-size="19" font-weight="800">(1.41 × L)</text>
 
           <!-- Falling square lid (width = 1.00 * L = 190px vs 220px gap!) -->
           <g id="v8s3-lid" transform="translate(0, 60) rotate(0)">

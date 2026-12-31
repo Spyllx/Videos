@@ -20,6 +20,9 @@ export function mountScene5(container) {
         <g id="v7s5-tower" transform="translate(0,0)">
           <rect x="210" y="55" width="480" height="445" rx="22" fill="rgba(12,24,44,0.86)" stroke="#00e5ff" stroke-width="4.5"/>
           <line x1="210" y1="115" x2="690" y2="115" stroke="rgba(0,229,255,0.4)" stroke-width="4"/>
+          <!-- Hydraulic dampers (behind sphere) -->
+          <line x1="250" y1="455" x2="410" y2="365" stroke="#00e5ff" stroke-width="6" stroke-linecap="round"/>
+          <line x1="650" y1="455" x2="490" y2="365" stroke="#00e5ff" stroke-width="6" stroke-linecap="round"/>
           <!-- Huge suspended pendulum moving OPPOSITE phase -->
           <g id="v7s5-pend" transform="rotate(0, 450, 115)">
             <line x1="-58" y1="0" x2="-34" y2="230" stroke="#cdddf0" stroke-width="7" transform="translate(450,115)"/>
@@ -28,9 +31,6 @@ export function mountScene5(container) {
             <text x="450" y="340" text-anchor="middle" fill="#181204" font-family="JetBrains Mono, monospace" font-size="25" font-weight="900">660 t</text>
             <text x="450" y="370" text-anchor="middle" fill="#181204" font-family="JetBrains Mono, monospace" font-size="18" font-weight="800">ACERO</text>
           </g>
-          <!-- Hydraulic dampers -->
-          <line x1="250" y1="455" x2="375" y2="395" stroke="#00e5ff" stroke-width="6" stroke-linecap="round"/>
-          <line x1="650" y1="455" x2="525" y2="395" stroke="#00e5ff" stroke-width="6" stroke-linecap="round"/>
         </g>
 
         <!-- Opposite phase arrows -->

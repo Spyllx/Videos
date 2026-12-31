@@ -38,7 +38,7 @@ export function mountScene2(container) {
         <g id="v6s2-labels" opacity="0">
           <rect x="315" y="138" width="270" height="58" rx="14" fill="rgba(7,14,28,0.95)" stroke="#ff7a1a" stroke-width="2.5"/>
           <text x="450" y="176" text-anchor="middle" fill="#ffb070" font-family="JetBrains Mono, monospace" font-size="27" font-weight="800">100% HUECA</text>
-          <rect x="260" y="302" width="380" height="56" rx="14" fill="rgba(7,14,28,0.95)" stroke="#00e5ff" stroke-width="2"/>
+          <rect x="220" y="302" width="460" height="56" rx="14" fill="rgba(7,14,28,0.95)" stroke="#00e5ff" stroke-width="2"/>
           <text x="450" y="338" text-anchor="middle" fill="#e8f4ff" font-family="JetBrains Mono, monospace" font-size="24" font-weight="700">FIBRA DE VIDRIO · AISLANTE</text>
         </g>
       </svg>

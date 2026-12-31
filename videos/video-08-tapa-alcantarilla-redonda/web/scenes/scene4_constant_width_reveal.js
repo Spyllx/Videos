@@ -29,16 +29,17 @@ export function mountScene4(container) {
           <!-- Narrower inner lip -->
           <rect x="-103" y="148" width="24" height="18" fill="#22e58a"/>
           <rect x="79" y="148" width="24" height="18" fill="#22e58a"/>
-          <line x1="-103" y1="166" x2="-103" y2="390" stroke="rgba(148,179,219,0.42)" stroke-width="4"/>
-          <line x1="103" y1="166" x2="103" y2="390" stroke="rgba(148,179,219,0.42)" stroke-width="4"/>
+          <line x1="-103" y1="166" x2="-103" y2="322" stroke="rgba(148,179,219,0.42)" stroke-width="4"/>
+          <line x1="103" y1="166" x2="103" y2="322" stroke="rgba(148,179,219,0.42)" stroke-width="4"/>
           <!-- Round cover (diameter 206px > inner opening 158px) trying to tilt and ALWAYS catching -->
           <g id="v8s4-cover" transform="translate(0, 114) rotate(0)">
             <rect x="-103" y="-14" width="206" height="28" rx="6" fill="#22e58a" stroke="#e2fff2" stroke-width="3"/>
           </g>
-          <rect x="-148" y="246" width="296" height="72" rx="16" fill="rgba(8,28,22,0.96)" stroke="#22e58a" stroke-width="3"/>
-          <text x="0" y="290" text-anchor="middle" fill="#22e58a" font-family="JetBrains Mono, monospace" font-size="24" font-weight="900">SE TRABA SIEMPRE ✓</text>
+          <rect x="-148" y="226" width="296" height="68" rx="16" fill="rgba(8,28,22,0.96)" stroke="#22e58a" stroke-width="3"/>
+          <text x="0" y="269" text-anchor="middle" fill="#22e58a" font-family="JetBrains Mono, monospace" font-size="24" font-weight="900">SE TRABA SIEMPRE ✓</text>
         </g>
 
+        <rect x="135" y="582" width="630" height="54" rx="14" fill="rgba(7,14,28,0.96)" stroke="rgba(34,229,138,0.55)" stroke-width="2"/>
         <text x="450" y="618" text-anchor="middle" fill="#e8f4ff" font-family="JetBrains Mono, monospace" font-size="23" font-weight="700">DIÁMETRO TAPA &gt; BOCA DEL POZO EN 360°</text>
       </svg>
     </div>

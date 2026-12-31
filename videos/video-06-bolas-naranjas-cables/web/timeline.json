@@ -1,0 +1,767 @@
+{
+  "fps": 30,
+  "width": 1080,
+  "height": 1920,
+  "totalFrames": 1873,
+  "duration": 62.433,
+  "provider": "elevenlabs",
+  "voice": "ElevenLabs (custom)",
+  "scenes": {
+    "s1_start": 0.0,
+    "s1_end": 7.567,
+    "s2_start": 7.567,
+    "s2b_start": 13.265,
+    "s2_end": 19.847,
+    "s3_start": 19.847,
+    "s3_end": 33.869,
+    "s4_start": 33.869,
+    "s4_end": 46.676,
+    "s5_start": 46.676,
+    "s5b_start": 58.03,
+    "s5_end": 62.433
+  },
+  "markers": {
+    "t_bolas": 1.49,
+    "t_tension": 3.951,
+    "t_rayos": 10.829,
+    "t_huecas": 16.287,
+    "t_voltio": 19.119,
+    "t_viento": 22.327,
+    "t_mapa": 26.46,
+    "t_tormentas": 29.328,
+    "t_rios": 31.511,
+    "t_altura": 36.453,
+    "t_invisible": 40.83,
+    "t_quien": 45.172,
+    "t_pilotos": 47.152,
+    "t_guillotina": 51.692,
+    "t_senalizacion": 54.234,
+    "t_kilometro": 56.719,
+    "t_salvan": 59.613
+  },
+  "cues": {
+    "cue_01": {
+      "id": "cue_01",
+      "scene": 1,
+      "text": "¿Por qué cuelgan estas bolas naranjas gigantes de los cables de alta tensión, justo donde nadie puede alcanzarlas?",
+      "start": 0.35,
+      "end": 7.287,
+      "duration": 6.937,
+      "word_count": 18
+    },
+    "cue_02": {
+      "id": "cue_02",
+      "scene": 2,
+      "text": "Casi todos creen que guardan electricidad o que frenan los rayos antes de quemar una ciudad entera.",
+      "start": 7.707,
+      "end": 13.085,
+      "duration": 5.378,
+      "word_count": 17
+    },
+    "cue_03": {
+      "id": "cue_03",
+      "scene": 2,
+      "text": "Pero si las partes por la mitad, son simples esferas huecas de fibra de vidrio: no absorben ni un solo voltio.",
+      "start": 13.365,
+      "end": 19.587,
+      "duration": 6.222,
+      "word_count": 21
+    },
+    "cue_04": {
+      "id": "cue_04",
+      "scene": 3,
+      "text": "Otros juran que son contrapesos para que el viento no reviente la línea. Suena lógico… hasta que miras un mapa: faltan justo en las zonas con más tormentas y solo aparecen cruzando ríos, valles y autopistas.",
+      "start": 20.007,
+      "end": 33.609,
+      "duration": 13.602,
+      "word_count": 36
+    },
+    "cue_05": {
+      "id": "cue_05",
+      "scene": 4,
+      "text": "Y aquí viene lo inquietante: desde cien metros de altura, un cable gris sobre el asfalto o el agua se vuelve casi invisible. Si no protegen el cable del rayo ni del viento, ¿a quién están salvando?",
+      "start": 34.029,
+      "end": 46.296,
+      "duration": 12.267,
+      "word_count": 37
+    },
+    "cue_06": {
+      "id": "cue_06",
+      "scene": 5,
+      "text": "A los pilotos que vuelan bajo. Para helicópteros y avionetas, ese cable es una guillotina invisible; estas esferas de señalización aérea rompen el camuflaje a un kilómetro.",
+      "start": 46.836,
+      "end": 57.81,
+      "duration": 10.974,
+      "word_count": 27
+    },
+    "cue_07": {
+      "id": "cue_07",
+      "scene": 5,
+      "text": "No protegen el cable: salvan el cielo.",
+      "start": 58.15,
+      "end": 60.575,
+      "duration": 2.425,
+      "word_count": 7
+    }
+  },
+  "subtitles": [
+    {
+      "text": "¿POR QUÉ CUELGAN",
+      "segments": [
+        {
+          "text": "¿POR QUÉ CUELGAN",
+          "hl": null
+        }
+      ],
+      "accent": "default",
+      "start": 0.35,
+      "end": 1.176
+    },
+    {
+      "text": "ESTAS BOLAS NARANJAS",
+      "segments": [
+        {
+          "text": "ESTAS",
+          "hl": null
+        },
+        {
+          "text": "BOLAS NARANJAS",
+          "hl": "orange"
+        }
+      ],
+      "accent": "orange",
+      "start": 1.176,
+      "end": 2.279
+    },
+    {
+      "text": "GIGANTES",
+      "segments": [
+        {
+          "text": "GIGANTES",
+          "hl": "amber"
+        }
+      ],
+      "accent": "amber",
+      "start": 2.279,
+      "end": 2.941
+    },
+    {
+      "text": "DE LOS CABLES DE",
+      "segments": [
+        {
+          "text": "DE LOS CABLES DE",
+          "hl": null
+        }
+      ],
+      "accent": "default",
+      "start": 2.941,
+      "end": 3.707
+    },
+    {
+      "text": "ALTA TENSIÓN,",
+      "segments": [
+        {
+          "text": "ALTA TENSIÓN,",
+          "hl": "cyan"
+        }
+      ],
+      "accent": "cyan",
+      "start": 3.707,
+      "end": 4.497
+    },
+    {
+      "text": "JUSTO DONDE NADIE",
+      "segments": [
+        {
+          "text": "JUSTO DONDE NADIE",
+          "hl": null
+        }
+      ],
+      "accent": "default",
+      "start": 4.938,
+      "end": 6.134
+    },
+    {
+      "text": "PUEDE ALCANZARLAS?",
+      "segments": [
+        {
+          "text": "PUEDE ALCANZARLAS?",
+          "hl": "coral"
+        }
+      ],
+      "accent": "coral",
+      "start": 6.134,
+      "end": 7.354
+    },
+    {
+      "text": "CASI TODOS CREEN",
+      "segments": [
+        {
+          "text": "CASI TODOS CREEN",
+          "hl": null
+        }
+      ],
+      "accent": "default",
+      "start": 7.707,
+      "end": 8.67
+    },
+    {
+      "text": "QUE GUARDAN ELECTRICIDAD",
+      "segments": [
+        {
+          "text": "QUE",
+          "hl": null
+        },
+        {
+          "text": "GUARDAN",
+          "hl": "amber"
+        },
+        {
+          "text": "ELECTRICIDAD",
+          "hl": "cyan"
+        }
+      ],
+      "accent": "cyan",
+      "start": 8.67,
+      "end": 10.063
+    },
+    {
+      "text": "O QUE FRENAN LOS RAYOS",
+      "segments": [
+        {
+          "text": "O QUE",
+          "hl": null
+        },
+        {
+          "text": "FRENAN LOS RAYOS",
+          "hl": "coral"
+        }
+      ],
+      "accent": "coral",
+      "start": 10.063,
+      "end": 11.34
+    },
+    {
+      "text": "ANTES DE QUEMAR",
+      "segments": [
+        {
+          "text": "ANTES DE QUEMAR",
+          "hl": null
+        }
+      ],
+      "accent": "default",
+      "start": 11.34,
+      "end": 12.129
+    },
+    {
+      "text": "UNA CIUDAD ENTERA.",
+      "segments": [
+        {
+          "text": "UNA CIUDAD ENTERA.",
+          "hl": "coral"
+        }
+      ],
+      "accent": "coral",
+      "start": 12.129,
+      "end": 13.187
+    },
+    {
+      "text": "PERO SI LAS PARTES",
+      "segments": [
+        {
+          "text": "PERO SI LAS PARTES",
+          "hl": null
+        }
+      ],
+      "accent": "default",
+      "start": 13.365,
+      "end": 14.265
+    },
+    {
+      "text": "POR LA MITAD,",
+      "segments": [
+        {
+          "text": "POR LA MITAD,",
+          "hl": "cyan"
+        }
+      ],
+      "accent": "cyan",
+      "start": 14.265,
+      "end": 15.136
+    },
+    {
+      "text": "SON SIMPLES ESFERAS HUECAS",
+      "segments": [
+        {
+          "text": "SON SIMPLES",
+          "hl": null
+        },
+        {
+          "text": "ESFERAS HUECAS",
+          "hl": "orange"
+        }
+      ],
+      "accent": "orange",
+      "start": 15.136,
+      "end": 16.68
+    },
+    {
+      "text": "DE FIBRA DE VIDRIO:",
+      "segments": [
+        {
+          "text": "DE FIBRA DE VIDRIO:",
+          "hl": "cyan"
+        }
+      ],
+      "accent": "cyan",
+      "start": 16.68,
+      "end": 17.61
+    },
+    {
+      "text": "NO ABSORBEN",
+      "segments": [
+        {
+          "text": "NO ABSORBEN",
+          "hl": "coral"
+        }
+      ],
+      "accent": "coral",
+      "start": 17.947,
+      "end": 18.608
+    },
+    {
+      "text": "NI UN SOLO VOLTIO.",
+      "segments": [
+        {
+          "text": "NI UN SOLO VOLTIO.",
+          "hl": "coral"
+        }
+      ],
+      "accent": "coral",
+      "start": 18.608,
+      "end": 19.701
+    },
+    {
+      "text": "OTROS JURAN QUE",
+      "segments": [
+        {
+          "text": "OTROS JURAN QUE",
+          "hl": null
+        }
+      ],
+      "accent": "default",
+      "start": 20.007,
+      "end": 20.876
+    },
+    {
+      "text": "SON CONTRAPESOS",
+      "segments": [
+        {
+          "text": "SON",
+          "hl": null
+        },
+        {
+          "text": "CONTRAPESOS",
+          "hl": "amber"
+        }
+      ],
+      "accent": "amber",
+      "start": 20.876,
+      "end": 21.851
+    },
+    {
+      "text": "PARA EL VIENTO.",
+      "segments": [
+        {
+          "text": "PARA EL VIENTO.",
+          "hl": null
+        }
+      ],
+      "accent": "default",
+      "start": 21.851,
+      "end": 22.641
+    },
+    {
+      "text": "SUENA LÓGICO…",
+      "segments": [
+        {
+          "text": "SUENA LÓGICO…",
+          "hl": null
+        }
+      ],
+      "accent": "default",
+      "start": 24.301,
+      "end": 25.195
+    },
+    {
+      "text": "HASTA QUE MIRAS UN MAPA:",
+      "segments": [
+        {
+          "text": "HASTA QUE",
+          "hl": "coral"
+        },
+        {
+          "text": "MIRAS UN MAPA:",
+          "hl": "cyan"
+        }
+      ],
+      "accent": "cyan",
+      "start": 25.578,
+      "end": 26.832
+    },
+    {
+      "text": "FALTAN EN LAS ZONAS",
+      "segments": [
+        {
+          "text": "FALTAN EN LAS ZONAS",
+          "hl": null
+        }
+      ],
+      "accent": "default",
+      "start": 27.517,
+      "end": 28.898
+    },
+    {
+      "text": "CON MÁS TORMENTAS",
+      "segments": [
+        {
+          "text": "CON MÁS",
+          "hl": null
+        },
+        {
+          "text": "TORMENTAS",
+          "hl": "coral"
+        }
+      ],
+      "accent": "coral",
+      "start": 28.898,
+      "end": 30.048
+    },
+    {
+      "text": "Y SOLO APARECEN",
+      "segments": [
+        {
+          "text": "Y SOLO APARECEN",
+          "hl": "amber"
+        }
+      ],
+      "accent": "amber",
+      "start": 30.048,
+      "end": 30.988
+    },
+    {
+      "text": "CRUZANDO RÍOS, VALLES",
+      "segments": [
+        {
+          "text": "CRUZANDO",
+          "hl": null
+        },
+        {
+          "text": "RÍOS, VALLES",
+          "hl": "cyan"
+        }
+      ],
+      "accent": "cyan",
+      "start": 30.988,
+      "end": 32.718
+    },
+    {
+      "text": "Y AUTOPISTAS.",
+      "segments": [
+        {
+          "text": "Y AUTOPISTAS.",
+          "hl": "cyan"
+        }
+      ],
+      "accent": "cyan",
+      "start": 32.718,
+      "end": 33.694
+    },
+    {
+      "text": "Y AQUÍ VIENE LO INQUIETANTE:",
+      "segments": [
+        {
+          "text": "Y AQUÍ VIENE",
+          "hl": null
+        },
+        {
+          "text": "LO INQUIETANTE:",
+          "hl": "amber"
+        }
+      ],
+      "accent": "amber",
+      "start": 34.029,
+      "end": 35.443
+    },
+    {
+      "text": "DESDE 100 METROS",
+      "segments": [
+        {
+          "text": "DESDE",
+          "hl": null
+        },
+        {
+          "text": "100 METROS",
+          "hl": "cyan"
+        }
+      ],
+      "accent": "cyan",
+      "start": 35.803,
+      "end": 36.802
+    },
+    {
+      "text": "DE ALTURA,",
+      "segments": [
+        {
+          "text": "DE ALTURA,",
+          "hl": null
+        }
+      ],
+      "accent": "default",
+      "start": 36.802,
+      "end": 37.452
+    },
+    {
+      "text": "UN CABLE GRIS",
+      "segments": [
+        {
+          "text": "UN CABLE GRIS",
+          "hl": null
+        }
+      ],
+      "accent": "default",
+      "start": 37.452,
+      "end": 38.218
+    },
+    {
+      "text": "SOBRE EL ASFALTO",
+      "segments": [
+        {
+          "text": "SOBRE EL ASFALTO",
+          "hl": null
+        }
+      ],
+      "accent": "default",
+      "start": 38.218,
+      "end": 39.286
+    },
+    {
+      "text": "O EL AGUA",
+      "segments": [
+        {
+          "text": "O EL AGUA",
+          "hl": null
+        }
+      ],
+      "accent": "default",
+      "start": 39.286,
+      "end": 39.855
+    },
+    {
+      "text": "SE VUELVE CASI INVISIBLE.",
+      "segments": [
+        {
+          "text": "SE VUELVE CASI",
+          "hl": null
+        },
+        {
+          "text": "INVISIBLE.",
+          "hl": "coral"
+        }
+      ],
+      "accent": "coral",
+      "start": 39.855,
+      "end": 41.492
+    },
+    {
+      "text": "SI NO PROTEGEN EL CABLE",
+      "segments": [
+        {
+          "text": "SI NO PROTEGEN",
+          "hl": null
+        },
+        {
+          "text": "EL CABLE",
+          "hl": null
+        }
+      ],
+      "accent": "default",
+      "start": 42.27,
+      "end": 43.535
+    },
+    {
+      "text": "DEL RAYO NI DEL VIENTO,",
+      "segments": [
+        {
+          "text": "DEL RAYO NI DEL VIENTO,",
+          "hl": null
+        }
+      ],
+      "accent": "default",
+      "start": 43.535,
+      "end": 44.708
+    },
+    {
+      "text": "¿A QUIÉN ESTÁN SALVANDO?",
+      "segments": [
+        {
+          "text": "¿A QUIÉN",
+          "hl": "amber"
+        },
+        {
+          "text": "ESTÁN SALVANDO?",
+          "hl": "coral"
+        }
+      ],
+      "accent": "coral",
+      "start": 45.01,
+      "end": 46.404
+    },
+    {
+      "text": "A LOS PILOTOS QUE VUELAN BAJO.",
+      "segments": [
+        {
+          "text": "A LOS",
+          "hl": null
+        },
+        {
+          "text": "PILOTOS",
+          "hl": "emerald"
+        },
+        {
+          "text": "QUE VUELAN BAJO.",
+          "hl": null
+        }
+      ],
+      "accent": "emerald",
+      "start": 46.836,
+      "end": 48.441
+    },
+    {
+      "text": "PARA HELICÓPTEROS Y AVIONETAS,",
+      "segments": [
+        {
+          "text": "PARA",
+          "hl": null
+        },
+        {
+          "text": "HELICÓPTEROS",
+          "hl": "cyan"
+        },
+        {
+          "text": "Y AVIONETAS,",
+          "hl": "cyan"
+        }
+      ],
+      "accent": "cyan",
+      "start": 48.882,
+      "end": 50.751
+    },
+    {
+      "text": "ESE CABLE ES UNA",
+      "segments": [
+        {
+          "text": "ESE CABLE ES UNA",
+          "hl": null
+        }
+      ],
+      "accent": "default",
+      "start": 50.751,
+      "end": 51.692
+    },
+    {
+      "text": "GUILLOTINA INVISIBLE;",
+      "segments": [
+        {
+          "text": "GUILLOTINA INVISIBLE;",
+          "hl": "coral"
+        }
+      ],
+      "accent": "coral",
+      "start": 51.692,
+      "end": 52.818
+    },
+    {
+      "text": "ESTAS ESFERAS DE",
+      "segments": [
+        {
+          "text": "ESTAS ESFERAS DE",
+          "hl": null
+        }
+      ],
+      "accent": "default",
+      "start": 53.259,
+      "end": 54.234
+    },
+    {
+      "text": "SEÑALIZACIÓN AÉREA",
+      "segments": [
+        {
+          "text": "SEÑALIZACIÓN AÉREA",
+          "hl": "orange"
+        }
+      ],
+      "accent": "orange",
+      "start": 54.234,
+      "end": 55.337
+    },
+    {
+      "text": "ROMPEN EL CAMUFLAJE",
+      "segments": [
+        {
+          "text": "ROMPEN EL CAMUFLAJE",
+          "hl": "emerald"
+        }
+      ],
+      "accent": "emerald",
+      "start": 55.337,
+      "end": 56.498
+    },
+    {
+      "text": "A UN KILÓMETRO.",
+      "segments": [
+        {
+          "text": "A UN KILÓMETRO.",
+          "hl": "emerald"
+        }
+      ],
+      "accent": "emerald",
+      "start": 56.498,
+      "end": 57.497
+    },
+    {
+      "text": "NO PROTEGEN EL CABLE:",
+      "segments": [
+        {
+          "text": "NO PROTEGEN",
+          "hl": null
+        },
+        {
+          "text": "EL CABLE:",
+          "hl": "coral"
+        }
+      ],
+      "accent": "coral",
+      "start": 58.15,
+      "end": 59.613
+    },
+    {
+      "text": "SALVAN EL CIELO.",
+      "segments": [
+        {
+          "text": "SALVAN",
+          "hl": "emerald"
+        },
+        {
+          "text": "EL CIELO.",
+          "hl": "emerald"
+        }
+      ],
+      "accent": "emerald",
+      "start": 59.613,
+      "end": 60.705
+    }
+  ],
+  "model": "eleven_multilingual_v2",
+  "speed": 1.0
+}

@@ -21,12 +21,12 @@ export function mountScene3(container) {
         </g>
 
         <!-- Right: Stepped tower elevation -->
-        <g transform="translate(690,85)">
-          <rect x="-100" y="360" width="200" height="170" fill="rgba(0,229,255,0.12)" stroke="#00e5ff" stroke-width="3"/>
-          <rect x="-78" y="210" width="156" height="150" fill="rgba(0,229,255,0.16)" stroke="#00e5ff" stroke-width="3"/>
-          <rect x="-54" y="90" width="108" height="120" fill="rgba(0,229,255,0.20)" stroke="#00e5ff" stroke-width="3"/>
-          <line x1="0" y1="20" x2="0" y2="90" stroke="#22e58a" stroke-width="4"/>
-          <text x="0" y="575" text-anchor="middle" fill="#9bb0cb" font-family="JetBrains Mono, monospace" font-size="20" font-weight="700">FACHADA ESCALONADA</text>
+        <g transform="translate(690,18)">
+          <text x="0" y="28" text-anchor="middle" fill="#9bb0cb" font-family="JetBrains Mono, monospace" font-size="19" font-weight="700">FACHADA ESCALONADA</text>
+          <rect x="-92" y="330" width="184" height="145" fill="rgba(0,229,255,0.12)" stroke="#00e5ff" stroke-width="3"/>
+          <rect x="-72" y="205" width="144" height="125" fill="rgba(0,229,255,0.16)" stroke="#00e5ff" stroke-width="3"/>
+          <rect x="-50" y="102" width="100" height="103" fill="rgba(0,229,255,0.20)" stroke="#00e5ff" stroke-width="3"/>
+          <line x1="0" y1="48" x2="0" y2="102" stroke="#22e58a" stroke-width="4"/>
         </g>
 
         <!-- Term badge appearing at end of explanation -->

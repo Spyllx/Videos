@@ -1,0 +1,451 @@
+{
+  "fps": 30,
+  "width": 1080,
+  "height": 1920,
+  "totalFrames": 1303,
+  "duration": 43.433,
+  "provider": "elevenlabs",
+  "voice": "ElevenLabs (custom)",
+  "scenes": {
+    "s1_start": 0.0,
+    "s1_end": 8.025,
+    "s2_start": 8.025,
+    "s2_end": 19.458,
+    "s3_start": 19.458,
+    "s3_end": 32.161,
+    "s4_start": 32.161,
+    "s4_end": 43.433
+  },
+  "markers": {
+    "t_kilos": 2.428,
+    "t_forma": 7.397,
+    "t_rodarlas": 10.637,
+    "t_cuadrada": 14.665,
+    "t_barata": 15.85,
+    "t_diagonal": 22.905,
+    "t_cuarenta": 23.659,
+    "t_caiga": 27.583,
+    "t_evitas": 30.126,
+    "t_circulo": 32.668,
+    "t_angulo": 35.675,
+    "t_imposible": 37.973
+  },
+  "cues": {
+    "cue_01": {
+      "id": "cue_01",
+      "scene": 1,
+      "text": "Cada tapa de alcantarilla pesa más de cincuenta kilos de hierro… y casi todas en el mundo tienen exactamente la misma forma.",
+      "start": 0.35,
+      "end": 7.785,
+      "duration": 7.435,
+      "word_count": 22
+    },
+    "cue_02": {
+      "id": "cue_02",
+      "scene": 2,
+      "text": "Muchos creen que son redondas solo para rodarlas o porque el tubo abajo es circular. Pero una tapa cuadrada sería más barata de fabricar y más fácil de encajar en el asfalto.",
+      "start": 8.165,
+      "end": 19.218,
+      "duration": 11.053,
+      "word_count": 32
+    },
+    "cue_03": {
+      "id": "cue_03",
+      "scene": 3,
+      "text": "El problema aparece al levantarla: en un cuadrado, la diagonal mide cuarenta por ciento más que el borde. Basta girarla mal para que caiga directo al fondo del pozo. ¿Cómo evitas que eso pase jamás?",
+      "start": 19.618,
+      "end": 31.821,
+      "duration": 12.203,
+      "word_count": 35
+    },
+    "cue_04": {
+      "id": "cue_04",
+      "scene": 4,
+      "text": "Con un círculo. Mide exactamente lo mismo en cualquier ángulo que lo gires: es físicamente imposible que una tapa redonda caiga dentro de su propio agujero.",
+      "start": 32.321,
+      "end": 41.572,
+      "duration": 9.251,
+      "word_count": 26
+    }
+  },
+  "subtitles": [
+    {
+      "text": "CADA TAPA DE ALCANTARILLA",
+      "segments": [
+        {
+          "text": "CADA TAPA DE",
+          "hl": null
+        },
+        {
+          "text": "ALCANTARILLA",
+          "hl": "cyan"
+        }
+      ],
+      "accent": "cyan",
+      "start": 0.35,
+      "end": 1.812
+    },
+    {
+      "text": "PESA MÁS DE 50 KILOS",
+      "segments": [
+        {
+          "text": "PESA MÁS DE",
+          "hl": null
+        },
+        {
+          "text": "50 KILOS",
+          "hl": "amber"
+        }
+      ],
+      "accent": "amber",
+      "start": 1.812,
+      "end": 3.345
+    },
+    {
+      "text": "DE HIERRO…",
+      "segments": [
+        {
+          "text": "DE HIERRO…",
+          "hl": null
+        }
+      ],
+      "accent": "default",
+      "start": 3.345,
+      "end": 3.809
+    },
+    {
+      "text": "Y CASI TODAS",
+      "segments": [
+        {
+          "text": "Y CASI TODAS",
+          "hl": null
+        }
+      ],
+      "accent": "default",
+      "start": 4.366,
+      "end": 5.144
+    },
+    {
+      "text": "TIENEN EXACTAMENTE",
+      "segments": [
+        {
+          "text": "TIENEN EXACTAMENTE",
+          "hl": null
+        }
+      ],
+      "accent": "default",
+      "start": 5.818,
+      "end": 6.932
+    },
+    {
+      "text": "LA MISMA FORMA.",
+      "segments": [
+        {
+          "text": "LA MISMA FORMA.",
+          "hl": "cyan"
+        }
+      ],
+      "accent": "cyan",
+      "start": 6.932,
+      "end": 7.908
+    },
+    {
+      "text": "MUCHOS CREEN QUE",
+      "segments": [
+        {
+          "text": "MUCHOS CREEN QUE",
+          "hl": null
+        }
+      ],
+      "accent": "default",
+      "start": 8.165,
+      "end": 9.093
+    },
+    {
+      "text": "ES PARA RODARLAS",
+      "segments": [
+        {
+          "text": "ES PARA",
+          "hl": null
+        },
+        {
+          "text": "RODARLAS",
+          "hl": "amber"
+        }
+      ],
+      "accent": "amber",
+      "start": 9.093,
+      "end": 11.484
+    },
+    {
+      "text": "O POR EL TUBO.",
+      "segments": [
+        {
+          "text": "O POR EL TUBO.",
+          "hl": null
+        }
+      ],
+      "accent": "default",
+      "start": 11.484,
+      "end": 12.425
+    },
+    {
+      "text": "PERO UNA CUADRADA",
+      "segments": [
+        {
+          "text": "PERO UNA",
+          "hl": null
+        },
+        {
+          "text": "CUADRADA",
+          "hl": "coral"
+        }
+      ],
+      "accent": "coral",
+      "start": 13.946,
+      "end": 15.258
+    },
+    {
+      "text": "SERÍA MÁS BARATA",
+      "segments": [
+        {
+          "text": "SERÍA MÁS BARATA",
+          "hl": "emerald"
+        }
+      ],
+      "accent": "emerald",
+      "start": 15.258,
+      "end": 16.163
+    },
+    {
+      "text": "Y MÁS FÁCIL",
+      "segments": [
+        {
+          "text": "Y MÁS FÁCIL",
+          "hl": null
+        }
+      ],
+      "accent": "default",
+      "start": 16.976,
+      "end": 17.87
+    },
+    {
+      "text": "DE ENCAJAR.",
+      "segments": [
+        {
+          "text": "DE ENCAJAR.",
+          "hl": "cyan"
+        }
+      ],
+      "accent": "cyan",
+      "start": 17.87,
+      "end": 19.333
+    },
+    {
+      "text": "EL PROBLEMA APARECE",
+      "segments": [
+        {
+          "text": "EL PROBLEMA",
+          "hl": "coral"
+        },
+        {
+          "text": "APARECE",
+          "hl": null
+        }
+      ],
+      "accent": "coral",
+      "start": 19.618,
+      "end": 20.757
+    },
+    {
+      "text": "AL LEVANTARLA:",
+      "segments": [
+        {
+          "text": "AL LEVANTARLA:",
+          "hl": "amber"
+        }
+      ],
+      "accent": "amber",
+      "start": 20.757,
+      "end": 21.488
+    },
+    {
+      "text": "LA DIAGONAL MIDE",
+      "segments": [
+        {
+          "text": "LA",
+          "hl": null
+        },
+        {
+          "text": "DIAGONAL",
+          "hl": "coral"
+        },
+        {
+          "text": "MIDE",
+          "hl": null
+        }
+      ],
+      "accent": "coral",
+      "start": 22.754,
+      "end": 23.659
+    },
+    {
+      "text": "40% MÁS QUE EL BORDE.",
+      "segments": [
+        {
+          "text": "40% MÁS",
+          "hl": "coral"
+        },
+        {
+          "text": "QUE EL BORDE.",
+          "hl": null
+        }
+      ],
+      "accent": "coral",
+      "start": 23.659,
+      "end": 25.587
+    },
+    {
+      "text": "BASTA GIRARLA MAL",
+      "segments": [
+        {
+          "text": "BASTA GIRARLA MAL",
+          "hl": "amber"
+        }
+      ],
+      "accent": "amber",
+      "start": 26.097,
+      "end": 27.224
+    },
+    {
+      "text": "PARA QUE CAIGA AL POZO.",
+      "segments": [
+        {
+          "text": "PARA QUE",
+          "hl": null
+        },
+        {
+          "text": "CAIGA AL POZO.",
+          "hl": "coral"
+        }
+      ],
+      "accent": "coral",
+      "start": 27.224,
+      "end": 29.348
+    },
+    {
+      "text": "¿CÓMO EVITAS",
+      "segments": [
+        {
+          "text": "¿CÓMO EVITAS",
+          "hl": "amber"
+        }
+      ],
+      "accent": "amber",
+      "start": 29.859,
+      "end": 30.625
+    },
+    {
+      "text": "QUE PASE JAMÁS?",
+      "segments": [
+        {
+          "text": "QUE PASE JAMÁS?",
+          "hl": "coral"
+        }
+      ],
+      "accent": "coral",
+      "start": 30.625,
+      "end": 31.915
+    },
+    {
+      "text": "CON UN CÍRCULO.",
+      "segments": [
+        {
+          "text": "CON UN",
+          "hl": null
+        },
+        {
+          "text": "CÍRCULO.",
+          "hl": "emerald"
+        }
+      ],
+      "accent": "emerald",
+      "start": 32.321,
+      "end": 33.236
+    },
+    {
+      "text": "MIDE LO MISMO",
+      "segments": [
+        {
+          "text": "MIDE LO MISMO",
+          "hl": "cyan"
+        }
+      ],
+      "accent": "cyan",
+      "start": 33.631,
+      "end": 35.129
+    },
+    {
+      "text": "EN CUALQUIER ÁNGULO:",
+      "segments": [
+        {
+          "text": "EN",
+          "hl": null
+        },
+        {
+          "text": "CUALQUIER ÁNGULO:",
+          "hl": "cyan"
+        }
+      ],
+      "accent": "cyan",
+      "start": 35.129,
+      "end": 35.988
+    },
+    {
+      "text": "ES FÍSICAMENTE",
+      "segments": [
+        {
+          "text": "ES FÍSICAMENTE",
+          "hl": null
+        }
+      ],
+      "accent": "default",
+      "start": 37.114,
+      "end": 37.973
+    },
+    {
+      "text": "IMPOSIBLE QUE CAIGA",
+      "segments": [
+        {
+          "text": "IMPOSIBLE",
+          "hl": "emerald"
+        },
+        {
+          "text": "QUE CAIGA",
+          "hl": null
+        }
+      ],
+      "accent": "emerald",
+      "start": 37.973,
+      "end": 40.051
+    },
+    {
+      "text": "DENTRO DE SU AGUJERO.",
+      "segments": [
+        {
+          "text": "DENTRO DE SU",
+          "hl": null
+        },
+        {
+          "text": "AGUJERO.",
+          "hl": "emerald"
+        }
+      ],
+      "accent": "emerald",
+      "start": 40.051,
+      "end": 41.678
+    }
+  ],
+  "model": "eleven_multilingual_v2",
+  "speed": 1.0
+}

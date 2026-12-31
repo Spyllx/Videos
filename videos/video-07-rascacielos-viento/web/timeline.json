@@ -1,0 +1,655 @@
+{
+  "fps": 30,
+  "width": 1080,
+  "height": 1920,
+  "totalFrames": 1796,
+  "duration": 59.867,
+  "provider": "elevenlabs",
+  "voice": "ElevenLabs (custom)",
+  "scenes": {
+    "s1_start": 0.0,
+    "s1_end": 8.535,
+    "s2_start": 8.535,
+    "s2_end": 20.703,
+    "s3_start": 20.703,
+    "s3_end": 31.381,
+    "s4_start": 31.381,
+    "s4_end": 44.976,
+    "s5_start": 44.976,
+    "s5b_start": 53.939,
+    "s5_end": 59.867
+  },
+  "markers": {
+    "t_huracan": 6.294,
+    "t_parte": 7.258,
+    "t_flexible": 9.465,
+    "t_aguanta_1": 12.309,
+    "t_remolinos": 16.593,
+    "t_sacuden": 17.859,
+    "t_recortan": 22.178,
+    "t_vortices": 30.432,
+    "t_tifon": 34.155,
+    "t_metro": 37.255,
+    "t_frenas": 42.015,
+    "t_bola": 45.811,
+    "t_pendulo": 51.14,
+    "t_cancela": 52.731,
+    "t_amortiguador": 55.906
+  },
+  "cues": {
+    "cue_01": {
+      "id": "cue_01",
+      "scene": 1,
+      "text": "Si construyes un rascacielos de quinientos metros totalmente rígido de acero y concreto, el primer huracán fuerte lo parte por la mitad.",
+      "start": 0.35,
+      "end": 8.275,
+      "duration": 7.925,
+      "word_count": 22
+    },
+    "cue_02": {
+      "id": "cue_02",
+      "scene": 2,
+      "text": "Así que lo haces flexible para que se doble con el viento. Ahora sí aguanta… hasta que el aire choca contra una esquina cuadrada y crea remolinos alternos que sacuden la torre como una cuerda de guitarra.",
+      "start": 8.675,
+      "end": 20.463,
+      "duration": 11.789,
+      "word_count": 37
+    },
+    "cue_03": {
+      "id": "cue_03",
+      "scene": 3,
+      "text": "Entonces los ingenieros recortan las esquinas y escalonan la fachada para romper el flujo del aire. Ese golpeteo rítmico que tumba torres se llama desprendimiento de vórtices.",
+      "start": 20.863,
+      "end": 31.121,
+      "duration": 10.258,
+      "word_count": 27
+    },
+    "cue_04": {
+      "id": "cue_04",
+      "scene": 4,
+      "text": "Ahora sí aguanta… hasta que llega un tifón real y los pisos de arriba se balancean más de un metro de lado a lado, mareando a todos adentro. Entonces, ¿cómo frenas un edificio entero sin amarrarlo al suelo?",
+      "start": 31.541,
+      "end": 44.616,
+      "duration": 13.075,
+      "word_count": 38
+    },
+    "cue_05": {
+      "id": "cue_05",
+      "scene": 5,
+      "text": "Colgando una bola de acero de seiscientas toneladas en la cima. Cuando el viento empuja la torre, el péndulo se mueve al revés y cancela el golpe.",
+      "start": 45.136,
+      "end": 53.739,
+      "duration": 8.603,
+      "word_count": 27
+    },
+    "cue_06": {
+      "id": "cue_06",
+      "scene": 5,
+      "text": "Ese contrapeso gigante es un amortiguador de masa sintonizada.",
+      "start": 54.059,
+      "end": 57.993,
+      "duration": 3.935,
+      "word_count": 9
+    }
+  },
+  "subtitles": [
+    {
+      "text": "SI CONSTRUYES UN",
+      "segments": [
+        {
+          "text": "SI CONSTRUYES UN",
+          "hl": null
+        }
+      ],
+      "accent": "default",
+      "start": 0.35,
+      "end": 1.348
+    },
+    {
+      "text": "RASCACIELOS DE 500 m",
+      "segments": [
+        {
+          "text": "RASCACIELOS DE",
+          "hl": "cyan"
+        },
+        {
+          "text": "500 m",
+          "hl": "cyan"
+        }
+      ],
+      "accent": "cyan",
+      "start": 1.348,
+      "end": 3.125
+    },
+    {
+      "text": "TOTALMENTE RÍGIDO",
+      "segments": [
+        {
+          "text": "TOTALMENTE RÍGIDO",
+          "hl": "amber"
+        }
+      ],
+      "accent": "amber",
+      "start": 3.125,
+      "end": 4.228
+    },
+    {
+      "text": "DE ACERO Y CONCRETO,",
+      "segments": [
+        {
+          "text": "DE ACERO Y CONCRETO,",
+          "hl": null
+        }
+      ],
+      "accent": "default",
+      "start": 4.228,
+      "end": 5.412
+    },
+    {
+      "text": "EL PRIMER HURACÁN FUERTE",
+      "segments": [
+        {
+          "text": "EL PRIMER",
+          "hl": null
+        },
+        {
+          "text": "HURACÁN FUERTE",
+          "hl": "coral"
+        }
+      ],
+      "accent": "coral",
+      "start": 5.807,
+      "end": 7.13
+    },
+    {
+      "text": "LO PARTE POR LA MITAD.",
+      "segments": [
+        {
+          "text": "LO PARTE",
+          "hl": "coral"
+        },
+        {
+          "text": "POR LA MITAD.",
+          "hl": "coral"
+        }
+      ],
+      "accent": "coral",
+      "start": 7.13,
+      "end": 8.396
+    },
+    {
+      "text": "ASÍ QUE LO HACES FLEXIBLE",
+      "segments": [
+        {
+          "text": "ASÍ QUE LO HACES",
+          "hl": null
+        },
+        {
+          "text": "FLEXIBLE",
+          "hl": "emerald"
+        }
+      ],
+      "accent": "emerald",
+      "start": 8.675,
+      "end": 10.033
+    },
+    {
+      "text": "PARA QUE SE DOBLE.",
+      "segments": [
+        {
+          "text": "PARA QUE SE DOBLE.",
+          "hl": null
+        }
+      ],
+      "accent": "default",
+      "start": 10.033,
+      "end": 10.765
+    },
+    {
+      "text": "AHORA SÍ AGUANTA…",
+      "segments": [
+        {
+          "text": "AHORA SÍ",
+          "hl": "emerald"
+        },
+        {
+          "text": "AGUANTA…",
+          "hl": "emerald"
+        }
+      ],
+      "accent": "emerald",
+      "start": 11.74,
+      "end": 12.831
+    },
+    {
+      "text": "HASTA QUE EL AIRE CHOCA",
+      "segments": [
+        {
+          "text": "HASTA QUE",
+          "hl": "coral"
+        },
+        {
+          "text": "EL AIRE CHOCA",
+          "hl": null
+        }
+      ],
+      "accent": "coral",
+      "start": 13.273,
+      "end": 14.538
+    },
+    {
+      "text": "CONTRA UNA ESQUINA CUADRADA",
+      "segments": [
+        {
+          "text": "CONTRA UNA",
+          "hl": null
+        },
+        {
+          "text": "ESQUINA CUADRADA",
+          "hl": "amber"
+        }
+      ],
+      "accent": "amber",
+      "start": 14.538,
+      "end": 16.117
+    },
+    {
+      "text": "Y CREA REMOLINOS ALTERNOS",
+      "segments": [
+        {
+          "text": "Y CREA",
+          "hl": null
+        },
+        {
+          "text": "REMOLINOS ALTERNOS",
+          "hl": "cyan"
+        }
+      ],
+      "accent": "cyan",
+      "start": 16.117,
+      "end": 17.731
+    },
+    {
+      "text": "QUE SACUDEN LA TORRE",
+      "segments": [
+        {
+          "text": "QUE SACUDEN LA TORRE",
+          "hl": "coral"
+        }
+      ],
+      "accent": "coral",
+      "start": 17.731,
+      "end": 18.834
+    },
+    {
+      "text": "COMO UNA CUERDA.",
+      "segments": [
+        {
+          "text": "COMO UNA CUERDA.",
+          "hl": "amber"
+        }
+      ],
+      "accent": "amber",
+      "start": 18.834,
+      "end": 20.576
+    },
+    {
+      "text": "ENTONCES RECORTAN LAS ESQUINAS",
+      "segments": [
+        {
+          "text": "ENTONCES RECORTAN",
+          "hl": null
+        },
+        {
+          "text": "LAS ESQUINAS",
+          "hl": "cyan"
+        }
+      ],
+      "accent": "cyan",
+      "start": 20.863,
+      "end": 23.397
+    },
+    {
+      "text": "Y ESCALONAN LA FACHADA",
+      "segments": [
+        {
+          "text": "Y ESCALONAN",
+          "hl": "emerald"
+        },
+        {
+          "text": "LA FACHADA",
+          "hl": null
+        }
+      ],
+      "accent": "emerald",
+      "start": 23.397,
+      "end": 24.627
+    },
+    {
+      "text": "PARA ROMPER EL FLUJO.",
+      "segments": [
+        {
+          "text": "PARA ROMPER EL FLUJO.",
+          "hl": "cyan"
+        }
+      ],
+      "accent": "cyan",
+      "start": 24.627,
+      "end": 25.591
+    },
+    {
+      "text": "ESE GOLPETEO RÍTMICO",
+      "segments": [
+        {
+          "text": "ESE GOLPETEO RÍTMICO",
+          "hl": "amber"
+        }
+      ],
+      "accent": "amber",
+      "start": 26.694,
+      "end": 27.948
+    },
+    {
+      "text": "SE LLAMA",
+      "segments": [
+        {
+          "text": "SE LLAMA",
+          "hl": null
+        }
+      ],
+      "accent": "default",
+      "start": 29.062,
+      "end": 29.538
+    },
+    {
+      "text": "DESPRENDIMIENTO",
+      "segments": [
+        {
+          "text": "DESPRENDIMIENTO",
+          "hl": "cyan"
+        }
+      ],
+      "accent": "cyan",
+      "start": 29.538,
+      "end": 30.34
+    },
+    {
+      "text": "DE VÓRTICES.",
+      "segments": [
+        {
+          "text": "DE VÓRTICES.",
+          "hl": "cyan"
+        }
+      ],
+      "accent": "cyan",
+      "start": 30.34,
+      "end": 31.199
+    },
+    {
+      "text": "AHORA SÍ AGUANTA…",
+      "segments": [
+        {
+          "text": "AHORA SÍ",
+          "hl": "emerald"
+        },
+        {
+          "text": "AGUANTA…",
+          "hl": "emerald"
+        }
+      ],
+      "accent": "emerald",
+      "start": 31.541,
+      "end": 32.634
+    },
+    {
+      "text": "HASTA QUE LLEGA UN TIFÓN REAL",
+      "segments": [
+        {
+          "text": "HASTA QUE LLEGA",
+          "hl": "coral"
+        },
+        {
+          "text": "UN TIFÓN REAL",
+          "hl": "coral"
+        }
+      ],
+      "accent": "coral",
+      "start": 33.145,
+      "end": 34.944
+    },
+    {
+      "text": "Y LOS PISOS DE ARRIBA",
+      "segments": [
+        {
+          "text": "Y LOS PISOS DE ARRIBA",
+          "hl": null
+        }
+      ],
+      "accent": "default",
+      "start": 34.944,
+      "end": 36.071
+    },
+    {
+      "text": "SE BALANCEAN MÁS DE 1 m,",
+      "segments": [
+        {
+          "text": "SE BALANCEAN",
+          "hl": "amber"
+        },
+        {
+          "text": "MÁS DE 1 m,",
+          "hl": "coral"
+        }
+      ],
+      "accent": "coral",
+      "start": 36.071,
+      "end": 37.58
+    },
+    {
+      "text": "MAREANDO A TODOS.",
+      "segments": [
+        {
+          "text": "MAREANDO A TODOS.",
+          "hl": null
+        }
+      ],
+      "accent": "default",
+      "start": 38.892,
+      "end": 39.809
+    },
+    {
+      "text": "ENTONCES, ¿CÓMO FRENAS",
+      "segments": [
+        {
+          "text": "ENTONCES, ¿CÓMO",
+          "hl": "amber"
+        },
+        {
+          "text": "FRENAS",
+          "hl": "coral"
+        }
+      ],
+      "accent": "coral",
+      "start": 40.889,
+      "end": 42.41
+    },
+    {
+      "text": "UN EDIFICIO ENTERO",
+      "segments": [
+        {
+          "text": "UN EDIFICIO ENTERO",
+          "hl": null
+        }
+      ],
+      "accent": "default",
+      "start": 42.41,
+      "end": 43.408
+    },
+    {
+      "text": "SIN AMARRARLO AL SUELO?",
+      "segments": [
+        {
+          "text": "SIN AMARRARLO",
+          "hl": "cyan"
+        },
+        {
+          "text": "AL SUELO?",
+          "hl": "cyan"
+        }
+      ],
+      "accent": "cyan",
+      "start": 43.408,
+      "end": 44.744
+    },
+    {
+      "text": "COLGANDO UNA BOLA DE ACERO",
+      "segments": [
+        {
+          "text": "COLGANDO UNA",
+          "hl": null
+        },
+        {
+          "text": "BOLA DE ACERO",
+          "hl": "amber"
+        }
+      ],
+      "accent": "amber",
+      "start": 45.136,
+      "end": 46.589
+    },
+    {
+      "text": "DE 600 TONELADAS",
+      "segments": [
+        {
+          "text": "DE",
+          "hl": null
+        },
+        {
+          "text": "600 TONELADAS",
+          "hl": "amber"
+        }
+      ],
+      "accent": "amber",
+      "start": 46.589,
+      "end": 47.936
+    },
+    {
+      "text": "EN LA CIMA.",
+      "segments": [
+        {
+          "text": "EN LA CIMA.",
+          "hl": "cyan"
+        }
+      ],
+      "accent": "cyan",
+      "start": 47.936,
+      "end": 48.516
+    },
+    {
+      "text": "SI EL VIENTO EMPUJA,",
+      "segments": [
+        {
+          "text": "SI EL VIENTO",
+          "hl": null
+        },
+        {
+          "text": "EMPUJA,",
+          "hl": "coral"
+        }
+      ],
+      "accent": "coral",
+      "start": 48.946,
+      "end": 50.049
+    },
+    {
+      "text": "EL PÉNDULO SE MUEVE",
+      "segments": [
+        {
+          "text": "EL PÉNDULO",
+          "hl": "amber"
+        },
+        {
+          "text": "SE MUEVE",
+          "hl": null
+        }
+      ],
+      "accent": "amber",
+      "start": 50.931,
+      "end": 51.999
+    },
+    {
+      "text": "AL REVÉS",
+      "segments": [
+        {
+          "text": "AL REVÉS",
+          "hl": "emerald"
+        }
+      ],
+      "accent": "emerald",
+      "start": 51.999,
+      "end": 52.591
+    },
+    {
+      "text": "Y CANCELA EL GOLPE.",
+      "segments": [
+        {
+          "text": "Y",
+          "hl": null
+        },
+        {
+          "text": "CANCELA EL GOLPE.",
+          "hl": "emerald"
+        }
+      ],
+      "accent": "emerald",
+      "start": 52.591,
+      "end": 53.858
+    },
+    {
+      "text": "ESE CONTRAPESO GIGANTE",
+      "segments": [
+        {
+          "text": "ESE CONTRAPESO",
+          "hl": "amber"
+        },
+        {
+          "text": "GIGANTE",
+          "hl": null
+        }
+      ],
+      "accent": "amber",
+      "start": 54.059,
+      "end": 55.57
+    },
+    {
+      "text": "ES UN AMORTIGUADOR DE",
+      "segments": [
+        {
+          "text": "ES UN",
+          "hl": null
+        },
+        {
+          "text": "AMORTIGUADOR DE",
+          "hl": "emerald"
+        }
+      ],
+      "accent": "emerald",
+      "start": 55.57,
+      "end": 56.789
+    },
+    {
+      "text": "MASA SINTONIZADA.",
+      "segments": [
+        {
+          "text": "MASA SINTONIZADA.",
+          "hl": "emerald"
+        }
+      ],
+      "accent": "emerald",
+      "start": 56.789,
+      "end": 58.055
+    }
+  ],
+  "model": "eleven_multilingual_v2",
+  "speed": 1.0
+}
