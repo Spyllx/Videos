@@ -3,6 +3,7 @@
 
 from __future__ import annotations
 
+import base64
 import json
 import subprocess
 import sys
@@ -45,7 +46,6 @@ class TestAutopilotSocial(unittest.TestCase):
         by_plat = {entry["platform"]: entry for entry in payload["platforms"]}
         self.assertEqual(set(by_plat.keys()), {"youtube", "tiktok", "instagram", "facebook"})
 
-        # YouTube assertions
         yt = by_plat["youtube"]
         self.assertIn("#Shorts", yt["customContent"])
         self.assertNotIn("#Reels", yt["customContent"])
@@ -55,7 +55,6 @@ class TestAutopilotSocial(unittest.TestCase):
         self.assertTrue(yt["platformOptions"]["firstComment"].strip())
         self.assertEqual(yt["platformOptions"]["thumbnailUrl"], "https://example.com/v5-cover.jpg")
 
-        # TikTok assertions
         tt = by_plat["tiktok"]
         self.assertNotIn("#Shorts", tt["customContent"])
         self.assertNotIn("#Reels", tt["customContent"])
@@ -69,7 +68,6 @@ class TestAutopilotSocial(unittest.TestCase):
         ):
             self.assertIn(field, tt["platformOptions"])
 
-        # Instagram assertions
         ig = by_plat["instagram"]
         self.assertIs(ig["platformOptions"]["shareToFeed"], True)
         self.assertEqual(ig["platformOptions"]["thumbnailUrl"], "https://example.com/v5-cover.jpg")
@@ -77,7 +75,6 @@ class TestAutopilotSocial(unittest.TestCase):
         self.assertNotIn("#Shorts", ig["customContent"])
         self.assertNotIn("#TikTokEducativo", ig["customContent"])
 
-        # Facebook assertions
         fb = by_plat["facebook"]
         self.assertNotIn("#Shorts", fb["customContent"])
         self.assertNotIn("#TikTokEducativo", fb["customContent"])
@@ -122,6 +119,67 @@ class TestAutopilotSocial(unittest.TestCase):
             ],
         )
 
+    def test_route_platforms_free_hybrid(self) -> None:
+        all_plats = ["youtube", "tiktok", "instagram", "facebook"]
+        routed = ap.route_platforms(all_plats, provider="auto", has_zernio=True, has_buffer=True)
+        self.assertEqual(routed["zernio"], ["youtube", "tiktok"])
+        self.assertEqual(routed["buffer"], ["instagram", "facebook"])
+
+        only_z = ap.route_platforms(all_plats, provider="auto", has_zernio=True, has_buffer=False)
+        self.assertEqual(only_z["zernio"], all_plats)
+        self.assertEqual(only_z["buffer"], [])
+
+        only_b = ap.route_platforms(all_plats, provider="auto", has_zernio=False, has_buffer=True)
+        self.assertEqual(only_b["zernio"], [])
+        self.assertEqual(only_b["buffer"], all_plats)
+
+    def test_to_iso_with_offset_caracas(self) -> None:
+        self.assertEqual(
+            ap.to_iso_with_offset("2027-01-01T18:00:00", "America/Caracas"),
+            "2027-01-01T18:00:00-04:00",
+        )
+        self.assertEqual(
+            ap.to_iso_with_offset("2027-01-01T22:00:00Z", "America/Caracas"),
+            "2027-01-01T22:00:00Z",
+        )
+
+    def test_encode_tus_metadata(self) -> None:
+        encoded = ap.encode_tus_metadata({"filename": "short.mp4", "organizationId": "org_123"})
+        parts = dict(item.split(" ", 1) for item in encoded.split(","))
+        self.assertEqual(base64.b64decode(parts["filename"]).decode("utf-8"), "short.mp4")
+        self.assertEqual(base64.b64decode(parts["organizationId"]).decode("utf-8"), "org_123")
+
+    def test_build_buffer_post_request_ig_and_fb(self) -> None:
+        ig_req = ap.build_buffer_post_request(
+            platform="instagram",
+            channel_id="ch_ig",
+            packaging=self.v5_pkg,
+            asset_id="asset_1",
+            scheduled_for="2027-01-01T18:00:00",
+            timezone="America/Caracas",
+        )
+        ig_in = ig_req["variables"]["input"]
+        self.assertEqual(ig_in["metadata"]["instagram"], {"type": "reel", "shouldShareToFeed": True})
+        self.assertEqual(ig_in["mode"], "customScheduled")
+        self.assertEqual(ig_in["dueAt"], "2027-01-01T18:00:00-04:00")
+        self.assertEqual(ig_in["assets"][0]["video"]["metadata"]["thumbnailOffset"], 1000)
+        self.assertNotIn("#Shorts", ig_in["text"])
+        self.assertNotIn("#TikTokEducativo", ig_in["text"])
+
+        fb_req = ap.build_buffer_post_request(
+            platform="facebook",
+            channel_id="ch_fb",
+            packaging=self.v5_pkg,
+            asset_id="asset_1",
+            scheduled_for="2027-01-01T18:00:00",
+            timezone="America/Caracas",
+        )
+        fb_in = fb_req["variables"]["input"]
+        self.assertEqual(fb_in["metadata"]["facebook"], {"type": "reel"})
+        self.assertNotIn("firstComment", fb_in["metadata"]["facebook"])
+        self.assertNotIn("#Shorts", fb_in["text"])
+        self.assertNotIn("#TikTokEducativo", fb_in["text"])
+
     def test_cli_dry_run_publish_and_fix(self) -> None:
         script = str(SCRIPTS_DIR / "autopilot_social.py")
         pub = subprocess.run(
@@ -158,6 +216,36 @@ class TestAutopilotSocial(unittest.TestCase):
         self.assertEqual(fix.returncode, 0, msg=fix.stderr)
         fix_json = json.loads(fix.stdout)
         self.assertEqual(len(fix_json["edits"]), 4)
+
+    def test_cli_dry_run_hybrid_auto(self) -> None:
+        script = str(SCRIPTS_DIR / "autopilot_social.py")
+        pub = subprocess.run(
+            [
+                sys.executable,
+                script,
+                "publish",
+                "--video-dir",
+                "videos/video-05-barras-de-carga",
+                "--video-url",
+                "https://example.com/v5.mp4",
+                "--cover-url",
+                "https://example.com/v5.jpg",
+                "--schedule",
+                "2027-01-01T18:00:00",
+                "--provider",
+                "auto",
+                "--dry-run",
+            ],
+            cwd=REPO_ROOT,
+            capture_output=True,
+            text=True,
+            check=False,
+        )
+        self.assertEqual(pub.returncode, 0, msg=pub.stderr)
+        data = json.loads(pub.stdout)
+        self.assertEqual(data["routing"]["zernio"], ["youtube", "tiktok"])
+        self.assertEqual(data["routing"]["buffer"], ["instagram", "facebook"])
+        self.assertEqual(len(data["buffer"]), 2)
 
 
 if __name__ == "__main__":

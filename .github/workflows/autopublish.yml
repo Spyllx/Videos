@@ -1,4 +1,4 @@
-name: Social Autopublish (Zernio v2)
+name: Social Autopublish (100% Free Hybrid)
 
 on:
   workflow_dispatch:
@@ -14,6 +14,15 @@ on:
           - fix-youtube-published
           - sync-facebook-branding
           - analytics
+      provider:
+        description: "Enrutador (auto = $0 Zernio Free YT+TT + Buffer Free IG+FB)"
+        required: false
+        type: choice
+        default: auto
+        options:
+          - auto
+          - zernio
+          - buffer
       video_dir:
         description: "Carpeta del video (solo para publish, ej. videos/video-05-barras-de-carga)"
         required: false
@@ -35,7 +44,7 @@ on:
         required: false
         default: "youtube,tiktok,instagram,facebook"
       dry_run:
-        description: "Simular sin llamar a api.zernio.com"
+        description: "Simular sin llamar a las APIs"
         required: false
         type: boolean
         default: false
@@ -58,7 +67,9 @@ jobs:
       - name: Run autopilot_social.py
         env:
           ZERNIO_API_KEY: ${{ secrets.ZERNIO_API_KEY }}
+          BUFFER_API_KEY: ${{ secrets.BUFFER_API_KEY }}
           ACTION: ${{ inputs.action }}
+          PROVIDER: ${{ inputs.provider }}
           VIDEO_DIR: ${{ inputs.video_dir }}
           VIDEO_URL: ${{ inputs.video_url }}
           SCHEDULED_FOR: ${{ inputs.scheduled_for }}
@@ -67,6 +78,9 @@ jobs:
           DRY_RUN: ${{ inputs.dry_run }}
         run: |
           ARGS=("$ACTION")
+          if [ "$ACTION" = "accounts" ] || [ "$ACTION" = "publish" ]; then
+            ARGS+=("--provider" "$PROVIDER")
+          fi
           if [ "$DRY_RUN" = "true" ]; then
             ARGS+=("--dry-run")
           fi

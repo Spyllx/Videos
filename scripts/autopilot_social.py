@@ -1,31 +1,40 @@
 #!/usr/bin/env python3
-"""Multi-platform social publishing autopilot via Zernio API v2.
+"""Multi-platform social publishing autopilot (100% free hybrid stack).
 
-Supports:
-  - accounts                List connected social accounts in Zernio
+Routes platforms automatically with `--provider auto` ($0/month, no credit card):
+  - Zernio Free  (2 accounts free, unlimited): YouTube Shorts + TikTok
+  - Buffer Free  (3 channels free, 10 queued/channel): Instagram Reels + Facebook Reels
+
+Also supports forcing `--provider zernio` or `--provider buffer`.
+
+Subcommands:
+  - accounts                List connected accounts in Zernio and/or Buffer
   - publish                 Validate packaging & publish/schedule one video
   - schedule-batch          Schedule multiple videos strictly 1 per day
   - fix-youtube-published   Fix metadata on the 4 previously published YouTube Shorts
-  - sync-facebook-branding    Update Facebook Page avatar, banner, and bio
+  - sync-facebook-branding    Update Facebook Page avatar, banner, and bio (Zernio)
   - analytics               Read account and post metrics from Zernio
 
-Uses only Python 3.12 standard library. Never prints ZERNIO_API_KEY.
+Uses only Python 3.12 standard library. Never prints ZERNIO_API_KEY or BUFFER_API_KEY.
 """
 
 from __future__ import annotations
 
 import argparse
+import base64
 import datetime as dt
 import hashlib
 import json
 import mimetypes
 import os
 import sys
+import time
 import urllib.error
 import urllib.parse
 import urllib.request
 from pathlib import Path
 from typing import Any
+from zoneinfo import ZoneInfo
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
 SCRIPTS_DIR = Path(__file__).resolve().parent
@@ -35,8 +44,15 @@ if str(SCRIPTS_DIR) not in sys.path:
 import audit_packaging  # noqa: E402
 
 BASE_URL = "https://api.zernio.com/v2"
+BUFFER_GRAPHQL_URL = "https://api.buffer.com"
+BUFFER_UPLOAD_URL = "https://uploads.buffer.com/uploads"
+BUFFER_UPLOAD_FROM_URL = "https://uploads.buffer.com/uploads/url"
+
 DEFAULT_TIMEZONE = "America/Caracas"
 DEFAULT_PLATFORMS = ("youtube", "tiktok", "instagram", "facebook")
+ZERNIO_FREE_PLATFORMS = ("youtube", "tiktok")
+BUFFER_FREE_PLATFORMS = ("instagram", "facebook")
+MAX_BUFFER_SINGLE_UPLOAD_BYTES = 100 * 1024 * 1024  # 100 MiB
 
 FACEBOOK_INTRO = (
     "Ingeniería, física y tecnología explicadas en <60 s ⚡ "
@@ -58,9 +74,28 @@ CONTENT_TYPE_MAP = {
     ".webp": "image/webp",
 }
 
+BUFFER_CREATE_POST_MUTATION = """mutation CreatePost($input: CreatePostInput!) {
+  createPost(input: $input) {
+    ... on PostActionSuccess {
+      post {
+        id
+        status
+        dueAt
+        schedulingType
+      }
+    }
+    ... on MutationError {
+      message
+    }
+  }
+}"""
+
 
 class ZernioError(RuntimeError):
-    """Raised when a Zernio API call fails."""
+    """Raised when a Zernio or Buffer API call fails."""
+
+
+AutopilotError = ZernioError
 
 
 def get_api_key(required: bool = True) -> str:
@@ -76,10 +111,77 @@ def get_api_key(required: bool = True) -> str:
     return key
 
 
+def get_buffer_api_key(required: bool = True) -> str:
+    key = os.environ.get("BUFFER_API_KEY", "").strip()
+    if required and not key:
+        print(
+            "ERROR: Falta la variable de entorno BUFFER_API_KEY.\n"
+            "Configúrala en la tarjeta de credenciales segura o en GitHub Secrets "
+            "antes de ejecutar comandos contra api.buffer.com.",
+            file=sys.stderr,
+        )
+        raise SystemExit(2)
+    return key
+
+
 def _redact(text: str, secret: str) -> str:
     if secret:
         return text.replace(secret, "[REDACTED]")
     return text
+
+
+def to_iso_with_offset(local_iso: str, timezone_name: str = DEFAULT_TIMEZONE) -> str:
+    raw = local_iso.strip()
+    if raw.endswith("Z"):
+        return raw
+    parsed = dt.datetime.fromisoformat(raw)
+    if parsed.tzinfo is not None:
+        return parsed.isoformat()
+    tz = ZoneInfo(timezone_name)
+    return parsed.replace(tzinfo=tz).isoformat()
+
+
+def encode_tus_metadata(meta: dict[str, str]) -> str:
+    pairs: list[str] = []
+    for k, v in meta.items():
+        b64 = base64.b64encode(str(v).encode("utf-8")).decode("ascii")
+        pairs.append(f"{k} {b64}")
+    return ",".join(pairs)
+
+
+def route_platforms(
+    requested: list[str],
+    provider: str = "auto",
+    has_zernio: bool = True,
+    has_buffer: bool = True,
+) -> dict[str, list[str]]:
+    provider_norm = provider.strip().lower()
+    if provider_norm == "zernio":
+        return {"zernio": list(requested), "buffer": []}
+    if provider_norm == "buffer":
+        return {"zernio": [], "buffer": list(requested)}
+    if provider_norm != "auto":
+        raise ValueError(f"Proveedor desconocido: {provider!r} (usa auto, zernio o buffer)")
+
+    routed: dict[str, list[str]] = {"zernio": [], "buffer": []}
+    for plat in requested:
+        p = plat.strip().lower()
+        if p in ZERNIO_FREE_PLATFORMS:
+            if has_zernio:
+                routed["zernio"].append(p)
+            elif has_buffer:
+                routed["buffer"].append(p)
+        elif p in BUFFER_FREE_PLATFORMS:
+            if has_buffer:
+                routed["buffer"].append(p)
+            elif has_zernio:
+                routed["zernio"].append(p)
+        else:
+            if has_zernio:
+                routed["zernio"].append(p)
+            elif has_buffer:
+                routed["buffer"].append(p)
+    return routed
 
 
 def _request_json(
@@ -114,12 +216,19 @@ def _request_json(
         detail = _redact(err_body, api_key)
         try:
             parsed = json.loads(err_body)
-            detail = json.dumps(parsed, ensure_ascii=False)
+            detail = _redact(json.dumps(parsed, ensure_ascii=False), api_key)
         except json.JSONDecodeError:
             pass
         raise ZernioError(f"{method} {path} -> HTTP {exc.code}: {detail}") from None
     except urllib.error.URLError as exc:
-        raise ZernioError(f"{method} {path} -> Error de red: {_redact(str(exc.reason), api_key)}") from None
+        raise ZernioError(
+            f"{method} {path} -> Error de red: {_redact(str(exc.reason), api_key)}"
+        ) from None
+
+
+# ---------------------------------------------------------------------------
+# Zernio API v2 helpers (Free tier: 2 accounts, unlimited posts)
+# ---------------------------------------------------------------------------
 
 
 def detect_content_type(file_path: Path) -> str:
@@ -150,7 +259,6 @@ def upload_local_media(file_path: Path, api_key: str) -> str:
     if not upload_id or not upload_url:
         raise ZernioError(f"Respuesta inesperada de /media/uploads: {init_resp}")
 
-    # Direct PUT to presigned object storage URL (no Authorization header).
     file_bytes = file_path.read_bytes()
     put_req = urllib.request.Request(
         upload_url,
@@ -192,7 +300,6 @@ def normalize_accounts_response(raw: Any) -> dict[str, dict[str, Any]]:
         account_id = acc.get("id") or acc.get("_id")
         if not platform or not account_id:
             continue
-        # Keep first connected account per platform unless marked inactive.
         if platform not in by_platform:
             by_platform[platform] = {
                 "id": str(account_id),
@@ -206,6 +313,216 @@ def normalize_accounts_response(raw: Any) -> dict[str, dict[str, Any]]:
 def list_accounts(api_key: str) -> dict[str, dict[str, Any]]:
     resp = _request_json("GET", "/accounts", api_key)
     return normalize_accounts_response(resp)
+
+
+# ---------------------------------------------------------------------------
+# Buffer Free GraphQL + Tus Upload helpers (3 channels, 10 queued/channel)
+# ---------------------------------------------------------------------------
+
+
+def buffer_graphql(
+    query: str,
+    api_key: str,
+    variables: dict[str, Any] | None = None,
+    timeout: int = 60,
+) -> dict[str, Any]:
+    body: dict[str, Any] = {"query": query}
+    if variables is not None:
+        body["variables"] = variables
+    resp = _request_json("POST", BUFFER_GRAPHQL_URL, api_key, body=body, timeout=timeout)
+    if isinstance(resp, dict) and resp.get("errors"):
+        detail = _redact(json.dumps(resp["errors"], ensure_ascii=False), api_key)
+        raise ZernioError(f"Buffer GraphQL error: {detail}")
+    return resp
+
+
+def buffer_list_channels(api_key: str) -> tuple[str, dict[str, dict[str, Any]]]:
+    org_resp = buffer_graphql("query GetOrganizations { account { organizations { id name } } }", api_key)
+    orgs = (((org_resp.get("data") or {}).get("account") or {}).get("organizations")) or []
+    if not orgs or not orgs[0].get("id"):
+        raise ZernioError("Buffer no devolvió ninguna organización para esta API Key.")
+    org_id = str(orgs[0]["id"])
+
+    ch_query = """query GetChannels($orgId: OrganizationId!) {
+      channels(input: { organizationId: $orgId }) {
+        id
+        name
+        displayName
+        service
+        type
+        isQueuePaused
+      }
+    }"""
+    ch_resp = buffer_graphql(ch_query, api_key, variables={"orgId": org_id})
+    channels_raw = (ch_resp.get("data") or {}).get("channels") or []
+
+    by_service: dict[str, dict[str, Any]] = {}
+    for ch in channels_raw:
+        if not isinstance(ch, dict):
+            continue
+        service = str(ch.get("service") or "").strip().lower()
+        cid = ch.get("id")
+        if service and cid and service not in by_service:
+            by_service[service] = {
+                "id": str(cid),
+                "platform": service,
+                "name": ch.get("displayName") or ch.get("name") or "",
+                "type": ch.get("type") or "",
+                "isQueuePaused": bool(ch.get("isQueuePaused")),
+            }
+    return org_id, by_service
+
+
+def buffer_upload_local_video(file_path: Path, org_id: str, api_key: str) -> str:
+    if not file_path.is_file():
+        raise FileNotFoundError(f"Archivo no encontrado: {file_path}")
+    size = file_path.stat().st_size
+    if size > MAX_BUFFER_SINGLE_UPLOAD_BYTES:
+        raise ValueError(
+            f"El archivo {file_path.name} supera 100 MB ({size} bytes) para subida Tus simple en Buffer."
+        )
+
+    headers = {
+        "Authorization": f"Bearer {api_key}",
+        "Tus-Resumable": "1.0.0",
+        "Content-Type": "application/offset+octet-stream",
+        "Upload-Length": str(size),
+        "Upload-Metadata": encode_tus_metadata(
+            {"filename": file_path.name, "organizationId": org_id}
+        ),
+    }
+    req = urllib.request.Request(
+        BUFFER_UPLOAD_URL,
+        data=file_path.read_bytes(),
+        headers=headers,
+        method="POST",
+    )
+    try:
+        with urllib.request.urlopen(req, timeout=300) as resp:
+            asset = json.loads(resp.read().decode("utf-8", errors="replace"))
+    except urllib.error.HTTPError as exc:
+        err_body = _redact(exc.read().decode("utf-8", errors="replace"), api_key)
+        raise ZernioError(f"Buffer upload HTTP {exc.code}: {err_body}") from None
+
+    asset_id = asset.get("id")
+    if not asset_id:
+        raise ZernioError(f"Buffer no devolvió asset id al subir {file_path.name}: {asset}")
+    return str(asset_id)
+
+
+def _buffer_wait_asset_ready(asset_id: str, org_id: str, api_key: str) -> str:
+    poll_query = """query GetAssets($orgId: OrganizationId!, $ids: [AssetId!]!) {
+      assets(input: { organizationId: $orgId, ids: $ids }) {
+        edges {
+          node {
+            id
+            status
+            type
+          }
+        }
+      }
+    }"""
+    delay = 5
+    for _ in range(6):
+        time.sleep(delay)
+        resp = buffer_graphql(poll_query, api_key, variables={"orgId": org_id, "ids": [asset_id]})
+        edges = (((resp.get("data") or {}).get("assets") or {}).get("edges")) or []
+        for edge in edges:
+            node = (edge or {}).get("node") or {}
+            if str(node.get("id")) == asset_id:
+                status = str(node.get("status") or "").lower()
+                if status == "ready":
+                    return asset_id
+                if status == "failed":
+                    raise ZernioError(f"Buffer falló al procesar el video desde URL (asset {asset_id}).")
+        delay = min(delay * 2, 60)
+    raise ZernioError(f"Tiempo agotado esperando procesamiento de asset {asset_id} en Buffer.")
+
+
+def buffer_upload_from_url(url: str, filename: str, org_id: str, api_key: str) -> str:
+    resp = _request_json(
+        "POST",
+        BUFFER_UPLOAD_FROM_URL,
+        api_key,
+        body={"url": url, "metadata": {"filename": filename, "organizationId": org_id}},
+        extra_headers={"Prefer": "wait=30"},
+        timeout=90,
+    )
+    asset_id = resp.get("id")
+    if not asset_id:
+        raise ZernioError(f"Buffer no devolvió asset id para URL {url}: {resp}")
+    if str(resp.get("status") or "").lower() == "processing":
+        return _buffer_wait_asset_ready(str(asset_id), org_id, api_key)
+    return str(asset_id)
+
+
+def build_buffer_post_request(
+    platform: str,
+    channel_id: str,
+    packaging: dict[str, Any],
+    asset_id: str,
+    scheduled_for: str | None = None,
+    timezone: str = DEFAULT_TIMEZONE,
+    publish_now: bool = False,
+    draft: bool = False,
+) -> dict[str, Any]:
+    plat = platform.strip().lower()
+    platforms_cfg = packaging["platforms"]
+    if plat in ("instagram", "facebook"):
+        cfg = platforms_cfg["instagram_facebook"]
+        text = f"{cfg['caption'].strip()}\n\n{' '.join(cfg['hashtags'])}"
+    elif plat == "youtube":
+        cfg = platforms_cfg["youtube"]
+        text = f"{cfg['description'].strip()}\n\n{' '.join(cfg['hashtags'])}"
+    elif plat == "tiktok":
+        cfg = platforms_cfg["tiktok"]
+        text = f"{cfg['caption'].strip()}\n\n{' '.join(cfg['hashtags'])}"
+    else:
+        raise ValueError(f"Plataforma no soportada para Buffer: {platform!r}")
+
+    input_obj: dict[str, Any] = {
+        "text": text,
+        "channelId": channel_id,
+        "schedulingType": "automatic",
+    }
+
+    if draft:
+        input_obj["mode"] = "addToQueue"
+        input_obj["saveToDraft"] = True
+    elif publish_now:
+        input_obj["mode"] = "shareNow"
+    elif scheduled_for:
+        input_obj["mode"] = "customScheduled"
+        input_obj["dueAt"] = to_iso_with_offset(scheduled_for, timezone)
+    else:
+        input_obj["mode"] = "addToQueue"
+
+    if plat == "instagram":
+        input_obj["assets"] = [
+            {"video": {"id": asset_id, "metadata": {"thumbnailOffset": 1000}}}
+        ]
+        input_obj["metadata"] = {
+            "instagram": {"type": "reel", "shouldShareToFeed": True}
+        }
+    elif plat == "facebook":
+        input_obj["assets"] = [{"video": {"id": asset_id}}]
+        input_obj["metadata"] = {"facebook": {"type": "reel"}}
+    elif plat == "tiktok":
+        input_obj["assets"] = [
+            {"video": {"id": asset_id, "metadata": {"thumbnailOffset": 1000}}}
+        ]
+    elif plat == "youtube":
+        input_obj["assets"] = [{"video": {"id": asset_id}}]
+        input_obj["metadata"] = {
+            "youtube": {"title": packaging["title"][:100], "categoryId": "28"}
+        }
+
+    return {"query": BUFFER_CREATE_POST_MUTATION, "variables": {"input": input_obj}}
+
+
+# ---------------------------------------------------------------------------
+# Shared packaging, scheduling & payload builders
+# ---------------------------------------------------------------------------
 
 
 def compute_idempotency_key(video_id: str, platforms: list[str], schedule_slot: str) -> str:
@@ -383,7 +700,6 @@ def compute_batch_schedule(
     time_str: str = "18:00:00",
 ) -> list[tuple[str, str]]:
     base_date = dt.date.fromisoformat(start_date)
-    # Validate time format early.
     dt.time.fromisoformat(time_str)
     schedule: list[tuple[str, str]] = []
     for idx, vdir in enumerate(video_dirs):
@@ -447,9 +763,9 @@ def build_youtube_fix_payloads(repo_root: Path = REPO_ROOT) -> list[dict[str, An
     ]
 
 
-def _placeholder_accounts(platforms: list[str]) -> dict[str, dict[str, Any]]:
+def _placeholder_accounts(platforms: list[str], prefix: str = "DRY_RUN") -> dict[str, dict[str, Any]]:
     return {
-        p: {"id": f"DRY_RUN_{p.upper()}_ACCOUNT_ID", "platform": p, "username": f"dryrun_{p}"}
+        p: {"id": f"{prefix}_{p.upper()}_ACCOUNT_ID", "platform": p, "username": f"dryrun_{p}"}
         for p in platforms
     }
 
@@ -470,96 +786,217 @@ def _execute_publish(
     cover_file: Path | None,
     cover_url: str | None,
     platforms: list[str],
+    provider: str,
     scheduled_for: str | None,
     timezone: str,
     publish_now: bool,
     draft: bool,
     skip_validate: bool,
     dry_run: bool,
-    accounts_cache: dict[str, dict[str, Any]] | None = None,
+    zernio_accounts_cache: dict[str, dict[str, Any]] | None = None,
+    buffer_cache: tuple[str, dict[str, dict[str, Any]]] | None = None,
 ) -> dict[str, Any]:
     packaging = load_and_audit_packaging(video_dir)
-
     resolved_cover_file = cover_file if cover_file is not None else find_default_cover(video_dir)
     resolved_video_file = video_file if video_file is not None else find_default_video(video_dir)
 
     if dry_run:
+        routing = route_platforms(platforms, provider=provider, has_zernio=True, has_buffer=True)
         final_video_url = video_url or (
-            f"local://{resolved_video_file}" if resolved_video_file else "https://example.com/VIDEO_PLACEHOLDER.mp4"
+            f"local://{resolved_video_file}"
+            if resolved_video_file
+            else "https://example.com/VIDEO_PLACEHOLDER.mp4"
         )
         final_cover_url = cover_url or (
             f"local://{resolved_cover_file}" if resolved_cover_file else None
         )
-        accounts = _placeholder_accounts(platforms)
-    else:
-        api_key = get_api_key(required=True)
-        accounts = accounts_cache if accounts_cache is not None else list_accounts(api_key)
+        result: dict[str, Any] = {
+            "dryRun": True,
+            "provider": provider,
+            "routing": routing,
+            "zernio": None,
+            "buffer": [],
+        }
+
+        if routing["zernio"]:
+            z_payload = build_post_payload(
+                packaging=packaging,
+                accounts_by_platform=_placeholder_accounts(routing["zernio"], "DRY_RUN"),
+                video_url=final_video_url,
+                cover_url=final_cover_url,
+                scheduled_for=scheduled_for,
+                timezone=timezone,
+                publish_now=publish_now,
+                draft=draft,
+                selected_platforms=routing["zernio"],
+            )
+            slot = "draft" if draft else ("now" if publish_now else (scheduled_for or "unscheduled"))
+            z_idem = compute_idempotency_key(packaging["video_id"], routing["zernio"], slot)
+            result["zernio"] = {"idempotencyKey": z_idem, "payload": z_payload}
+
+        if routing["buffer"]:
+            for plat in routing["buffer"]:
+                b_req = build_buffer_post_request(
+                    platform=plat,
+                    channel_id=f"DRY_RUN_BUFFER_{plat.upper()}_CHANNEL_ID",
+                    packaging=packaging,
+                    asset_id="DRY_RUN_BUFFER_ASSET_ID",
+                    scheduled_for=scheduled_for,
+                    timezone=timezone,
+                    publish_now=publish_now,
+                    draft=draft,
+                )
+                result["buffer"].append({"platform": plat, "request": b_req})
+
+        print(json.dumps(result, ensure_ascii=False, indent=2))
+        return result
+
+    z_key = get_api_key(required=(provider == "zernio"))
+    b_key = get_buffer_api_key(required=(provider == "buffer"))
+    if not z_key and not b_key:
+        print(
+            "ERROR: Se requiere al menos ZERNIO_API_KEY o BUFFER_API_KEY configurada.",
+            file=sys.stderr,
+        )
+        raise SystemExit(2)
+
+    routing = route_platforms(
+        platforms, provider=provider, has_zernio=bool(z_key), has_buffer=bool(b_key)
+    )
+    out_result: dict[str, Any] = {"routing": routing, "zernio": None, "buffer": []}
+
+    # --- Zernio Free (YouTube + TikTok) ---
+    if routing["zernio"]:
+        z_accounts = (
+            zernio_accounts_cache if zernio_accounts_cache is not None else list_accounts(z_key)
+        )
         if not video_url:
             if not resolved_video_file:
                 raise FileNotFoundError(
                     f"No se encontró MP4 en {video_dir / 'out'}. Usa --video-file o --video-url."
                 )
-            print(f"[upload] Subiendo video: {resolved_video_file.name} ...")
-            final_video_url = upload_local_media(resolved_video_file, api_key)
+            print(f"[zernio/upload] Subiendo video: {resolved_video_file.name} ...")
+            z_video_url = upload_local_media(resolved_video_file, z_key)
         else:
-            final_video_url = video_url
+            z_video_url = video_url
 
         if cover_url:
-            final_cover_url = cover_url
+            z_cover_url = cover_url
         elif resolved_cover_file and resolved_cover_file.is_file():
-            print(f"[upload] Subiendo portada: {resolved_cover_file.name} ...")
-            final_cover_url = upload_local_media(resolved_cover_file, api_key)
+            print(f"[zernio/upload] Subiendo portada: {resolved_cover_file.name} ...")
+            z_cover_url = upload_local_media(resolved_cover_file, z_key)
         else:
-            final_cover_url = None
+            z_cover_url = None
 
-    payload = build_post_payload(
-        packaging=packaging,
-        accounts_by_platform=accounts,
-        video_url=final_video_url,
-        cover_url=final_cover_url,
-        scheduled_for=scheduled_for,
-        timezone=timezone,
-        publish_now=publish_now,
-        draft=draft,
-        selected_platforms=platforms,
-    )
+        z_payload = build_post_payload(
+            packaging=packaging,
+            accounts_by_platform=z_accounts,
+            video_url=z_video_url,
+            cover_url=z_cover_url,
+            scheduled_for=scheduled_for,
+            timezone=timezone,
+            publish_now=publish_now,
+            draft=draft,
+            selected_platforms=routing["zernio"],
+        )
+        slot = "draft" if draft else ("now" if publish_now else (scheduled_for or "unscheduled"))
+        z_idem = compute_idempotency_key(
+            packaging["video_id"], [e["platform"] for e in z_payload["platforms"]], slot
+        )
+        if not skip_validate:
+            print("[zernio/validate] Validando post con POST /v2/posts/validations ...")
+            _request_json("POST", "/posts/validations", z_key, body=z_payload)
+        print(f"[zernio/publish] Enviando POST /v2/posts (Idempotency-Key: {z_idem}) ...")
+        out_result["zernio"] = _request_json(
+            "POST",
+            "/posts",
+            z_key,
+            body=z_payload,
+            extra_headers={"Idempotency-Key": z_idem},
+        )
 
-    slot = "draft" if draft else ("now" if publish_now else (scheduled_for or "unscheduled"))
-    idem_key = compute_idempotency_key(
-        packaging["video_id"],
-        [entry["platform"] for entry in payload["platforms"]],
-        slot,
-    )
+    # --- Buffer Free (Instagram Reels + Facebook Reels) ---
+    if routing["buffer"]:
+        if buffer_cache is not None:
+            org_id, b_channels = buffer_cache
+        else:
+            org_id, b_channels = buffer_list_channels(b_key)
 
-    if dry_run:
-        result = {"dryRun": True, "idempotencyKey": idem_key, "payload": payload}
-        print(json.dumps(result, ensure_ascii=False, indent=2))
-        return result
+        missing = [p for p in routing["buffer"] if p not in b_channels]
+        if missing:
+            print(
+                f"[buffer] Aviso: canales no conectados aún en Buffer: {', '.join(missing)}",
+                file=sys.stderr,
+            )
+        targets = [p for p in routing["buffer"] if p in b_channels]
+        if targets:
+            if resolved_video_file and resolved_video_file.is_file() and not video_url:
+                print(f"[buffer/upload] Subiendo video Tus: {resolved_video_file.name} ...")
+                asset_id = buffer_upload_local_video(resolved_video_file, org_id, b_key)
+            elif video_url:
+                fname = resolved_video_file.name if resolved_video_file else f"{packaging['video_id']}.mp4"
+                print(f"[buffer/upload] Subiendo video desde URL: {fname} ...")
+                asset_id = buffer_upload_from_url(video_url, fname, org_id, b_key)
+            else:
+                raise FileNotFoundError(
+                    f"No se encontró MP4 en {video_dir / 'out'} ni se pasó --video-url para Buffer."
+                )
 
-    api_key = get_api_key(required=True)
-    if not skip_validate:
-        print("[validate] Validando post con Zernio POST /v2/posts/validations ...")
-        _request_json("POST", "/posts/validations", api_key, body=payload)
+            for plat in targets:
+                channel_id = b_channels[plat]["id"]
+                req_body = build_buffer_post_request(
+                    platform=plat,
+                    channel_id=channel_id,
+                    packaging=packaging,
+                    asset_id=asset_id,
+                    scheduled_for=scheduled_for,
+                    timezone=timezone,
+                    publish_now=publish_now,
+                    draft=draft,
+                )
+                print(f"[buffer/publish] Creando post en {plat} (canal {channel_id}) ...")
+                resp = buffer_graphql(
+                    req_body["query"], b_key, variables=req_body["variables"]
+                )
+                out_result["buffer"].append({"platform": plat, "response": resp})
 
-    print(f"[publish] Enviando POST /v2/posts (Idempotency-Key: {idem_key}) ...")
-    resp = _request_json(
-        "POST",
-        "/posts",
-        api_key,
-        body=payload,
-        extra_headers={"Idempotency-Key": idem_key},
-    )
-    print(json.dumps(resp, ensure_ascii=False, indent=2))
-    return resp
+    print(json.dumps(out_result, ensure_ascii=False, indent=2))
+    return out_result
 
 
 def cmd_accounts(args: argparse.Namespace) -> int:
+    provider = args.provider
     if args.dry_run:
-        print(json.dumps({"dryRun": True, "accounts": _placeholder_accounts(list(DEFAULT_PLATFORMS))}, indent=2))
+        routing = route_platforms(list(DEFAULT_PLATFORMS), provider=provider, has_zernio=True, has_buffer=True)
+        print(
+            json.dumps(
+                {
+                    "dryRun": True,
+                    "provider": provider,
+                    "zernio": _placeholder_accounts(routing["zernio"]) if routing["zernio"] else {},
+                    "buffer": _placeholder_accounts(routing["buffer"], "DRY_RUN_BUF")
+                    if routing["buffer"]
+                    else {},
+                },
+                indent=2,
+            )
+        )
         return 0
-    api_key = get_api_key(required=True)
-    accounts = list_accounts(api_key)
-    print(json.dumps(accounts, ensure_ascii=False, indent=2))
+
+    out: dict[str, Any] = {}
+    z_key = get_api_key(required=(provider == "zernio"))
+    b_key = get_buffer_api_key(required=(provider == "buffer"))
+    if not z_key and not b_key:
+        print("ERROR: Falta ZERNIO_API_KEY o BUFFER_API_KEY.", file=sys.stderr)
+        return 2
+
+    if provider in ("auto", "zernio") and z_key:
+        out["zernio"] = list_accounts(z_key)
+    if provider in ("auto", "buffer") and b_key:
+        org_id, channels = buffer_list_channels(b_key)
+        out["buffer"] = {"organizationId": org_id, "channels": channels}
+
+    print(json.dumps(out, ensure_ascii=False, indent=2))
     return 0
 
 
@@ -573,6 +1010,7 @@ def cmd_publish(args: argparse.Namespace) -> int:
         cover_file=Path(args.cover_file) if args.cover_file else None,
         cover_url=args.cover_url,
         platforms=platforms,
+        provider=args.provider,
         scheduled_for=args.schedule,
         timezone=args.timezone,
         publish_now=args.publish_now,
@@ -586,12 +1024,18 @@ def cmd_publish(args: argparse.Namespace) -> int:
 def cmd_schedule_batch(args: argparse.Namespace) -> int:
     platforms = parse_platforms(args.platforms)
     plan = compute_batch_schedule(args.video_dirs, args.start_date, args.time)
-    accounts_cache = None
+    z_cache = None
+    b_cache = None
     if not args.dry_run:
-        accounts_cache = list_accounts(get_api_key(required=True))
+        z_key = get_api_key(required=(args.provider == "zernio"))
+        b_key = get_buffer_api_key(required=(args.provider == "buffer"))
+        if z_key and args.provider in ("auto", "zernio"):
+            z_cache = list_accounts(z_key)
+        if b_key and args.provider in ("auto", "buffer"):
+            b_cache = buffer_list_channels(b_key)
 
     for vdir_str, slot in plan:
-        print(f"\n=== {vdir_str} -> {slot} ({args.timezone}) ===")
+        print(f"\n=== {vdir_str} -> {slot} ({args.timezone}) [{args.provider}] ===")
         _execute_publish(
             video_dir=_resolve_video_dir(vdir_str),
             video_file=None,
@@ -599,13 +1043,15 @@ def cmd_schedule_batch(args: argparse.Namespace) -> int:
             cover_file=None,
             cover_url=None,
             platforms=platforms,
+            provider=args.provider,
             scheduled_for=slot,
             timezone=args.timezone,
             publish_now=False,
             draft=False,
             skip_validate=False,
             dry_run=args.dry_run,
-            accounts_cache=accounts_cache,
+            zernio_accounts_cache=z_cache,
+            buffer_cache=b_cache,
         )
     return 0
 
@@ -614,7 +1060,13 @@ def cmd_fix_youtube_published(args: argparse.Namespace) -> int:
     fixes = build_youtube_fix_payloads(REPO_ROOT)
     if args.dry_run:
         account_id = args.account_id or "DRY_RUN_YOUTUBE_ACCOUNT_ID"
-        print(json.dumps({"dryRun": True, "accountId": account_id, "edits": fixes}, ensure_ascii=False, indent=2))
+        print(
+            json.dumps(
+                {"dryRun": True, "accountId": account_id, "edits": fixes},
+                ensure_ascii=False,
+                indent=2,
+            )
+        )
         return 0
 
     api_key = get_api_key(required=True)
@@ -731,11 +1183,12 @@ def cmd_analytics(args: argparse.Namespace) -> int:
 
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(
-        description="Autopiloto multirred Aprende Rápido (Zernio API v2)"
+        description="Autopiloto multirred gratuito Aprende Rápido (Zernio Free + Buffer Free)"
     )
     sub = parser.add_subparsers(dest="command", required=True)
 
-    p_acc = sub.add_parser("accounts", help="Lista cuentas conectadas en Zernio")
+    p_acc = sub.add_parser("accounts", help="Lista cuentas conectadas en Zernio y/o Buffer")
+    p_acc.add_argument("--provider", choices=("auto", "zernio", "buffer"), default="auto")
     p_acc.add_argument("--dry-run", action="store_true")
     p_acc.set_defaults(func=cmd_accounts)
 
@@ -746,6 +1199,7 @@ def build_parser() -> argparse.ArgumentParser:
     p_pub.add_argument("--cover-file")
     p_pub.add_argument("--cover-url")
     p_pub.add_argument("--platforms", default=",".join(DEFAULT_PLATFORMS))
+    p_pub.add_argument("--provider", choices=("auto", "zernio", "buffer"), default="auto")
     p_pub.add_argument("--schedule", help="ISO local YYYY-MM-DDTHH:MM:SS")
     p_pub.add_argument("--timezone", default=DEFAULT_TIMEZONE)
     mode = p_pub.add_mutually_exclusive_group()
@@ -761,6 +1215,7 @@ def build_parser() -> argparse.ArgumentParser:
     p_batch.add_argument("--time", default="18:00:00", help="HH:MM:SS")
     p_batch.add_argument("--timezone", default=DEFAULT_TIMEZONE)
     p_batch.add_argument("--platforms", default=",".join(DEFAULT_PLATFORMS))
+    p_batch.add_argument("--provider", choices=("auto", "zernio", "buffer"), default="auto")
     p_batch.add_argument("--dry-run", action="store_true")
     p_batch.set_defaults(func=cmd_schedule_batch)
 
@@ -774,7 +1229,7 @@ def build_parser() -> argparse.ArgumentParser:
 
     p_fb = sub.add_parser(
         "sync-facebook-branding",
-        help="Actualiza avatar, portada y bio de la Página de Facebook",
+        help="Actualiza avatar, portada y bio de la Página de Facebook (vía Zernio)",
     )
     p_fb.add_argument("--account-id")
     p_fb.add_argument("--avatar-url")
@@ -782,7 +1237,7 @@ def build_parser() -> argparse.ArgumentParser:
     p_fb.add_argument("--dry-run", action="store_true")
     p_fb.set_defaults(func=cmd_sync_facebook_branding)
 
-    p_ana = sub.add_parser("analytics", help="Lee métricas de cuentas y posts")
+    p_ana = sub.add_parser("analytics", help="Lee métricas de cuentas y posts (vía Zernio)")
     p_ana.add_argument("--days", type=int, default=30)
     p_ana.add_argument("--dry-run", action="store_true")
     p_ana.set_defaults(func=cmd_analytics)
