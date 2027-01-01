@@ -744,8 +744,11 @@ class TestAutopilotSocial(unittest.TestCase):
             self.assertEqual(data["voice"], "femenina_humana")
 
     def test_sfx_retention_chime_and_subliminal_mix(self) -> None:
-        import numpy as np
-        import sfx_retention as sr_mod
+        try:
+            import numpy as np
+            import sfx_retention as sr_mod
+        except ImportError:
+            self.skipTest("numpy/scipy not installed in bare unit-test environment")
 
         sr = 48000
         chime = sr_mod.synth_samsung_latam_chime(sr=sr)
