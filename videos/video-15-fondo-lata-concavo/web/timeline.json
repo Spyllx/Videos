@@ -2,8 +2,8 @@
   "fps": 30,
   "width": 1080,
   "height": 1920,
-  "totalFrames": 1188,
-  "duration": 39.6,
+  "totalFrames": 1035,
+  "duration": 34.5,
   "provider": "kokoro",
   "license": "Apache-2.0",
   "voice": "femenina_humana",
@@ -11,44 +11,43 @@
   "speed": 1.02,
   "scenes": {
     "s1_start": 0.0,
-    "s1_end": 3.493,
-    "s2_start": 3.493,
-    "s2_end": 13.383,
-    "s3_start": 13.383,
-    "s3_end": 24.013,
-    "s4_start": 24.013,
-    "s4_end": 29.909,
-    "s5_start": 29.909,
-    "s5_end": 39.6,
-    "cta_start": 35.064,
-    "cta_pill_start": 35.064,
-    "loop_start": 38.9
+    "s1_end": 2.316,
+    "s2_start": 2.316,
+    "s2_end": 10.971,
+    "s3_start": 10.971,
+    "s3_end": 19.811,
+    "s4_start": 19.811,
+    "s4_end": 25.879,
+    "s5_start": 25.879,
+    "s5_end": 34.5,
+    "cta_start": 30.509,
+    "cta_pill_start": 30.509,
+    "loop_start": 33.8
   },
   "markers": {
-    "t_hundido": 2.547,
-    "t_seis_atm": 9.389,
-    "t_inflaria": 16.99,
-    "t_grueso": 20.454,
-    "t_decimas": 28.121,
-    "t_boveda": 34.263,
-    "t_cta": 35.064
+    "t_hundido": 1.669,
+    "t_seis_atm": 7.474,
+    "t_inflaria": 13.98,
+    "t_grueso": 16.845,
+    "t_decimas": 24.041,
+    "t_boveda": 29.776,
+    "t_cta": 30.509
   },
   "audit": {
     "architecture": "C-loop",
-    "estimated_wps": 2.7,
-    "total_duration_s": 39.6,
-    "reveal_start_pct": 75.5,
-    "key_punch_pct": 86.5,
-    "max_cue_duration_s": 10.37,
-    "cta_duration_s": 4.44,
-    "loop_seam_s": 0.152,
+    "total_duration_s": 34.5,
+    "reveal_start_pct": 75.0,
+    "key_punch_pct": 86.3,
+    "max_cue_duration_s": 8.58,
+    "cta_duration_s": 3.9,
+    "loop_seam_s": 0.147,
     "subliminal_pings": [
       {
         "t": 0.2,
         "gain_db": -17.5
       },
       {
-        "t": 13.603,
+        "t": 11.191,
         "gain_db": -19.5
       }
     ],
@@ -58,50 +57,50 @@
     "cue_01": {
       "scene": 1,
       "start": 0.06,
-      "end": 3.393,
-      "duration": 3.333,
+      "end": 2.216,
+      "duration": 2.156,
       "text": "Por qué el fondo de tu lata está hundido."
     },
     "cue_02": {
       "scene": 2,
-      "start": 3.633,
-      "end": 13.263,
-      "duration": 9.63,
+      "start": 2.456,
+      "end": 10.851,
+      "duration": 8.395,
       "text": "No es para darte menos bebida ni ahorrar aluminio. Adentro, el gas empuja con más de seis atmósferas, más del doble que una llanta de carro."
     },
     "cue_03": {
       "scene": 3,
-      "start": 13.523,
-      "end": 23.893,
-      "duration": 10.37,
+      "start": 11.111,
+      "end": 19.691,
+      "duration": 8.579,
       "text": "Si esa base fuera plana, el calor del camión la inflaría y la lata bailaría en tu mesa. Y usar aluminio grueso dispararía el peso y el costo."
     },
     "cue_04": {
       "scene": 4,
-      "start": 24.153,
-      "end": 29.709,
-      "duration": 5.556,
+      "start": 19.951,
+      "end": 25.679,
+      "duration": 5.728,
       "text": "Entonces, ¿cómo aguanta seis atmósferas una lámina de aluminio de apenas tres décimas de milímetro?"
     },
     "cue_05": {
       "scene": 5,
-      "start": 30.069,
-      "end": 34.884,
-      "duration": 4.815,
+      "start": 26.039,
+      "end": 30.329,
+      "duration": 4.291,
       "text": "Con un arco invertido: empuja la presión al borde grueso, como una bóveda."
     },
     "cue_06": {
       "scene": 5,
-      "start": 35.064,
-      "end": 39.508,
-      "duration": 4.444,
+      "start": 30.509,
+      "end": 34.413,
+      "duration": 3.904,
       "text": "Envíaselo a quien pensaba que era trampa, síguenos… y así ya sabes…"
     }
   },
   "subtitles": [
     {
       "start": 0.06,
-      "end": 1.521,
+      "end": 0.998,
       "text": "POR QUÉ EL FONDO",
       "segments": [
         {
@@ -116,8 +115,8 @@
       "accent": "cyan"
     },
     {
-      "start": 1.541,
-      "end": 3.393,
+      "start": 1.018,
+      "end": 2.216,
       "text": "DE TU LATA ESTÁ HUNDIDO.",
       "segments": [
         {
@@ -132,8 +131,8 @@
       "accent": "coral"
     },
     {
-      "start": 3.633,
-      "end": 6.239,
+      "start": 2.456,
+      "end": 4.726,
       "text": "NO ES PARA DARTE MENOS BEBIDA",
       "segments": [
         {
@@ -148,8 +147,8 @@
       "accent": "amber"
     },
     {
-      "start": 6.259,
-      "end": 7.553,
+      "start": 4.746,
+      "end": 5.871,
       "text": "NI AHORRAR ALUMINIO.",
       "segments": [
         {
@@ -164,8 +163,8 @@
       "accent": "amber"
     },
     {
-      "start": 7.573,
-      "end": 9.741,
+      "start": 5.891,
+      "end": 7.778,
       "text": "ADENTRO EL GAS EMPUJA CON",
       "segments": [
         {
@@ -180,8 +179,8 @@
       "accent": "cyan"
     },
     {
-      "start": 9.761,
-      "end": 10.617,
+      "start": 7.798,
+      "end": 8.542,
       "text": "+6 ATMÓSFERAS,",
       "segments": [
         {
@@ -192,8 +191,8 @@
       "accent": "coral"
     },
     {
-      "start": 10.637,
-      "end": 13.263,
+      "start": 8.562,
+      "end": 10.851,
       "text": "MÁS DEL DOBLE QUE UNA LLANTA.",
       "segments": [
         {
@@ -208,8 +207,8 @@
       "accent": "coral"
     },
     {
-      "start": 13.523,
-      "end": 15.14,
+      "start": 11.111,
+      "end": 12.446,
       "text": "SI FUERA PLANA,",
       "segments": [
         {
@@ -224,8 +223,8 @@
       "accent": "amber"
     },
     {
-      "start": 15.16,
-      "end": 17.324,
+      "start": 12.466,
+      "end": 14.252,
       "text": "EL CALOR LA INFLARÍA",
       "segments": [
         {
@@ -240,8 +239,8 @@
       "accent": "coral"
     },
     {
-      "start": 17.344,
-      "end": 20.052,
+      "start": 14.272,
+      "end": 16.51,
       "text": "Y BAILARÍA EN TU MESA.",
       "segments": [
         {
@@ -256,8 +255,8 @@
       "accent": "coral"
     },
     {
-      "start": 20.072,
-      "end": 21.69,
+      "start": 16.53,
+      "end": 17.864,
       "text": "Y ALUMINIO GRUESO",
       "segments": [
         {
@@ -272,8 +271,8 @@
       "accent": "amber"
     },
     {
-      "start": 21.71,
-      "end": 23.893,
+      "start": 17.884,
+      "end": 19.691,
       "text": "DISPARARÍA PESO Y COSTO.",
       "segments": [
         {
@@ -288,8 +287,8 @@
       "accent": "coral"
     },
     {
-      "start": 24.153,
-      "end": 26.355,
+      "start": 19.951,
+      "end": 22.222,
       "text": "¿CÓMO AGUANTA 6 ATMÓSFERAS",
       "segments": [
         {
@@ -304,8 +303,8 @@
       "accent": "coral"
     },
     {
-      "start": 26.375,
-      "end": 28.578,
+      "start": 22.242,
+      "end": 24.513,
       "text": "UNA LÁMINA DE APENAS",
       "segments": [
         {
@@ -320,8 +319,8 @@
       "accent": "default"
     },
     {
-      "start": 28.598,
-      "end": 29.709,
+      "start": 24.533,
+      "end": 25.679,
       "text": "0.3 MILÍMETROS?",
       "segments": [
         {
@@ -332,8 +331,8 @@
       "accent": "emerald"
     },
     {
-      "start": 30.069,
-      "end": 31.531,
+      "start": 26.039,
+      "end": 27.339,
       "text": "CON UN ARCO INVERTIDO:",
       "segments": [
         {
@@ -348,8 +347,8 @@
       "accent": "emerald"
     },
     {
-      "start": 31.551,
-      "end": 33.753,
+      "start": 27.359,
+      "end": 29.319,
       "text": "EMPUJA LA PRESIÓN AL BORDE GRUESO,",
       "segments": [
         {
@@ -364,8 +363,8 @@
       "accent": "coral"
     },
     {
-      "start": 33.773,
-      "end": 34.884,
+      "start": 29.339,
+      "end": 30.329,
       "text": "COMO UNA BÓVEDA.",
       "segments": [
         {
@@ -376,8 +375,8 @@
       "accent": "cyan"
     },
     {
-      "start": 35.064,
-      "end": 36.525,
+      "start": 30.509,
+      "end": 31.791,
       "text": "ENVÍASELO A QUIEN PENSABA",
       "segments": [
         {
@@ -392,8 +391,8 @@
       "accent": "cyan"
     },
     {
-      "start": 36.545,
-      "end": 37.636,
+      "start": 31.811,
+      "end": 32.767,
       "text": "QUE ERA TRAMPA,",
       "segments": [
         {
@@ -404,8 +403,8 @@
       "accent": "amber"
     },
     {
-      "start": 37.656,
-      "end": 38.007,
+      "start": 32.787,
+      "end": 33.092,
       "text": "SÍGUENOS…",
       "segments": [
         {
@@ -416,8 +415,8 @@
       "accent": "emerald"
     },
     {
-      "start": 38.027,
-      "end": 39.508,
+      "start": 33.112,
+      "end": 34.413,
       "text": "Y ASÍ YA SABES…",
       "segments": [
         {
