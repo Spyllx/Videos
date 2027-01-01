@@ -148,18 +148,16 @@
     }
   ],
   "last_quota_after": {
-    "checkedAt": "2026-12-31T17:45:57.169712-04:00",
+    "checkedAt": "2026-12-31T21:58:42.309984-04:00",
     "maxSlotsPerChannel": 10,
-    "minFreeSlots": 1,
+    "minFreeSlots": 3,
     "channels": {
       "instagram": {
-        "scheduledCount": 9,
+        "scheduledCount": 7,
         "maxSlots": 10,
-        "freeSlots": 1,
+        "freeSlots": 3,
         "latestDueAtLocal": "2027-01-05T18:00:00-04:00",
         "scheduledDueAts": [
-          "2026-12-31T22:00:00.000Z",
-          "2027-01-01T01:00:00.000Z",
           "2027-01-01T13:00:00.000Z",
           "2027-01-01T22:00:00.000Z",
           "2027-01-02T13:00:00.000Z",
@@ -170,13 +168,11 @@
         ]
       },
       "facebook": {
-        "scheduledCount": 9,
+        "scheduledCount": 7,
         "maxSlots": 10,
-        "freeSlots": 1,
+        "freeSlots": 3,
         "latestDueAtLocal": "2027-01-05T18:00:00-04:00",
         "scheduledDueAts": [
-          "2026-12-31T22:00:00.000Z",
-          "2027-01-01T01:00:00.000Z",
           "2027-01-01T13:00:00.000Z",
           "2027-01-01T22:00:00.000Z",
           "2027-01-02T13:00:00.000Z",
@@ -189,7 +185,9 @@
     }
   },
   "recommended_next_slots": [
-    "2027-01-01T13:00:00"
+    "2027-01-01T13:00:00",
+    "2027-01-01T21:00:00",
+    "2027-01-02T13:00:00"
   ],
   "last_quota_before": {
     "checkedAt": "2026-12-31T17:36:52.632690-04:00",
