@@ -145,6 +145,24 @@
         "audio_codec": "aac",
         "duration_s": 50.27
       }
+    },
+    {
+      "video_dir": "videos/video-14-enchufe-tercera-pata",
+      "status": "pending",
+      "scheduled_for": null,
+      "providers": {
+        "zernio": null,
+        "buffer": null
+      }
+    },
+    {
+      "video_dir": "videos/video-15-fondo-lata-concavo",
+      "status": "pending",
+      "scheduled_for": null,
+      "providers": {
+        "zernio": null,
+        "buffer": null
+      }
     }
   ],
   "last_quota_after": {

@@ -1,0 +1,573 @@
+{
+  "fps": 30,
+  "width": 1080,
+  "height": 1920,
+  "totalFrames": 1855,
+  "duration": 61.833,
+  "provider": "kokoro",
+  "license": "Apache-2.0",
+  "voice": "femenina_humana",
+  "lang": "es-419",
+  "speed": 1.02,
+  "scenes": {
+    "s1_start": 0.0,
+    "s1_end": 3.864,
+    "s2_start": 3.864,
+    "s2_end": 16.346,
+    "s3_start": 16.346,
+    "s3_end": 33.273,
+    "s4_start": 33.273,
+    "s4_end": 47.727,
+    "s5_start": 47.727,
+    "s5_end": 61.833,
+    "cta_start": 57.326,
+    "cta_pill_start": 57.326,
+    "loop_start": 61.133
+  },
+  "markers": {
+    "t_mas_larga": 2.834,
+    "t_cable_suelto": 11.428,
+    "t_mano": 15.454,
+    "t_varilla": 21.067,
+    "t_interruptor": 26.789,
+    "t_puesta_tierra": 28.106,
+    "t_medias": 32.35,
+    "t_escape": 39.169,
+    "t_jalarlo": 40.209,
+    "t_entonces": 42.393,
+    "t_tres_mm": 49.189,
+    "t_primero": 54.554,
+    "t_cta": 57.326
+  },
+  "audit": {
+    "architecture": "B-loop",
+    "estimated_wps": 2.7,
+    "total_duration_s": 61.833,
+    "reveal_start_pct": 77.2,
+    "key_punch_pct": 88.2,
+    "max_cue_duration_s": 16.67,
+    "cta_duration_s": 4.44,
+    "loop_seam_s": 0.123,
+    "subliminal_pings": [
+      {
+        "t": 0.2,
+        "gain_db": -17.5
+      },
+      {
+        "t": 33.493,
+        "gain_db": -19.5
+      }
+    ],
+    "zero_flat_stretches_under_20s": true
+  },
+  "cues": {
+    "cue_01": {
+      "scene": 1,
+      "start": 0.06,
+      "end": 3.764,
+      "duration": 3.704,
+      "text": "Por qué esa tercera pata del enchufe es más larga."
+    },
+    "cue_02": {
+      "scene": 2,
+      "start": 4.004,
+      "end": 16.226,
+      "duration": 12.222,
+      "text": "Si usas solo dos patas, la corriente entra por una y vuelve por la otra. Funciona perfecto… hasta que un cable suelto toca el metal y te espera para descargarse por tu mano."
+    },
+    "cue_03": {
+      "scene": 3,
+      "start": 16.486,
+      "end": 33.153,
+      "duration": 16.667,
+      "text": "Por eso añaden un tercer cable pegado al chasis que baja directo a una varilla enterrada bajo tierra. Si hay fuga, la corriente toma ese atajo y dispara el interruptor: es la puesta a tierra. Ahora sí aguanta… hasta que el enchufe queda a medias."
+    },
+    "cue_04": {
+      "scene": 4,
+      "start": 33.413,
+      "end": 47.487,
+      "duration": 14.074,
+      "text": "Si las tres patas midieran igual, entrar inclinado metería corriente al chasis antes de asegurar el escape, y al jalarlo quedaría vivo un instante. Entonces, ¿cómo obligas al enchufe a respetar el orden aunque lo conectes a ciegas?"
+    },
+    "cue_05": {
+      "scene": 5,
+      "start": 47.887,
+      "end": 57.146,
+      "duration": 9.259,
+      "text": "Alargando esa pata unos tres milímetros: primero conecta la tierra y se desconecta al final. Así funciona el principio primero en conectar, último en desconectar."
+    },
+    "cue_06": {
+      "scene": 5,
+      "start": 57.326,
+      "end": 61.77,
+      "duration": 4.444,
+      "text": "Envíaselo a quien la corta con pinzas, síguenos… y así ya sabes…"
+    }
+  },
+  "subtitles": [
+    {
+      "start": 0.06,
+      "end": 1.892,
+      "text": "POR QUÉ ESA TERCERA PATA",
+      "segments": [
+        {
+          "text": "POR QUÉ ESA",
+          "hl": "cyan"
+        },
+        {
+          "text": "TERCERA PATA",
+          "hl": "amber"
+        }
+      ],
+      "accent": "amber"
+    },
+    {
+      "start": 1.912,
+      "end": 3.764,
+      "text": "DEL ENCHUFE ES MÁS LARGA.",
+      "segments": [
+        {
+          "text": "DEL ENCHUFE",
+          "hl": null
+        },
+        {
+          "text": "ES MÁS LARGA.",
+          "hl": "coral"
+        }
+      ],
+      "accent": "coral"
+    },
+    {
+      "start": 4.004,
+      "end": 6.334,
+      "text": "SI USAS SOLO DOS PATAS,",
+      "segments": [
+        {
+          "text": "SI USAS SOLO",
+          "hl": null
+        },
+        {
+          "text": "DOS PATAS,",
+          "hl": "cyan"
+        }
+      ],
+      "accent": "cyan"
+    },
+    {
+      "start": 6.354,
+      "end": 8.685,
+      "text": "LA CORRIENTE ENTRA Y VUELVE.",
+      "segments": [
+        {
+          "text": "LA CORRIENTE ENTRA",
+          "hl": null
+        },
+        {
+          "text": "Y VUELVE.",
+          "hl": "cyan"
+        }
+      ],
+      "accent": "cyan"
+    },
+    {
+      "start": 8.705,
+      "end": 9.625,
+      "text": "FUNCIONA PERFECTO…",
+      "segments": [
+        {
+          "text": "FUNCIONA PERFECTO…",
+          "hl": "emerald"
+        }
+      ],
+      "accent": "emerald"
+    },
+    {
+      "start": 9.645,
+      "end": 11.975,
+      "text": "HASTA QUE UN CABLE SUELTO",
+      "segments": [
+        {
+          "text": "HASTA QUE",
+          "hl": "coral"
+        },
+        {
+          "text": "UN CABLE SUELTO",
+          "hl": "coral"
+        }
+      ],
+      "accent": "coral"
+    },
+    {
+      "start": 11.995,
+      "end": 13.386,
+      "text": "TOCA EL METAL",
+      "segments": [
+        {
+          "text": "TOCA EL METAL",
+          "hl": "amber"
+        }
+      ],
+      "accent": "amber"
+    },
+    {
+      "start": 13.406,
+      "end": 16.226,
+      "text": "Y SE DESCARGA POR TU MANO.",
+      "segments": [
+        {
+          "text": "Y SE DESCARGA",
+          "hl": "coral"
+        },
+        {
+          "text": "POR TU MANO.",
+          "hl": "coral"
+        }
+      ],
+      "accent": "coral"
+    },
+    {
+      "start": 16.486,
+      "end": 18.371,
+      "text": "AÑADEN UN TERCER CABLE",
+      "segments": [
+        {
+          "text": "AÑADEN UN",
+          "hl": null
+        },
+        {
+          "text": "TERCER CABLE",
+          "hl": "emerald"
+        }
+      ],
+      "accent": "emerald"
+    },
+    {
+      "start": 18.391,
+      "end": 19.799,
+      "text": "PEGADO AL CHASIS",
+      "segments": [
+        {
+          "text": "PEGADO AL CHASIS",
+          "hl": "emerald"
+        }
+      ],
+      "accent": "emerald"
+    },
+    {
+      "start": 19.819,
+      "end": 22.18,
+      "text": "HASTA UNA VARILLA BAJO TIERRA.",
+      "segments": [
+        {
+          "text": "HASTA UNA VARILLA",
+          "hl": "cyan"
+        },
+        {
+          "text": "BAJO TIERRA.",
+          "hl": "emerald"
+        }
+      ],
+      "accent": "emerald"
+    },
+    {
+      "start": 22.2,
+      "end": 25.038,
+      "text": "SI HAY FUGA, TOMA ESE ATAJO",
+      "segments": [
+        {
+          "text": "SI HAY FUGA,",
+          "hl": "amber"
+        },
+        {
+          "text": "TOMA ESE ATAJO",
+          "hl": "emerald"
+        }
+      ],
+      "accent": "emerald"
+    },
+    {
+      "start": 25.058,
+      "end": 26.942,
+      "text": "Y DISPARA EL INTERRUPTOR:",
+      "segments": [
+        {
+          "text": "Y DISPARA",
+          "hl": "coral"
+        },
+        {
+          "text": "EL INTERRUPTOR:",
+          "hl": "amber"
+        }
+      ],
+      "accent": "coral"
+    },
+    {
+      "start": 26.962,
+      "end": 29.323,
+      "text": "ES LA PUESTA A TIERRA.",
+      "segments": [
+        {
+          "text": "ES LA PUESTA",
+          "hl": null
+        },
+        {
+          "text": "A TIERRA.",
+          "hl": "emerald"
+        }
+      ],
+      "accent": "emerald"
+    },
+    {
+      "start": 29.343,
+      "end": 30.752,
+      "text": "AHORA SÍ AGUANTA…",
+      "segments": [
+        {
+          "text": "AHORA SÍ AGUANTA…",
+          "hl": "emerald"
+        }
+      ],
+      "accent": "emerald"
+    },
+    {
+      "start": 30.772,
+      "end": 33.153,
+      "text": "HASTA QUE QUEDA A MEDIAS.",
+      "segments": [
+        {
+          "text": "HASTA QUE",
+          "hl": "coral"
+        },
+        {
+          "text": "QUEDA A MEDIAS.",
+          "hl": "coral"
+        }
+      ],
+      "accent": "coral"
+    },
+    {
+      "start": 33.413,
+      "end": 35.645,
+      "text": "SI MIDIERAN LO MISMO,",
+      "segments": [
+        {
+          "text": "SI MIDIERAN",
+          "hl": null
+        },
+        {
+          "text": "LO MISMO,",
+          "hl": "amber"
+        }
+      ],
+      "accent": "amber"
+    },
+    {
+      "start": 35.665,
+      "end": 36.771,
+      "text": "ENTRAR INCLINADO",
+      "segments": [
+        {
+          "text": "ENTRAR INCLINADO",
+          "hl": "amber"
+        }
+      ],
+      "accent": "amber"
+    },
+    {
+      "start": 36.791,
+      "end": 39.586,
+      "text": "METERÍA CORRIENTE ANTES DEL ESCAPE.",
+      "segments": [
+        {
+          "text": "METERÍA CORRIENTE",
+          "hl": "coral"
+        },
+        {
+          "text": "ANTES DEL ESCAPE.",
+          "hl": "coral"
+        }
+      ],
+      "accent": "coral"
+    },
+    {
+      "start": 39.606,
+      "end": 42.4,
+      "text": "Y AL JALARLO, QUEDARÍA VIVO.",
+      "segments": [
+        {
+          "text": "Y AL JALARLO,",
+          "hl": null
+        },
+        {
+          "text": "QUEDARÍA VIVO.",
+          "hl": "coral"
+        }
+      ],
+      "accent": "coral"
+    },
+    {
+      "start": 42.42,
+      "end": 44.652,
+      "text": "¿CÓMO OBLIGAS AL ENCHUFE",
+      "segments": [
+        {
+          "text": "¿CÓMO OBLIGAS",
+          "hl": "cyan"
+        },
+        {
+          "text": "AL ENCHUFE",
+          "hl": null
+        }
+      ],
+      "accent": "cyan"
+    },
+    {
+      "start": 44.672,
+      "end": 47.487,
+      "text": "A RESPETAR EL ORDEN SIEMPRE?",
+      "segments": [
+        {
+          "text": "A RESPETAR",
+          "hl": "amber"
+        },
+        {
+          "text": "EL ORDEN SIEMPRE?",
+          "hl": "cyan"
+        }
+      ],
+      "accent": "amber"
+    },
+    {
+      "start": 47.887,
+      "end": 49.41,
+      "text": "ALARGÁNDOLA 3 MILÍMETROS:",
+      "segments": [
+        {
+          "text": "ALARGÁNDOLA",
+          "hl": "emerald"
+        },
+        {
+          "text": "3 MILÍMETROS:",
+          "hl": "cyan"
+        }
+      ],
+      "accent": "emerald"
+    },
+    {
+      "start": 49.43,
+      "end": 51.468,
+      "text": "PRIMERO CONECTA LA TIERRA",
+      "segments": [
+        {
+          "text": "PRIMERO CONECTA",
+          "hl": "emerald"
+        },
+        {
+          "text": "LA TIERRA",
+          "hl": "emerald"
+        }
+      ],
+      "accent": "emerald"
+    },
+    {
+      "start": 51.488,
+      "end": 54.04,
+      "text": "Y SE SUELTA AL FINAL.",
+      "segments": [
+        {
+          "text": "Y SE SUELTA",
+          "hl": null
+        },
+        {
+          "text": "AL FINAL.",
+          "hl": "amber"
+        }
+      ],
+      "accent": "amber"
+    },
+    {
+      "start": 54.06,
+      "end": 55.583,
+      "text": "PRIMERO EN CONECTAR,",
+      "segments": [
+        {
+          "text": "PRIMERO EN",
+          "hl": "cyan"
+        },
+        {
+          "text": "CONECTAR,",
+          "hl": "emerald"
+        }
+      ],
+      "accent": "emerald"
+    },
+    {
+      "start": 55.603,
+      "end": 57.146,
+      "text": "ÚLTIMO EN DESCONECTAR.",
+      "segments": [
+        {
+          "text": "ÚLTIMO EN",
+          "hl": "amber"
+        },
+        {
+          "text": "DESCONECTAR.",
+          "hl": "coral"
+        }
+      ],
+      "accent": "coral"
+    },
+    {
+      "start": 57.326,
+      "end": 59.158,
+      "text": "ENVÍASELO A QUIEN LA CORTA",
+      "segments": [
+        {
+          "text": "ENVÍASELO A",
+          "hl": "cyan"
+        },
+        {
+          "text": "QUIEN LA CORTA",
+          "hl": "coral"
+        }
+      ],
+      "accent": "coral"
+    },
+    {
+      "start": 59.178,
+      "end": 59.898,
+      "text": "CON PINZAS,",
+      "segments": [
+        {
+          "text": "CON PINZAS,",
+          "hl": "amber"
+        }
+      ],
+      "accent": "amber"
+    },
+    {
+      "start": 59.918,
+      "end": 60.269,
+      "text": "SÍGUENOS…",
+      "segments": [
+        {
+          "text": "SÍGUENOS…",
+          "hl": "emerald"
+        }
+      ],
+      "accent": "emerald"
+    },
+    {
+      "start": 60.289,
+      "end": 61.77,
+      "text": "Y ASÍ YA SABES…",
+      "segments": [
+        {
+          "text": "Y ASÍ YA SABES…",
+          "hl": "cyan"
+        }
+      ],
+      "accent": "cyan"
+    }
+  ]
+}

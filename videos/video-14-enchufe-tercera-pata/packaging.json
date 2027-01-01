@@ -1,0 +1,57 @@
+{
+  "video_id": "video-14-enchufe-tercera-pata",
+  "category": "Ingeniería eléctrica",
+  "title": "Por qué la tercera pata del enchufe es más larga",
+  "caption": "Esos tres milímetros extra no son un defecto de fábrica ni un capricho del fabricante: esconden una regla crítica cuando algo falla dentro de un aparato metálico.",
+  "comment_question": "¿Conoces a alguien que le haya cortado esa tercera pata a un enchufe con pinzas?",
+  "sources": [
+    "ANSI/NEMA WD 6 — Wiring Devices: Dimensional Specifications (NEMA 5-15P / 5-15R, Type B grounding pin)",
+    "UL 498 — Standard for Attachment Plugs and Receptacles (First-Make, Last-Break Grounding)",
+    "NFPA 70 (NEC) Article 250 — Grounding and Bonding (Effective Ground-Fault Current Path)"
+  ],
+  "hashtags": [
+    "#Ingenieria",
+    "#Electricidad",
+    "#DisenoOculto",
+    "#DatosCuriosos",
+    "#AprendeRapido"
+  ],
+  "platforms": {
+    "youtube": {
+      "description": "Esos tres milímetros extra no son un defecto de fábrica ni un capricho del fabricante: esconden una regla crítica cuando algo falla dentro de un aparato metálico.\n\n✈️ Envíale esto a ese amigo que siempre pregunta cómo funcionan las cosas y 🔔 Suscríbete a Aprende Rápido para descubrir 2 misterios técnicos cada día.\n\n¿Conoces a alguien que le haya cortado esa tercera pata a un enchufe con pinzas?\n\nFuentes:\n• ANSI/NEMA WD 6 — Wiring Devices: Dimensional Specifications (NEMA 5-15P / 5-15R, Type B grounding pin)\n• UL 498 — Standard for Attachment Plugs and Receptacles (First-Make, Last-Break Grounding)\n• NFPA 70 (NEC) Article 250 — Grounding and Bonding (Effective Ground-Fault Current Path)",
+      "hashtags": [
+        "#Shorts",
+        "#Ingenieria",
+        "#Electricidad",
+        "#DisenoOculto",
+        "#AprendeRapido"
+      ]
+    },
+    "tiktok": {
+      "caption": "Esos tres milímetros extra no son un defecto de fábrica: esconden una regla crítica cuando algo falla dentro de un aparato metálico.\n\nEnvíaselo a quien le corta esa pata con pinzas.\n\n¿Conoces a alguien que le haya cortado esa tercera pata a un enchufe con pinzas?",
+      "hashtags": [
+        "#Ingenieria",
+        "#Electricidad",
+        "#CienciaCotidiana",
+        "#Curiosidades",
+        "#AprendeRapido"
+      ]
+    },
+    "instagram_facebook": {
+      "caption": "Esos tres milímetros extra no son un defecto de fábrica: esconden una regla crítica cuando algo falla dentro de un aparato metálico.\n\nEnvíaselo a ese amigo curioso.\n\n¿Conoces a alguien que le haya cortado esa tercera pata a un enchufe con pinzas?",
+      "hashtags": [
+        "#Ingenieria",
+        "#Electricidad",
+        "#SabiasQue",
+        "#DatosCuriosos",
+        "#AprendeRapido"
+      ]
+    }
+  },
+  "format": {
+    "aspect_ratio": "9:16",
+    "width": 1080,
+    "height": 1920,
+    "fps": 30
+  }
+}
