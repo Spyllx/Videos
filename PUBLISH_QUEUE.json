@@ -258,25 +258,158 @@
     },
     {
       "video_dir": "videos/video-16-bulbo-proa-barco",
-      "status": "pending",
-      "scheduled_for": null,
+      "status": "scheduled",
+      "scheduled_for": "2027-01-02T13:00:00",
       "providers": {
-        "zernio": null,
-        "buffer": null
+        "zernio": {
+          "id": "6b390842171083283ed7b809",
+          "status": "scheduled"
+        },
+        "buffer": [
+          {
+            "platform": "instagram",
+            "id": "6b3908467dc5efb273d8c304",
+            "status": "scheduled",
+            "dueAt": "2027-01-02T17:00:00.000Z"
+          },
+          {
+            "platform": "facebook",
+            "id": "6b390848392b2fb2d3518319",
+            "status": "scheduled",
+            "dueAt": "2027-01-02T17:00:00.000Z"
+          }
+        ]
+      },
+      "timeline_audit": {
+        "architecture": "A-loop",
+        "total_duration_s": 54.733,
+        "reveal_start_pct": 76.3,
+        "key_punch_pct": 86.7,
+        "max_cue_duration_s": 14.02,
+        "cta_duration_s": 4.08,
+        "loop_seam_s": 0.135,
+        "subliminal_pings": [
+          {
+            "t": 0.2,
+            "gain_db": -17.5
+          },
+          {
+            "t": 29.374,
+            "gain_db": -19.5
+          }
+        ],
+        "zero_flat_stretches_under_20s": true
+      },
+      "ffprobe": {
+        "file": "bulbo-proa-barco-short.mp4",
+        "size_mb": 20.05,
+        "video_codec": "h264",
+        "width": 1080,
+        "height": 1920,
+        "fps": "30/1",
+        "audio_codec": "aac",
+        "duration_s": 54.67
       }
     },
     {
       "video_dir": "videos/video-17-frenos-ascensor-cables",
-      "status": "pending",
-      "scheduled_for": null,
+      "status": "scheduled",
+      "scheduled_for": "2027-01-02T21:00:00",
       "providers": {
-        "zernio": null,
-        "buffer": null
+        "zernio": {
+          "id": "6b390c241d5ab9627b485380",
+          "status": "scheduled"
+        },
+        "buffer": [
+          {
+            "platform": "instagram",
+            "id": "6b390c275871fb99d50a043a",
+            "status": "scheduled",
+            "dueAt": "2027-01-03T01:00:00.000Z"
+          },
+          {
+            "platform": "facebook",
+            "id": "6b390c2a392b2fb2d3537788",
+            "status": "scheduled",
+            "dueAt": "2027-01-03T01:00:00.000Z"
+          }
+        ]
+      },
+      "timeline_audit": {
+        "architecture": "B-loop",
+        "total_duration_s": 58.7,
+        "reveal_start_pct": 75.9,
+        "key_punch_pct": 82.2,
+        "max_cue_duration_s": 14.26,
+        "cta_duration_s": 3.67,
+        "loop_seam_s": 0.121,
+        "subliminal_pings": [
+          {
+            "t": 0.2,
+            "gain_db": -17.5
+          },
+          {
+            "t": 30.976,
+            "gain_db": -19.5
+          }
+        ],
+        "zero_flat_stretches_under_20s": true
+      },
+      "ffprobe": {
+        "file": "frenos-ascensor-cables-short.mp4",
+        "size_mb": 20.17,
+        "video_codec": "h264",
+        "width": 1080,
+        "height": 1920,
+        "fps": "30/1",
+        "audio_codec": "aac",
+        "duration_s": 58.7
       }
     }
   ],
   "last_quota_after": {
-    "checkedAt": "2027-01-02T09:40:39.974515-04:00",
+    "checkedAt": "2027-01-02T10:39:38.783539-04:00",
+    "maxSlotsPerChannel": 10,
+    "minFreeSlots": 4,
+    "channels": {
+      "instagram": {
+        "scheduledCount": 6,
+        "maxSlots": 10,
+        "freeSlots": 4,
+        "latestDueAtLocal": "2027-01-05T18:00:00-04:00",
+        "scheduledDueAts": [
+          "2027-01-02T17:00:00.000Z",
+          "2027-01-02T22:00:00.000Z",
+          "2027-01-03T01:00:00.000Z",
+          "2027-01-03T22:00:00.000Z",
+          "2027-01-04T22:00:00.000Z",
+          "2027-01-05T22:00:00.000Z"
+        ]
+      },
+      "facebook": {
+        "scheduledCount": 6,
+        "maxSlots": 10,
+        "freeSlots": 4,
+        "latestDueAtLocal": "2027-01-05T18:00:00-04:00",
+        "scheduledDueAts": [
+          "2027-01-02T17:00:00.000Z",
+          "2027-01-02T22:00:00.000Z",
+          "2027-01-03T01:00:00.000Z",
+          "2027-01-03T22:00:00.000Z",
+          "2027-01-04T22:00:00.000Z",
+          "2027-01-05T22:00:00.000Z"
+        ]
+      }
+    }
+  },
+  "recommended_next_slots": [
+    "2027-01-03T13:00:00",
+    "2027-01-03T21:00:00",
+    "2027-01-04T13:00:00",
+    "2027-01-04T21:00:00"
+  ],
+  "last_quota_before": {
+    "checkedAt": "2027-01-02T10:11:54.481175-04:00",
     "maxSlotsPerChannel": 10,
     "minFreeSlots": 6,
     "channels": {
@@ -298,49 +431,6 @@
         "freeSlots": 6,
         "latestDueAtLocal": "2027-01-05T18:00:00-04:00",
         "scheduledDueAts": [
-          "2027-01-02T22:00:00.000Z",
-          "2027-01-03T22:00:00.000Z",
-          "2027-01-04T22:00:00.000Z",
-          "2027-01-05T22:00:00.000Z"
-        ]
-      }
-    }
-  },
-  "recommended_next_slots": [
-    "2027-01-02T13:00:00",
-    "2027-01-02T21:00:00",
-    "2027-01-03T13:00:00",
-    "2027-01-03T21:00:00",
-    "2027-01-04T13:00:00",
-    "2027-01-04T21:00:00"
-  ],
-  "last_quota_before": {
-    "checkedAt": "2027-01-01T10:12:40.305524-04:00",
-    "maxSlotsPerChannel": 10,
-    "minFreeSlots": 4,
-    "channels": {
-      "instagram": {
-        "scheduledCount": 6,
-        "maxSlots": 10,
-        "freeSlots": 4,
-        "latestDueAtLocal": "2027-01-05T18:00:00-04:00",
-        "scheduledDueAts": [
-          "2027-01-01T22:00:00.000Z",
-          "2027-01-02T13:00:00.000Z",
-          "2027-01-02T22:00:00.000Z",
-          "2027-01-03T22:00:00.000Z",
-          "2027-01-04T22:00:00.000Z",
-          "2027-01-05T22:00:00.000Z"
-        ]
-      },
-      "facebook": {
-        "scheduledCount": 6,
-        "maxSlots": 10,
-        "freeSlots": 4,
-        "latestDueAtLocal": "2027-01-05T18:00:00-04:00",
-        "scheduledDueAts": [
-          "2027-01-01T22:00:00.000Z",
-          "2027-01-02T13:00:00.000Z",
           "2027-01-02T22:00:00.000Z",
           "2027-01-03T22:00:00.000Z",
           "2027-01-04T22:00:00.000Z",
