@@ -258,17 +258,16 @@
     }
   ],
   "last_quota_after": {
-    "checkedAt": "2027-01-01T21:51:17.664753-04:00",
+    "checkedAt": "2027-01-02T09:40:39.974515-04:00",
     "maxSlotsPerChannel": 10,
-    "minFreeSlots": 5,
+    "minFreeSlots": 6,
     "channels": {
       "instagram": {
-        "scheduledCount": 5,
+        "scheduledCount": 4,
         "maxSlots": 10,
-        "freeSlots": 5,
+        "freeSlots": 6,
         "latestDueAtLocal": "2027-01-05T18:00:00-04:00",
         "scheduledDueAts": [
-          "2027-01-02T13:00:00.000Z",
           "2027-01-02T22:00:00.000Z",
           "2027-01-03T22:00:00.000Z",
           "2027-01-04T22:00:00.000Z",
@@ -276,12 +275,11 @@
         ]
       },
       "facebook": {
-        "scheduledCount": 5,
+        "scheduledCount": 4,
         "maxSlots": 10,
-        "freeSlots": 5,
+        "freeSlots": 6,
         "latestDueAtLocal": "2027-01-05T18:00:00-04:00",
         "scheduledDueAts": [
-          "2027-01-02T13:00:00.000Z",
           "2027-01-02T22:00:00.000Z",
           "2027-01-03T22:00:00.000Z",
           "2027-01-04T22:00:00.000Z",
@@ -295,7 +293,8 @@
     "2027-01-02T21:00:00",
     "2027-01-03T13:00:00",
     "2027-01-03T21:00:00",
-    "2027-01-04T13:00:00"
+    "2027-01-04T13:00:00",
+    "2027-01-04T21:00:00"
   ],
   "last_quota_before": {
     "checkedAt": "2027-01-01T10:12:40.305524-04:00",
