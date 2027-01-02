@@ -255,6 +255,24 @@
         "audio_codec": "aac",
         "duration_s": 34.5
       }
+    },
+    {
+      "video_dir": "videos/video-16-bulbo-proa-barco",
+      "status": "pending",
+      "scheduled_for": null,
+      "providers": {
+        "zernio": null,
+        "buffer": null
+      }
+    },
+    {
+      "video_dir": "videos/video-17-frenos-ascensor-cables",
+      "status": "pending",
+      "scheduled_for": null,
+      "providers": {
+        "zernio": null,
+        "buffer": null
+      }
     }
   ],
   "last_quota_after": {

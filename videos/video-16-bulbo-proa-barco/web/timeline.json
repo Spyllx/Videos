@@ -1,0 +1,527 @@
+{
+  "fps": 30,
+  "width": 1080,
+  "height": 1920,
+  "totalFrames": 1791,
+  "duration": 59.7,
+  "provider": "kokoro",
+  "license": "Apache-2.0",
+  "voice": "femenina_humana",
+  "lang": "es-419",
+  "speed": 1.02,
+  "estimated": true,
+  "scenes": {
+    "s1_start": 0.0,
+    "s1_end": 4.612,
+    "s2_start": 4.612,
+    "s2_end": 17.024,
+    "s3_start": 17.024,
+    "s3_end": 31.275,
+    "s4_start": 31.275,
+    "s4_end": 45.298,
+    "s5_start": 45.298,
+    "s5_end": 59.7,
+    "cta_start": 54.829,
+    "cta_pill_start": 54.829,
+    "loop_start": 59.0
+  },
+  "markers": {
+    "t_bulto": 2.564,
+    "t_ola": 8.567,
+    "t_esfera": 29.417,
+    "t_mira": 42.092,
+    "t_interferencia": 51.431,
+    "t_bulbo": 53.565,
+    "t_cta": 54.829
+  },
+  "audit": {
+    "architecture": "A-loop",
+    "total_duration_s": 59.7,
+    "reveal_start_pct": 75.9,
+    "key_punch_pct": 86.1,
+    "max_cue_duration_s": 13.97,
+    "cta_duration_s": 4.78,
+    "loop_seam_s": 0.152,
+    "subliminal_pings": [
+      {
+        "t": 0.2,
+        "gain_db": -17.5
+      },
+      {
+        "t": 31.495,
+        "gain_db": -19.5
+      }
+    ],
+    "zero_flat_stretches_under_20s": true
+  },
+  "cues": {
+    "cue_01": {
+      "scene": 1,
+      "start": 0.06,
+      "end": 4.472,
+      "duration": 4.412,
+      "text": "Por qué los barcos gigantes esconden un bulto redondo bajo el agua."
+    },
+    "cue_02": {
+      "scene": 2,
+      "start": 4.752,
+      "end": 16.884,
+      "duration": 12.132,
+      "text": "No es un parachoques ni un tanque secreto de carga. Cada ola enorme que levanta la proa se roba parte brutal del combustible, hasta frenar al buque como si subiera una cuesta eterna."
+    },
+    "cue_03": {
+      "scene": 3,
+      "start": 17.164,
+      "end": 31.135,
+      "duration": 13.971,
+      "text": "Por pura lógica, muchos piensan en afilar la nariz como un cuchillo. Pero aunque corte mejor, igual empuja agua hacia arriba y crea una cresta gigante. Entonces hicieron algo que suena absurdo: pusieron una esfera gorda justo delante."
+    },
+    "cue_04": {
+      "scene": 4,
+      "start": 31.415,
+      "end": 45.018,
+      "duration": 13.603,
+      "text": "Espera: más superficie bajo el mar significa más fricción. ¿Cómo es posible que una nariz más gorda ahorre entre doce y quince por ciento de combustible en crucero? Mira el agua justo antes de tocar el casco."
+    },
+    "cue_05": {
+      "scene": 5,
+      "start": 45.438,
+      "end": 54.629,
+      "duration": 9.191,
+      "text": "Su propia ola adelantada pone un valle justo donde nace la cresta del casco: ambas se anulan por interferencia destructiva. Es el bulbo de proa."
+    },
+    "cue_06": {
+      "scene": 5,
+      "start": 54.829,
+      "end": 59.608,
+      "duration": 4.779,
+      "text": "Envíaselo a ese amigo que ama la ingeniería, síguenos… y así ya sabes…"
+    }
+  },
+  "subtitles": [
+    {
+      "start": 0.06,
+      "end": 1.511,
+      "text": "POR QUÉ LOS BARCOS",
+      "segments": [
+        {
+          "text": "POR QUÉ",
+          "hl": "cyan"
+        },
+        {
+          "text": "LOS BARCOS",
+          "hl": null
+        }
+      ],
+      "accent": "cyan"
+    },
+    {
+      "start": 1.531,
+      "end": 2.246,
+      "text": "GIGANTES ESCONDEN",
+      "segments": [
+        {
+          "text": "GIGANTES ESCONDEN",
+          "hl": "cyan"
+        }
+      ],
+      "accent": "cyan"
+    },
+    {
+      "start": 2.266,
+      "end": 3.349,
+      "text": "UN BULTO REDONDO",
+      "segments": [
+        {
+          "text": "UN BULTO REDONDO",
+          "hl": "coral"
+        }
+      ],
+      "accent": "coral"
+    },
+    {
+      "start": 3.369,
+      "end": 4.472,
+      "text": "BAJO EL AGUA.",
+      "segments": [
+        {
+          "text": "BAJO EL AGUA.",
+          "hl": "amber"
+        }
+      ],
+      "accent": "amber"
+    },
+    {
+      "start": 4.752,
+      "end": 6.754,
+      "text": "NO ES PARACHOQUES",
+      "segments": [
+        {
+          "text": "NO ES",
+          "hl": null
+        },
+        {
+          "text": "PARACHOQUES",
+          "hl": "amber"
+        }
+      ],
+      "accent": "amber"
+    },
+    {
+      "start": 6.774,
+      "end": 9.45,
+      "text": "NI UN TANQUE SECRETO.",
+      "segments": [
+        {
+          "text": "NI UN TANQUE",
+          "hl": null
+        },
+        {
+          "text": "SECRETO.",
+          "hl": "amber"
+        }
+      ],
+      "accent": "amber"
+    },
+    {
+      "start": 9.47,
+      "end": 11.472,
+      "text": "CADA OLA ENORME",
+      "segments": [
+        {
+          "text": "CADA OLA ENORME",
+          "hl": "coral"
+        }
+      ],
+      "accent": "coral"
+    },
+    {
+      "start": 11.492,
+      "end": 12.82,
+      "text": "ROBA COMBUSTIBLE",
+      "segments": [
+        {
+          "text": "ROBA COMBUSTIBLE",
+          "hl": "coral"
+        }
+      ],
+      "accent": "coral"
+    },
+    {
+      "start": 12.84,
+      "end": 15.516,
+      "text": "Y FRENA AL BUQUE",
+      "segments": [
+        {
+          "text": "Y FRENA AL BUQUE",
+          "hl": "amber"
+        }
+      ],
+      "accent": "amber"
+    },
+    {
+      "start": 15.536,
+      "end": 16.884,
+      "text": "CUESTA ARRIBA.",
+      "segments": [
+        {
+          "text": "CUESTA ARRIBA.",
+          "hl": "coral"
+        }
+      ],
+      "accent": "coral"
+    },
+    {
+      "start": 17.164,
+      "end": 19.049,
+      "text": "AFILAR LA NARIZ",
+      "segments": [
+        {
+          "text": "AFILAR LA NARIZ",
+          "hl": "cyan"
+        }
+      ],
+      "accent": "cyan"
+    },
+    {
+      "start": 19.069,
+      "end": 20.954,
+      "text": "COMO UN CUCHILLO.",
+      "segments": [
+        {
+          "text": "COMO UN CUCHILLO.",
+          "hl": "cyan"
+        }
+      ],
+      "accent": "cyan"
+    },
+    {
+      "start": 20.974,
+      "end": 23.494,
+      "text": "PERO IGUAL EMPUJA AGUA",
+      "segments": [
+        {
+          "text": "PERO IGUAL",
+          "hl": null
+        },
+        {
+          "text": "EMPUJA AGUA",
+          "hl": "amber"
+        }
+      ],
+      "accent": "amber"
+    },
+    {
+      "start": 23.514,
+      "end": 26.67,
+      "text": "Y CREA UNA CRESTA GIGANTE.",
+      "segments": [
+        {
+          "text": "Y CREA UNA",
+          "hl": null
+        },
+        {
+          "text": "CRESTA GIGANTE.",
+          "hl": "coral"
+        }
+      ],
+      "accent": "coral"
+    },
+    {
+      "start": 26.69,
+      "end": 28.575,
+      "text": "HICIERON ALGO ABSURDO:",
+      "segments": [
+        {
+          "text": "HICIERON ALGO",
+          "hl": "amber"
+        },
+        {
+          "text": "ABSURDO:",
+          "hl": "coral"
+        }
+      ],
+      "accent": "coral"
+    },
+    {
+      "start": 28.595,
+      "end": 31.135,
+      "text": "UNA ESFERA GORDA DELANTE.",
+      "segments": [
+        {
+          "text": "UNA ESFERA GORDA",
+          "hl": "cyan"
+        },
+        {
+          "text": "DELANTE.",
+          "hl": null
+        }
+      ],
+      "accent": "cyan"
+    },
+    {
+      "start": 31.415,
+      "end": 34.634,
+      "text": "MÁS SUPERFICIE = MÁS FRICCIÓN.",
+      "segments": [
+        {
+          "text": "MÁS SUPERFICIE",
+          "hl": "amber"
+        },
+        {
+          "text": "= MÁS FRICCIÓN.",
+          "hl": "coral"
+        }
+      ],
+      "accent": "coral"
+    },
+    {
+      "start": 34.654,
+      "end": 37.873,
+      "text": "¿CÓMO AHORRA 12% A 15%",
+      "segments": [
+        {
+          "text": "¿CÓMO AHORRA",
+          "hl": "cyan"
+        },
+        {
+          "text": "12% A 15%",
+          "hl": "emerald"
+        }
+      ],
+      "accent": "emerald"
+    },
+    {
+      "start": 37.893,
+      "end": 40.464,
+      "text": "DE COMBUSTIBLE EN CRUCERO?",
+      "segments": [
+        {
+          "text": "DE COMBUSTIBLE",
+          "hl": "emerald"
+        },
+        {
+          "text": "EN CRUCERO?",
+          "hl": null
+        }
+      ],
+      "accent": "emerald"
+    },
+    {
+      "start": 40.484,
+      "end": 42.407,
+      "text": "MIRA EL AGUA",
+      "segments": [
+        {
+          "text": "MIRA EL AGUA",
+          "hl": "cyan"
+        }
+      ],
+      "accent": "cyan"
+    },
+    {
+      "start": 42.427,
+      "end": 45.018,
+      "text": "JUSTO ANTES DEL CASCO.",
+      "segments": [
+        {
+          "text": "JUSTO ANTES",
+          "hl": "amber"
+        },
+        {
+          "text": "DEL CASCO.",
+          "hl": "coral"
+        }
+      ],
+      "accent": "coral"
+    },
+    {
+      "start": 45.438,
+      "end": 46.869,
+      "text": "SU OLA ADELANTADA",
+      "segments": [
+        {
+          "text": "SU OLA ADELANTADA",
+          "hl": "cyan"
+        }
+      ],
+      "accent": "cyan"
+    },
+    {
+      "start": 46.889,
+      "end": 49.772,
+      "text": "PONE UN VALLE BAJO LA CRESTA.",
+      "segments": [
+        {
+          "text": "PONE UN VALLE",
+          "hl": "cyan"
+        },
+        {
+          "text": "BAJO LA CRESTA.",
+          "hl": "amber"
+        }
+      ],
+      "accent": "amber"
+    },
+    {
+      "start": 49.792,
+      "end": 51.707,
+      "text": "SE ANULAN POR INTERFERENCIA",
+      "segments": [
+        {
+          "text": "SE ANULAN POR",
+          "hl": null
+        },
+        {
+          "text": "INTERFERENCIA",
+          "hl": "emerald"
+        }
+      ],
+      "accent": "emerald"
+    },
+    {
+      "start": 51.727,
+      "end": 52.19,
+      "text": "DESTRUCTIVA.",
+      "segments": [
+        {
+          "text": "DESTRUCTIVA.",
+          "hl": "emerald"
+        }
+      ],
+      "accent": "emerald"
+    },
+    {
+      "start": 52.21,
+      "end": 54.629,
+      "text": "ES EL BULBO DE PROA.",
+      "segments": [
+        {
+          "text": "ES EL",
+          "hl": null
+        },
+        {
+          "text": "BULBO DE PROA.",
+          "hl": "cyan"
+        }
+      ],
+      "accent": "cyan"
+    },
+    {
+      "start": 54.829,
+      "end": 56.279,
+      "text": "ENVÍASELO A ESE AMIGO",
+      "segments": [
+        {
+          "text": "ENVÍASELO A",
+          "hl": "cyan"
+        },
+        {
+          "text": "ESE AMIGO",
+          "hl": "emerald"
+        }
+      ],
+      "accent": "emerald"
+    },
+    {
+      "start": 56.299,
+      "end": 57.75,
+      "text": "QUE AMA LA INGENIERÍA,",
+      "segments": [
+        {
+          "text": "QUE AMA LA",
+          "hl": null
+        },
+        {
+          "text": "INGENIERÍA,",
+          "hl": "amber"
+        }
+      ],
+      "accent": "amber"
+    },
+    {
+      "start": 57.77,
+      "end": 58.118,
+      "text": "SÍGUENOS…",
+      "segments": [
+        {
+          "text": "SÍGUENOS…",
+          "hl": "emerald"
+        }
+      ],
+      "accent": "emerald"
+    },
+    {
+      "start": 58.138,
+      "end": 59.608,
+      "text": "Y ASÍ YA SABES…",
+      "segments": [
+        {
+          "text": "Y ASÍ YA SABES…",
+          "hl": "cyan"
+        }
+      ],
+      "accent": "cyan"
+    }
+  ]
+}

@@ -1,0 +1,57 @@
+{
+  "video_id": "video-17-frenos-ascensor-cables",
+  "category": "Ingeniería mecánica y seguridad",
+  "title": "Por qué un ascensor no se estrella aunque se corten todos sus cables",
+  "caption": "Las películas siempre muestran la cabina cayendo en llamas si se rompe un cable, pero hay un mecanismo oculto bajo tus pies que funciona incluso sin un solo voltio de electricidad.",
+  "comment_question": "¿A ti también te ha dado nervios subir a un ascensor en un edificio muy alto?",
+  "sources": [
+    "ASME A17.1 / CSA B44 — Safety Code for Elevators and Escalators (Overspeed Governor & Type B Progressive Safety)",
+    "EN 81-20 — Safety Rules for the Construction and Installation of Lifts (≥ 115% Tripping Speed & Progressive Safety Gear)",
+    "Elisha Graves Otis — Crystal Palace Demonstration (1854) & U.S. Patent 31,128 (Improvement in Hoisting Apparatus, Jan 15, 1861)"
+  ],
+  "hashtags": [
+    "#Ingenieria",
+    "#Mecanica",
+    "#DisenoOculto",
+    "#DatosCuriosos",
+    "#AprendeRapido"
+  ],
+  "platforms": {
+    "youtube": {
+      "description": "Las películas siempre muestran la cabina cayendo en llamas si se rompe un cable, pero hay un mecanismo oculto bajo tus pies que funciona incluso sin un solo voltio de electricidad.\n\n✈️ Envíale esto a quien le teme al ascensor y 🔔 Suscríbete a Aprende Rápido para descubrir 2 misterios técnicos cada día.\n\n¿A ti también te ha dado nervios subir a un ascensor en un edificio muy alto?\n\nFuentes:\n• ASME A17.1 / CSA B44 — Safety Code for Elevators and Escalators (Overspeed Governor & Type B Progressive Safety)\n• EN 81-20 — Safety Rules for the Construction and Installation of Lifts (≥ 115% Tripping Speed & Progressive Safety Gear)\n• Elisha Graves Otis — Crystal Palace Demonstration (1854) & U.S. Patent 31,128 (Improvement in Hoisting Apparatus, Jan 15, 1861)",
+      "hashtags": [
+        "#Shorts",
+        "#Ingenieria",
+        "#Mecanica",
+        "#DisenoOculto",
+        "#AprendeRapido"
+      ]
+    },
+    "tiktok": {
+      "caption": "Las películas te hicieron temer a un cable roto, pero hay un sistema oculto bajo tus pies que frena la cabina incluso sin electricidad.\n\nEnvíaselo a quien le teme al ascensor.\n\n¿A ti también te ha dado nervios subir a un ascensor en un edificio muy alto?",
+      "hashtags": [
+        "#Ingenieria",
+        "#Mecanica",
+        "#CienciaCotidiana",
+        "#Curiosidades",
+        "#AprendeRapido"
+      ]
+    },
+    "instagram_facebook": {
+      "caption": "Las películas te hicieron temer a un cable roto, pero hay un sistema oculto bajo tus pies que frena la cabina incluso sin electricidad.\n\nEnvíaselo a ese amigo curioso.\n\n¿A ti también te ha dado nervios subir a un ascensor en un edificio muy alto?",
+      "hashtags": [
+        "#Ingenieria",
+        "#Mecanica",
+        "#SabiasQue",
+        "#DatosCuriosos",
+        "#AprendeRapido"
+      ]
+    }
+  },
+  "format": {
+    "aspect_ratio": "9:16",
+    "width": 1080,
+    "height": 1920,
+    "fps": 30
+  }
+}
